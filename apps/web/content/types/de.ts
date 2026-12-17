@@ -13,6 +13,7 @@ export const de: TypePagesContent = {
         'Machen Sie aus jedem Link einen QR-Code, der nie abläuft: Speisekarte, Website, Formular, Video. Kostenlos, ohne Anmeldung, auf Ihrem Gerät.',
       h1: 'QR-Code für einen Link',
       name: 'Link-QR-Code',
+      card: 'Öffnet eine Website, Speisekarte oder ein Formular.',
       intro:
         'Ein Link-QR-Code öffnet eine Webseite, sobald jemand die Handykamera darauf richtet. Der Link steckt im Code selbst und funktioniert, solange die Seite existiert.',
       how: {
@@ -52,6 +53,7 @@ export const de: TypePagesContent = {
         'Speichern Sie Text in einem QR-Code: Nachricht, Seriennummer, Anleitung. Er erscheint auf dem Handy, auch ohne Internet. Kostenlos und privat.',
       h1: 'QR-Code für Text',
       name: 'Text-QR-Code',
+      card: 'Zeigt eine kurze Nachricht, auch offline.',
       intro:
         'Ein Text-QR-Code zeigt einen Text auf dem Handy an, das ihn scannt, ganz ohne Internet. Ideal für kurze Nachrichten, Codes, Anleitungen oder Etiketten.',
       how: {
@@ -91,6 +93,7 @@ export const de: TypePagesContent = {
         'Gäste verbinden sich per QR-Code mit Ihrem WLAN, ohne das Passwort zu tippen. iPhone und Android. Kostenlos, das Passwort bleibt auf Ihrem Gerät.',
       h1: 'WLAN-QR-Code',
       name: 'WLAN-QR-Code',
+      card: 'Verbindet ohne Eintippen des Passworts.',
       intro:
         'Mit einem WLAN-QR-Code verbinden sich Gäste mit Ihrem Netzwerk, indem sie die Kamera darauf richten, ohne das Passwort zu buchstabieren. iPhone- und Android-Kameras lesen ihn beide.',
       how: {
@@ -130,6 +133,7 @@ export const de: TypePagesContent = {
         'Teilen Sie Ihre Kontaktdaten per QR-Code: Telefon, E-Mail, Firma, Adresse. Das Handy speichert sie mit einem Tipp. Kostenlos und privat.',
       h1: 'QR-Code für Visitenkarten (vCard)',
       name: 'Kontakt-QR-Code',
+      card: 'Speichert Ihre Kontaktdaten mit einem Scan.',
       intro:
         'Ein Kontakt-QR-Code enthält eine digitale Visitenkarte (vCard). Beim Scannen bietet das Handy an, Ihren Namen, Ihre Telefonnummer, E-Mail und Adresse in die Kontakte zu übernehmen.',
       how: {
@@ -169,6 +173,7 @@ export const de: TypePagesContent = {
         'Erstellen Sie einen QR-Code, der eine neue E-Mail mit Adresse, Betreff und Nachricht öffnet, bereit zum Senden. Kostenlos, ohne Anmeldung.',
       h1: 'E-Mail-QR-Code',
       name: 'E-Mail-QR-Code',
+      card: 'Beginnt eine fertig adressierte E-Mail.',
       intro:
         'Ein E-Mail-QR-Code öffnet die Mail-App des Handys mit einer neuen, schon adressierten Nachricht, auf Wunsch mit Betreff und Text. Man muss nur noch auf Senden tippen.',
       how: {
@@ -208,6 +213,7 @@ export const de: TypePagesContent = {
         'Erstellen Sie einen QR-Code, der eine SMS an Ihre Nummer öffnet, mit fertigem Text. Ideal für Anmeldungen und Bestellungen. Kostenlos und privat.',
       h1: 'SMS-QR-Code',
       name: 'SMS-QR-Code',
+      card: 'Sendet eine fertig geschriebene SMS.',
       intro:
         'Ein SMS-QR-Code öffnet die Nachrichten-App des Handys mit Ihrer Nummer und einem fertigen Text. Ein Tipp auf Senden genügt.',
       how: {
@@ -247,6 +253,7 @@ export const de: TypePagesContent = {
         'Erstellen Sie einen QR-Code, der Ihre Nummer mit einem Tipp anruft: Geschäft, Taxi, Hotline, Plakat. Kostenlos, ohne Anmeldung, PNG oder SVG.',
       h1: 'QR-Code für einen Anruf',
       name: 'Telefon-QR-Code',
+      card: 'Ruft Ihre Nummer mit einem Tipp an.',
       intro:
         'Ein Telefon-QR-Code zeigt Ihre Nummer auf dem Bildschirm der scannenden Person an, bereit zum Anrufen mit einem Tipp. Kein Tippen, keine Zahlendreher.',
       how: {
@@ -286,6 +293,7 @@ export const de: TypePagesContent = {
         'Erstellen Sie einen QR-Code, der einen WhatsApp-Chat mit Ihnen öffnet, mit fertiger Nachricht. Für Geschäfte, Restaurants und Selbstständige.',
       h1: 'WhatsApp-QR-Code',
       name: 'WhatsApp-QR-Code',
+      card: 'Öffnet einen WhatsApp-Chat mit Ihnen.',
       intro:
         'Ein WhatsApp-QR-Code öffnet einen Chat mit Ihrer Nummer in WhatsApp, mit einer schon geschriebenen ersten Nachricht. Kunden schreiben Ihnen, ohne Ihre Nummer zu speichern.',
       how: {
@@ -325,6 +333,7 @@ export const de: TypePagesContent = {
         'Erstellen Sie einen QR-Code, der eine Adresse oder GPS-Koordinaten in der Karten-App öffnet, bereit für die Route. Kostenlos, iPhone und Android.',
       h1: 'Standort-QR-Code',
       name: 'Standort-QR-Code',
+      card: 'Zeigt den Weg zu Ihrer Adresse.',
       intro:
         'Ein Standort-QR-Code öffnet einen Ort in der Karten-App des Handys, bereit für die Route. Nutzen Sie eine Adresse oder GPS-Koordinaten.',
       how: {
@@ -364,6 +373,7 @@ export const de: TypePagesContent = {
         'Erstellen Sie einen QR-Code, der Ihren Termin in den Handykalender einträgt: Titel, Datum, Uhrzeit, Ort. Für Plakate, Einladungen und Tickets.',
       h1: 'QR-Code für Kalendertermine',
       name: 'Termin-QR-Code',
+      card: 'Trägt Ihren Termin in den Kalender ein.',
       intro:
         'Ein Termin-QR-Code bietet an, Ihre Veranstaltung mit Datum, Uhrzeit, Ort und Details in den Kalender der scannenden Person einzutragen. So vergisst niemand den Termin.',
       how: {
@@ -403,6 +413,7 @@ export const de: TypePagesContent = {
         'Erstellen Sie einen QR-Code, der Ihr Instagram-, TikTok-, Facebook-, YouTube-, LinkedIn-, X- oder Telegram-Profil öffnet. Gratis, ohne Ablauf.',
       h1: 'QR-Code für Social Media',
       name: 'Social-Media-QR-Code',
+      card: 'Öffnet Ihr Profil in einem sozialen Netzwerk.',
       intro:
         'Ein Social-Media-QR-Code öffnet Ihr Profil in der App von Instagram, TikTok, Facebook, YouTube, LinkedIn, X oder Telegram: Man folgt Ihnen mit einem Scan, ohne nach Ihrem Namen zu suchen.',
       how: {
@@ -442,6 +453,7 @@ export const de: TypePagesContent = {
         'Mehr Google-Bewertungen: ein QR-Code, der das Bewertungsfenster Ihres Unternehmens öffnet. Kostenlos, ohne Anmeldung und Abo, läuft nie ab.',
       h1: 'QR-Code für Google-Bewertungen',
       name: 'Google-Bewertungs-QR-Code',
+      card: 'Bittet zufriedene Kunden um eine Bewertung.',
       intro:
         'Ein QR-Code für Google-Bewertungen öffnet das Fenster „Rezension schreiben“ Ihres Unternehmens bei Google, mit den Sternen zum Antippen. Kunden bewerten Sie in Sekunden, ohne Sie zu suchen.',
       how: {
@@ -481,6 +493,7 @@ export const de: TypePagesContent = {
         'Erstellen Sie einen GiroCode für SEPA-Überweisungen: Die Banking-App übernimmt IBAN, Name, Betrag und Verwendungszweck. Gratis, privat, ohne Ablauf.',
       h1: 'QR-Code für eine SEPA-Zahlung',
       name: 'SEPA-Zahlungs-QR-Code',
+      card: 'Füllt eine Überweisung in Euro aus.',
       intro:
         'Ein SEPA-QR-Code (EPC-Standard, in Deutschland als GiroCode bekannt) füllt eine Überweisung in der Banking-App des Zahlers aus: Ihr Name, Ihre IBAN, der Betrag und der Verwendungszweck. Niemand tippt mehr eine IBAN ab.',
       how: {

@@ -13,6 +13,7 @@ export const pt: TypePagesContent = {
         'Transforme qualquer link em um código QR que nunca expira: cardápio, site, formulário, vídeo. Grátis, sem cadastro, feito no seu dispositivo.',
       h1: 'Código QR para um link',
       name: 'Código QR de link',
+      card: 'Abre um site, um cardápio ou um formulário.',
       intro:
         'Um código QR de link abre uma página da web quando alguém aponta a câmera do celular para ele. O link fica dentro do próprio código e funciona enquanto a página existir.',
       how: {
@@ -52,6 +53,7 @@ export const pt: TypePagesContent = {
         'Coloque um texto em um código QR: mensagem, número de série, instruções. Ele aparece no celular mesmo sem internet. Grátis, privado, PNG ou SVG.',
       h1: 'Código QR para texto',
       name: 'Código QR de texto',
+      card: 'Mostra uma mensagem curta, mesmo offline.',
       intro:
         'Um código QR de texto mostra um texto no celular que o lê, sem precisar de internet. Bom para mensagens curtas, códigos, instruções ou etiquetas.',
       how: {
@@ -91,6 +93,7 @@ export const pt: TypePagesContent = {
         'Seus convidados entram no Wi-Fi lendo um código QR, sem digitar a senha. iPhone e Android. Grátis, e a senha nunca sai do seu dispositivo.',
       h1: 'Código QR de Wi-Fi',
       name: 'Código QR de Wi-Fi',
+      card: 'Conecta à rede sem digitar a senha.',
       intro:
         'Um código QR de Wi-Fi deixa seus convidados entrarem na rede apontando a câmera, sem soletrar a senha. As câmeras do iPhone e do Android leem esse código.',
       how: {
@@ -130,6 +133,7 @@ export const pt: TypePagesContent = {
         'Compartilhe seus contatos com um código QR: telefone, e-mail, empresa, endereço. O celular salva com um toque. Grátis e privado.',
       h1: 'Código QR de cartão de contato (vCard)',
       name: 'Código QR de contato',
+      card: 'Salva seus dados de contato em um scan.',
       intro:
         'Um código QR de contato guarda um cartão de visita digital (vCard). Ao ler, o celular oferece salvar seu nome, telefone, e-mail e endereço nos contatos.',
       how: {
@@ -169,6 +173,7 @@ export const pt: TypePagesContent = {
         'Crie um código QR que abre um e-mail novo com endereço, assunto e mensagem prontos para enviar. Grátis, sem cadastro, feito no seu dispositivo.',
       h1: 'Código QR de e-mail',
       name: 'Código QR de e-mail',
+      card: 'Começa um e-mail já endereçado a você.',
       intro:
         'Um código QR de e-mail abre o app de e-mail do celular com uma mensagem nova já endereçada e, se quiser, com assunto e texto. É só tocar em enviar.',
       how: {
@@ -208,6 +213,7 @@ export const pt: TypePagesContent = {
         'Crie um código QR que abre um SMS para o seu número com a mensagem pronta. Ótimo para inscrições e pedidos. Grátis e privado.',
       h1: 'Código QR de SMS',
       name: 'Código QR de SMS',
+      card: 'Envia um SMS já escrito.',
       intro:
         'Um código QR de SMS abre o app de mensagens do celular com seu número e um texto pronto. Basta tocar em enviar para falar com você.',
       how: {
@@ -247,6 +253,7 @@ export const pt: TypePagesContent = {
         'Crie um código QR que liga para o seu número com um toque: loja, táxi, atendimento, cartaz. Grátis, sem cadastro, PNG ou SVG.',
       h1: 'Código QR para ligar',
       name: 'Código QR de telefone',
+      card: 'Liga para o seu número em um toque.',
       intro:
         'Um código QR de telefone mostra seu número na tela de quem o lê, pronto para ligar com um toque. Sem digitar, sem errar número.',
       how: {
@@ -286,6 +293,7 @@ export const pt: TypePagesContent = {
         'Crie um código QR que abre uma conversa no WhatsApp com você, com a mensagem pronta. Para lojas, restaurantes e autônomos. Grátis.',
       h1: 'Código QR de WhatsApp',
       name: 'Código QR de WhatsApp',
+      card: 'Abre uma conversa com você no WhatsApp.',
       intro:
         'Um código QR de WhatsApp abre uma conversa com seu número no WhatsApp, com uma primeira mensagem já escrita. Seus clientes falam com você sem salvar seu número.',
       how: {
@@ -325,6 +333,7 @@ export const pt: TypePagesContent = {
         'Crie um código QR que abre um endereço ou coordenadas GPS no app de mapas, pronto para a rota. Grátis, funciona no iPhone e no Android.',
       h1: 'Código QR de localização',
       name: 'Código QR de local',
+      card: 'Mostra o caminho até o seu endereço.',
       intro:
         'Um código QR de local abre um lugar no app de mapas do celular, pronto para a rota. Use um endereço ou coordenadas GPS.',
       how: {
@@ -364,6 +373,7 @@ export const pt: TypePagesContent = {
         'Crie um código QR que adiciona seu evento à agenda do celular: título, data, hora, local. Para cartazes, convites e ingressos. Grátis.',
       h1: 'Código QR de evento na agenda',
       name: 'Código QR de evento',
+      card: 'Adiciona seu evento à agenda.',
       intro:
         'Um código QR de evento oferece adicionar seu evento à agenda de quem o lê, com data, hora, local e detalhes. Ninguém esquece a data.',
       how: {
@@ -403,6 +413,7 @@ export const pt: TypePagesContent = {
         'Crie um QR code que abre o seu perfil no Instagram, TikTok, Facebook, YouTube, LinkedIn, X ou Telegram. Grátis, sem cadastro e sem expiração.',
       h1: 'QR code para redes sociais',
       name: 'QR code de redes sociais',
+      card: 'Abre seu perfil em uma rede social.',
       intro:
         'Um QR code de redes sociais abre o seu perfil no app do Instagram, TikTok, Facebook, YouTube, LinkedIn, X ou Telegram: as pessoas seguem você com um scan, sem procurar o seu nome.',
       how: {
@@ -442,6 +453,7 @@ export const pt: TypePagesContent = {
         'Receba mais avaliações no Google: um QR code que abre a janela de avaliação do seu negócio. Grátis, sem cadastro nem assinatura, sem expiração.',
       h1: 'QR code para avaliações no Google',
       name: 'QR code de avaliação Google',
+      card: 'Pede uma avaliação aos clientes satisfeitos.',
       intro:
         'Um QR code de avaliação Google abre a janela “Escrever uma avaliação” do seu negócio no Google, com as estrelas prontas para tocar. Os clientes avaliam em segundos, sem precisar procurar você.',
       how: {
@@ -481,6 +493,7 @@ export const pt: TypePagesContent = {
         'Crie um QR code EPC para transferências SEPA: o app do banco preenche o IBAN, o nome, o valor e a referência. Grátis, privado e sem expiração.',
       h1: 'QR code para pagamento SEPA',
       name: 'QR code de pagamento SEPA',
+      card: 'Preenche uma transferência em euros.',
       intro:
         'Um QR code de pagamento SEPA (padrão EPC, também chamado GiroCode) preenche uma transferência no app do banco de quem paga: o seu nome, o seu IBAN, o valor e a referência. Ninguém digita um IBAN à mão.',
       how: {

@@ -6,6 +6,17 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Home page: a gallery of 6 example designs that load in the generator, a trust strip, and a
+  comparison of static and trial codes.
+
+### Changed
+
+- Navigation: the header links to the generator, the bulk tool, the reader, the guides and the
+  FAQ, in a menu sheet on phones; the footer lists every page in columns.
+- Home page: steps, tools and QR code types are cards instead of bullet lists.
+
 ## [1.3.0] - 2026-12-06
 
 ### Added

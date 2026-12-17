@@ -8,7 +8,16 @@
   },
   "header": {
     "home": "Início do {name}",
-    "reader": "Leitor de QR code"
+    "nav": "Navegação principal",
+    "links": {
+      "generator": "Gerador",
+      "batch": "Em massa",
+      "reader": "Leitor",
+      "guides": "Guias",
+      "faq": "Perguntas"
+    },
+    "menu": "Menu",
+    "closeMenu": "Fechar o menu"
   },
   "language": {
     "label": "Idioma: {language}. Mudar de idioma",
@@ -33,13 +42,28 @@
     "guides": "Guias",
     "cookies": "Configurar cookies",
     "reader": "Leitor de QR code",
-    "batch": "Geração em massa"
+    "batch": "Geração em massa",
+    "toolsTitle": "Ferramentas",
+    "typesTitle": "Tipos de QR code",
+    "generator": "Gerador de QR code"
   },
   "home": {
     "hero": {
       "title": "Gerador de QR Code grátis: códigos que funcionam para sempre",
       "subtitle": "Crie um código QR para um link, uma rede Wi-Fi, um contato ou um texto. Fica pronto enquanto você digita.",
       "free": "Grátis · Sem cadastro · Sem marca d’água · Seus dados ficam no seu dispositivo"
+    },
+    "trust": {
+      "label": "Por que confiar",
+      "free": "Grátis e sem limite",
+      "account": "Sem conta",
+      "offline": "Funciona offline",
+      "source": "Código aberto"
+    },
+    "gallery": {
+      "title": "Comece com um modelo",
+      "intro": "Escolha um: ele abre no gerador com suas cores, formas e chamada para ação. Depois, adicione seu conteúdo.",
+      "use": "Usar o modelo “{name}”"
     },
     "how": {
       "title": "Como funciona?",
@@ -58,12 +82,24 @@
       "q4": "Qual formato: PNG, SVG, PDF ou EPS?",
       "a4": "O PNG funciona em qualquer lugar, na tela e na maioria das impressões. SVG, PDF e EPS são arquivos vetoriais que ficam nítidos em qualquer tamanho, com suas cores, degradê, logo e moldura: ideais para gráficas e grandes formatos."
     },
-    "why": {
-      "title": "Por que criar seu código QR com o QRevermore?",
-      "free": "Grátis de verdade: sem cadastro, sem marca d’água, sem anúncios, em PNG, SVG, PDF e EPS em qualquer tamanho.",
-      "forever": "Códigos estáticos que nunca expiram: sem redirecionamento, sem teste que desliga seus códigos impressos.",
-      "private": "Privado por concepção: seus links, senhas de Wi-Fi e contatos nunca saem do seu dispositivo.",
-      "checked": "Verificado antes do download: cada código é lido de novo, com correção em um clique se um design puder não ser lido."
+    "compare": {
+      "title": "Código estático ou código de teste?",
+      "intro": "Muitos geradores “grátis” dão um código que passa pelos servidores deles e pode parar depois do teste. Veja a diferença.",
+      "criterion": "O que comparar",
+      "ours": "Código estático, feito aqui",
+      "trial": "Código de teste típico",
+      "expiresLabel": "Ele expira?",
+      "expiresOurs": "Nunca: o conteúdo está no próprio código",
+      "expiresTrial": "Muitas vezes, quando o teste acaba",
+      "accountLabel": "Precisa de conta?",
+      "accountOurs": "Não",
+      "accountTrial": "Geralmente, sim",
+      "watermarkLabel": "Tem marca d’água?",
+      "watermarkOurs": "Nenhuma",
+      "watermarkTrial": "Às vezes, até você pagar",
+      "dataLabel": "Para onde vão seus dados?",
+      "dataOurs": "Para lugar nenhum: ficam no seu dispositivo",
+      "dataTrial": "Para os servidores do serviço"
     },
     "tools": {
       "title": "Mais ferramentas grátis",

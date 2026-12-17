@@ -8,7 +8,16 @@
   },
   "header": {
     "home": "{name} home",
-    "reader": "QR code reader"
+    "nav": "Main navigation",
+    "links": {
+      "generator": "Generator",
+      "batch": "Bulk",
+      "reader": "Reader",
+      "guides": "Guides",
+      "faq": "FAQ"
+    },
+    "menu": "Menu",
+    "closeMenu": "Close the menu"
   },
   "language": {
     "label": "Language: {language}. Change language",
@@ -33,13 +42,28 @@
     "guides": "Guides",
     "cookies": "Cookie settings",
     "reader": "QR code reader",
-    "batch": "Bulk generator"
+    "batch": "Bulk generator",
+    "toolsTitle": "Tools",
+    "typesTitle": "QR code types",
+    "generator": "QR code generator"
   },
   "home": {
     "hero": {
       "title": "Free QR code generator: codes that work forever",
       "subtitle": "Make a QR code for a link, a Wi-Fi network, a contact or some text. It's ready as you type.",
       "free": "Free · No sign-up · No watermark · Your data stays on your device"
+    },
+    "trust": {
+      "label": "Why you can trust it",
+      "free": "Free, with no limit",
+      "account": "No account",
+      "offline": "Works offline",
+      "source": "Open source"
+    },
+    "gallery": {
+      "title": "Start from a design",
+      "intro": "Pick one: it loads in the generator, with its colors, shapes and call to action. Then add your own content.",
+      "use": "Use the “{name}” design"
     },
     "how": {
       "title": "How does it work?",
@@ -58,12 +82,24 @@
       "q4": "Which format: PNG, SVG, PDF or EPS?",
       "a4": "PNG works everywhere, on screens and for most printing. SVG, PDF and EPS are vector files that stay sharp at any size, with your colors, gradient, logo and frame: best for print shops and large formats."
     },
-    "why": {
-      "title": "Why make your QR code with QRevermore?",
-      "free": "Free for real: no sign-up, no watermark, no ads, PNG, SVG, PDF and EPS at any size.",
-      "forever": "Static codes that never expire: no redirect, no trial that switches your printed codes off.",
-      "private": "Private by design: your links, Wi-Fi passwords and contacts never leave your device.",
-      "checked": "Checked before you download: every code is read back, with a one-click fix if a design might not scan."
+    "compare": {
+      "title": "Static code or trial code?",
+      "intro": "Many “free” generators give you a code that goes through their servers and can stop after a trial. Here is the difference.",
+      "criterion": "What to compare",
+      "ours": "Static code, made here",
+      "trial": "Typical trial code",
+      "expiresLabel": "Does it expire?",
+      "expiresOurs": "Never: the content is in the code itself",
+      "expiresTrial": "Often, when the trial ends",
+      "accountLabel": "Is an account needed?",
+      "accountOurs": "No",
+      "accountTrial": "Usually",
+      "watermarkLabel": "Any watermark?",
+      "watermarkOurs": "None",
+      "watermarkTrial": "Sometimes, until you pay",
+      "dataLabel": "Where does your data go?",
+      "dataOurs": "Nowhere: it stays on your device",
+      "dataTrial": "To the service’s servers"
     },
     "tools": {
       "title": "More free tools",

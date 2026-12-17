@@ -8,7 +8,16 @@
   },
   "header": {
     "home": "{name} Startseite",
-    "reader": "QR-Code-Leser"
+    "nav": "Hauptnavigation",
+    "links": {
+      "generator": "Generator",
+      "batch": "Massenerstellung",
+      "reader": "Scanner",
+      "guides": "Ratgeber",
+      "faq": "FAQ"
+    },
+    "menu": "Menü",
+    "closeMenu": "Menü schließen"
   },
   "language": {
     "label": "Sprache: {language}. Sprache ändern",
@@ -33,13 +42,28 @@
     "guides": "Ratgeber",
     "cookies": "Cookie-Einstellungen",
     "reader": "QR-Code-Leser",
-    "batch": "Massenerstellung"
+    "batch": "Massenerstellung",
+    "toolsTitle": "Tools",
+    "typesTitle": "QR-Code-Arten",
+    "generator": "QR-Code-Generator"
   },
   "home": {
     "hero": {
       "title": "Kostenloser QR-Code-Generator: Codes, die für immer funktionieren",
       "subtitle": "Erstellen Sie einen QR-Code für einen Link, ein WLAN, einen Kontakt oder einen Text. Er ist fertig, während Sie tippen.",
       "free": "Kostenlos · Ohne Anmeldung · Ohne Wasserzeichen · Ihre Daten bleiben auf Ihrem Gerät"
+    },
+    "trust": {
+      "label": "Warum Sie darauf vertrauen können",
+      "free": "Kostenlos, ohne Limit",
+      "account": "Ohne Konto",
+      "offline": "Funktioniert offline",
+      "source": "Open Source"
+    },
+    "gallery": {
+      "title": "Mit einer Vorlage starten",
+      "intro": "Wählen Sie eine aus: Sie öffnet sich im Generator, mit Farben, Formen und Handlungsaufruf. Danach fügen Sie Ihren Inhalt ein.",
+      "use": "Vorlage „{name}“ verwenden"
     },
     "how": {
       "title": "Wie funktioniert es?",
@@ -58,12 +82,24 @@
       "q4": "Welches Format: PNG, SVG, PDF oder EPS?",
       "a4": "PNG funktioniert überall, am Bildschirm und für die meisten Drucke. SVG, PDF und EPS sind Vektordateien, die in jeder Größe scharf bleiben, mit Ihren Farben, Ihrem Farbverlauf, Logo und Rahmen: ideal für Druckereien und große Formate."
     },
-    "why": {
-      "title": "Warum Ihren QR-Code mit QRevermore erstellen?",
-      "free": "Wirklich kostenlos: ohne Anmeldung, ohne Wasserzeichen, ohne Werbung, als PNG, SVG, PDF und EPS in jeder Größe.",
-      "forever": "Statische Codes, die nie ablaufen: keine Weiterleitung, keine Testphase, die gedruckte Codes abschaltet.",
-      "private": "Privat by Design: Ihre Links, WLAN-Passwörter und Kontakte verlassen nie Ihr Gerät.",
-      "checked": "Vor dem Download geprüft: Jeder Code wird nachgelesen, mit einer Korrektur per Klick, falls ein Design nicht scannbar sein könnte."
+    "compare": {
+      "title": "Statischer Code oder Testphasen-Code?",
+      "intro": "Viele „kostenlose“ Generatoren liefern einen Code, der über ihre Server läuft und nach einer Testphase ausfallen kann. Das ist der Unterschied.",
+      "criterion": "Im Vergleich",
+      "ours": "Statischer Code, hier erstellt",
+      "trial": "Typischer Testphasen-Code",
+      "expiresLabel": "Läuft er ab?",
+      "expiresOurs": "Nie: Der Inhalt steckt im Code selbst",
+      "expiresTrial": "Oft, wenn die Testphase endet",
+      "accountLabel": "Ist ein Konto nötig?",
+      "accountOurs": "Nein",
+      "accountTrial": "Meistens ja",
+      "watermarkLabel": "Gibt es ein Wasserzeichen?",
+      "watermarkOurs": "Keines",
+      "watermarkTrial": "Manchmal, bis Sie bezahlen",
+      "dataLabel": "Wohin gehen Ihre Daten?",
+      "dataOurs": "Nirgendwohin: Sie bleiben auf Ihrem Gerät",
+      "dataTrial": "Auf die Server des Anbieters"
     },
     "tools": {
       "title": "Weitere kostenlose Tools",

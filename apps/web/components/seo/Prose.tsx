@@ -12,7 +12,7 @@ export function Section({
 }) {
   return (
     <section aria-labelledby={id}>
-      <h2 id={id} className="text-xl font-semibold">
+      <h2 id={id} className="text-2xl font-semibold tracking-tight">
         {title}
       </h2>
       <div className="mt-3 flex flex-col gap-3 text-zinc-700 dark:text-zinc-300">{children}</div>
