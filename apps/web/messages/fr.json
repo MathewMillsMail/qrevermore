@@ -140,6 +140,30 @@
       "placeholder": "exemple.fr/menu",
       "hint": "https:// est ajouté si vous l’oubliez."
     },
+    "utm": {
+      "title": "Suivre les scans dans vos statistiques",
+      "help": "Des balises sont ajoutées au lien : chaque scan apparaît comme une visite dans vos propres statistiques (Google Analytics, Matomo, Plausible…). Le code reste statique et rien ne passe par QRevermore.",
+      "presetsLabel": "Où sera le code ?",
+      "presets": {
+        "poster": "Affiche",
+        "flyer": "Flyer",
+        "businessCard": "Carte de visite",
+        "packaging": "Emballage",
+        "tableTent": "Chevalet de table",
+        "event": "Événement"
+      },
+      "source": "Source (utm_source)",
+      "sourceHint": "L’endroit où on le scanne.",
+      "medium": "Support (utm_medium)",
+      "mediumHint": "« qr » si vous laissez vide.",
+      "campaign": "Campagne (utm_campaign)",
+      "campaignHint": "Un nom facile à retrouver dans vos rapports. Gardez partout la même orthographe.",
+      "term": "Terme (utm_term), facultatif",
+      "content": "Contenu (utm_content), facultatif",
+      "result": "Lien dans le code",
+      "copy": "Copier le lien",
+      "copied": "Lien copié"
+    },
     "text": {
       "label": "Votre texte",
       "placeholder": "Tapez le texte à mettre dans le code…"
@@ -674,7 +698,7 @@
     "tool": {
       "label": "Générateur de QR codes en masse",
       "list": "Liens ou CSV, un code par ligne",
-      "hint": "Collez des liens ou du texte, un par ligne, ou un CSV avec les colonnes url, nom et légende. Jusqu’à {max} lignes.",
+      "hint": "Collez des liens ou du texte, un par ligne, ou un CSV avec les colonnes url, nom et légende. Jusqu’à {max} lignes. Les colonnes utm_source, utm_medium et utm_campaign balisent chaque lien.",
       "file": "Ouvrir un fichier CSV",
       "example": "Charger un exemple",
       "fileTooBig": "Ce fichier est trop lourd : une liste de liens pèse bien moins de 2 Mo.",

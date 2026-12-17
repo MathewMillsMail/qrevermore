@@ -22,6 +22,7 @@ export const pt: BatchPage = {
       'O arquivo mais simples é uma lista de links, um por linha. Adicione uma segunda coluna para dar nome a cada arquivo, por exemplo “Mesa 12” ou o código de um produto.',
       'Com uma linha de cabeçalho, as colunas podem estar em qualquer ordem: “url” (ou “link”, “conteúdo”, “text”) para o que o código contém, “nome” para o nome do arquivo e “legenda” para uma linha de texto impressa sob o código.',
       'Vírgulas, ponto e vírgula e tabulações funcionam, e os acentos são mantidos. Uma linha que não é um link válido vira um código de texto; até 500 linhas são criadas de uma vez.',
+      'As colunas opcionais “utm_source”, “utm_medium” e “utm_campaign” adicionam etiquetas de campanha a cada link, para você distinguir os códigos nas suas próprias estatísticas.',
     ],
   },
   faq: [

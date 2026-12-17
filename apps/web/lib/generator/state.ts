@@ -16,6 +16,7 @@ import {
   type DesignPatch,
   updateDesign,
 } from './design.ts';
+import { addUtm, NO_UTM, type UtmTags } from './utm.ts';
 
 /**
  * What the user typed, kept per type: switching from Wi-Fi to URL and back keeps both forms.
@@ -24,7 +25,7 @@ import {
 export interface GeneratorState {
   type: QrContentType;
   design: Design;
-  url: { url: string };
+  url: { url: string } & UtmTags;
   text: { text: string };
   wifi: { ssid: string; password: string; security: WifiSecurity; hidden: boolean };
   vcard: {
@@ -74,7 +75,7 @@ export type GeneratorAction =
 export const INITIAL_STATE: GeneratorState = {
   type: 'url',
   design: DEFAULT_DESIGN,
-  url: { url: '' },
+  url: { url: '', ...NO_UTM },
   text: { text: '' },
   wifi: { ssid: '', password: '', security: 'WPA', hidden: false },
   vcard: {
@@ -133,6 +134,8 @@ export function restoreState(saved: GeneratorState): GeneratorState {
 
 /** True while the current form has nothing typed in it: no code, no error to show yet. */
 export function isBlank(state: GeneratorState): boolean {
+  // Campaign tags alone are not a link.
+  if (state.type === 'url') return !state.url.url.trim();
   const values = Object.entries(state[state.type]).filter(
     ([key]) => !['security', 'hidden', 'format', 'allDay', 'network'].includes(key),
   );
@@ -143,7 +146,7 @@ export function isBlank(state: GeneratorState): boolean {
 export function contentOf(state: GeneratorState): QrContent {
   switch (state.type) {
     case 'url':
-      return { type: 'url', url: state.url.url };
+      return { type: 'url', url: addUtm(state.url.url, state.url) };
     case 'text':
       return { type: 'text', text: state.text.text };
     case 'wifi': {

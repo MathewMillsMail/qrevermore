@@ -22,6 +22,7 @@ export const fr: BatchPage = {
       'Le fichier le plus simple est une liste de liens, un par ligne. Ajoutez une deuxième colonne pour nommer chaque fichier, par exemple « Table 12 » ou une référence produit.',
       'Avec une ligne d’en-tête, les colonnes peuvent être dans n’importe quel ordre : « url » (ou « lien », « contenu », « texte ») pour ce que contient le code, « nom » pour le nom du fichier et « légende » pour une ligne de texte imprimée sous le code.',
       'Virgules, points-virgules et tabulations fonctionnent, et les accents sont conservés. Une ligne qui n’est pas un lien valide devient un code texte ; jusqu’à 500 lignes sont créées d’un coup.',
+      'Les colonnes facultatives « utm_source », « utm_medium » et « utm_campaign » ajoutent des balises de campagne à chaque lien : vous distinguez ainsi les codes dans vos propres statistiques.',
     ],
   },
   faq: [

@@ -140,6 +140,30 @@
       "placeholder": "exemplo.com.br/cardapio",
       "hint": "Se você não colocar https://, nós adicionamos."
     },
+    "utm": {
+      "title": "Acompanhe os scans nas suas estatísticas",
+      "help": "Etiquetas são adicionadas ao link: cada scan aparece como uma visita nas suas próprias estatísticas (Google Analytics, Matomo, Plausible…). O código continua estático e nada passa pelo QRevermore.",
+      "presetsLabel": "Onde o código vai ficar?",
+      "presets": {
+        "poster": "Cartaz",
+        "flyer": "Panfleto",
+        "businessCard": "Cartão de visita",
+        "packaging": "Embalagem",
+        "tableTent": "Display de mesa",
+        "event": "Evento"
+      },
+      "source": "Origem (utm_source)",
+      "sourceHint": "O lugar onde ele é escaneado.",
+      "medium": "Mídia (utm_medium)",
+      "mediumHint": "“qr” se você deixar vazio.",
+      "campaign": "Campanha (utm_campaign)",
+      "campaignHint": "Um nome fácil de reconhecer nos seus relatórios. Escreva sempre do mesmo jeito.",
+      "term": "Termo (utm_term), opcional",
+      "content": "Conteúdo (utm_content), opcional",
+      "result": "Link no código",
+      "copy": "Copiar o link",
+      "copied": "Link copiado"
+    },
     "text": {
       "label": "Seu texto",
       "placeholder": "Digite o texto que vai no código…"
@@ -674,7 +698,7 @@
     "tool": {
       "label": "Gerador de QR codes em massa",
       "list": "Links ou CSV, um código por linha",
-      "hint": "Cole links ou texto, um por linha, ou um CSV com as colunas url, nome e legenda. Até {max} linhas.",
+      "hint": "Cole links ou texto, um por linha, ou um CSV com as colunas url, nome e legenda. Até {max} linhas. As colunas utm_source, utm_medium e utm_campaign etiquetam cada link.",
       "file": "Abrir um arquivo CSV",
       "example": "Carregar um exemplo",
       "fileTooBig": "Este arquivo é grande demais: uma lista de links pesa bem menos de 2 MB.",

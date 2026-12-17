@@ -140,6 +140,30 @@
       "placeholder": "beispiel.de/menue",
       "hint": "https:// wird ergänzt, wenn Sie es weglassen."
     },
+    "utm": {
+      "title": "Scans in Ihrer Statistik verfolgen",
+      "help": "Dem Link werden Tags hinzugefügt: Jeder Scan erscheint als Besuch in Ihrer eigenen Statistik (Google Analytics, Matomo, Plausible…). Der Code bleibt statisch, und nichts läuft über QRevermore.",
+      "presetsLabel": "Wo wird der Code stehen?",
+      "presets": {
+        "poster": "Plakat",
+        "flyer": "Flyer",
+        "businessCard": "Visitenkarte",
+        "packaging": "Verpackung",
+        "tableTent": "Tischaufsteller",
+        "event": "Veranstaltung"
+      },
+      "source": "Quelle (utm_source)",
+      "sourceHint": "Der Ort, an dem gescannt wird.",
+      "medium": "Medium (utm_medium)",
+      "mediumHint": "„qr“, wenn Sie es leer lassen.",
+      "campaign": "Kampagne (utm_campaign)",
+      "campaignHint": "Ein Name, den Sie in Ihren Berichten wiedererkennen. Schreiben Sie ihn überall gleich.",
+      "term": "Begriff (utm_term), optional",
+      "content": "Inhalt (utm_content), optional",
+      "result": "Link im Code",
+      "copy": "Link kopieren",
+      "copied": "Link kopiert"
+    },
     "text": {
       "label": "Ihr Text",
       "placeholder": "Geben Sie den Text für den Code ein…"
@@ -674,7 +698,7 @@
     "tool": {
       "label": "QR-Codes in großer Menge erstellen",
       "list": "Links oder CSV, ein Code pro Zeile",
-      "hint": "Fügen Sie Links oder Text ein, einen pro Zeile, oder eine CSV mit den Spalten url, name und beschriftung. Bis zu {max} Zeilen.",
+      "hint": "Fügen Sie Links oder Text ein, einen pro Zeile, oder eine CSV mit den Spalten url, name und beschriftung. Bis zu {max} Zeilen. Die Spalten utm_source, utm_medium und utm_campaign versehen jeden Link mit Tags.",
       "file": "CSV-Datei öffnen",
       "example": "Beispiel laden",
       "fileTooBig": "Diese Datei ist zu groß: Eine Linkliste wiegt viel weniger als 2 MB.",

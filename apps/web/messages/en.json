@@ -140,6 +140,30 @@
       "placeholder": "example.com/menu",
       "hint": "https:// is added if you leave it out."
     },
+    "utm": {
+      "title": "Track scans in your analytics",
+      "help": "Tags are added to the link, so each scan shows up as a visit in your own analytics (Google Analytics, Matomo, Plausible…). The code stays static and nothing goes through QRevermore.",
+      "presetsLabel": "Where will the code be?",
+      "presets": {
+        "poster": "Poster",
+        "flyer": "Flyer",
+        "businessCard": "Business card",
+        "packaging": "Packaging",
+        "tableTent": "Table tent",
+        "event": "Event"
+      },
+      "source": "Source (utm_source)",
+      "sourceHint": "Where people scan it.",
+      "medium": "Medium (utm_medium)",
+      "mediumHint": "“qr” if you leave it empty.",
+      "campaign": "Campaign (utm_campaign)",
+      "campaignHint": "A name you will recognize in your reports. Keep the same spelling everywhere.",
+      "term": "Term (utm_term), optional",
+      "content": "Content (utm_content), optional",
+      "result": "Link in the code",
+      "copy": "Copy the link",
+      "copied": "Link copied"
+    },
     "text": {
       "label": "Your text",
       "placeholder": "Type the text to put in the code…"
@@ -674,7 +698,7 @@
     "tool": {
       "label": "Bulk QR code generator",
       "list": "Links or CSV, one code per row",
-      "hint": "Paste links or text, one per line, or a CSV with url, name and caption columns. Up to {max} rows.",
+      "hint": "Paste links or text, one per line, or a CSV with url, name and caption columns. Up to {max} rows. utm_source, utm_medium and utm_campaign columns tag each link.",
       "file": "Open a CSV file",
       "example": "Load an example",
       "fileTooBig": "This file is too large: a list of links weighs much less than 2 MB.",

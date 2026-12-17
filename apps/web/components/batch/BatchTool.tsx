@@ -25,9 +25,11 @@ import {
 import { saveFile } from '@/lib/generator/download.ts';
 import { loadStyles } from '@/lib/generator/styles.ts';
 import { captionOf } from '@/lib/generator/subject.ts';
+import { NO_UTM, type UtmTags } from '@/lib/generator/utm.ts';
 
 import { ChoiceGroup } from '../generator/customize/ChoiceGroup.tsx';
 import { Field, inputClass } from '../generator/forms/Field.tsx';
+import { UtmSection } from '../generator/forms/UtmSection.tsx';
 
 type Format = 'png' | 'svg' | 'pdf';
 
@@ -65,7 +67,8 @@ export function BatchTool() {
   // Saved styles live in this browser: read them once the page runs there.
   const saved = useSyncExternalStore(noSubscribe, loadStylesOnce, () => EMPTY);
 
-  const plan = useMemo(() => planBatch(text), [text]);
+  const [utm, setUtm] = useState<UtmTags>(NO_UTM);
+  const plan = useMemo(() => planBatch(text, utm), [text, utm]);
   const ready = useMemo(() => plan.rows.filter((row) => row.result.status === 'ready'), [plan]);
   const errors = plan.rows.filter((row) => row.result.status === 'error');
 
@@ -201,6 +204,8 @@ export function BatchTool() {
           </p>
         )}
       </div>
+
+      <UtmSection values={utm} onChange={(patch) => setUtm((tags) => ({ ...tags, ...patch }))} />
 
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label={t('batch.tool.style')}>

@@ -22,6 +22,7 @@ export const de: BatchPage = {
       'Die einfachste Datei ist eine Liste von Links, einer pro Zeile. Mit einer zweiten Spalte benennen Sie jede Datei, zum Beispiel „Tisch 12“ oder eine Artikelnummer.',
       'Mit einer Kopfzeile dürfen die Spalten in beliebiger Reihenfolge stehen: „url“ (oder „link“, „inhalt“, „text“) für den Inhalt des Codes, „dateiname“ oder „name“ für den Dateinamen und „beschriftung“ für eine Textzeile unter dem Code.',
       'Kommas, Semikolons und Tabulatoren funktionieren, Umlaute bleiben erhalten. Eine Zeile ohne gültigen Link wird zu einem Textcode; bis zu 500 Zeilen werden auf einmal erstellt.',
+      'Die optionalen Spalten „utm_source“, „utm_medium“ und „utm_campaign“ ergänzen jeden Link um Kampagnen-Tags, damit Sie die Codes in Ihrer eigenen Statistik unterscheiden können.',
     ],
   },
   faq: [
