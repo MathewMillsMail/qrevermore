@@ -112,6 +112,14 @@
   "generator": {
     "label": "QR-Code-Generator",
     "typesLabel": "Was soll der Code öffnen?",
+    "moreTypes": "Weitere Arten",
+    "typeGroups": {
+      "basics": "Grundlegend",
+      "messages": "Nachrichten",
+      "places": "Orte und Termine",
+      "social": "Soziale Netzwerke",
+      "payments": "Zahlungen"
+    },
     "types": {
       "url": "Link",
       "text": "Text",
@@ -186,7 +194,7 @@
       "INVALID_HANDLE": "Geben Sie einen Benutzernamen ohne Leerzeichen oder einen Link zum Profil in diesem Netzwerk ein."
     },
     "preview": {
-      "blank": "Ihr QR-Code erscheint hier, während Sie tippen.",
+      "blank": "Das ist ein Beispiel. Füllen Sie das Formular aus, um Ihren Code zu erstellen.",
       "static": "Statischer Code: Er funktioniert für immer, auch offline.",
       "size": "{size} × {size} Module",
       "label": {
@@ -203,7 +211,9 @@
         "social": "QR-Code für das Profil {value}",
         "review": "QR-Code für eine Bewertung auf {value}",
         "sepa": "QR-Code für eine SEPA-Überweisung an {value}"
-      }
+      },
+      "example": "Beispiel",
+      "exampleAlt": "Beispiel-QR-Code"
     },
     "download": {
       "png": "PNG herunterladen",

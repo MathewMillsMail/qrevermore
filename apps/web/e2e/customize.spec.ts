@@ -5,6 +5,8 @@ import { type Download, type Page, expect, test } from '@playwright/test';
 import { Resvg } from '@resvg/resvg-js';
 import jsQR from 'jsqr';
 
+import { openCustomize } from './helpers.ts';
+
 /** Reads a downloaded PNG like a phone camera would: draws it in the page, decodes the pixels. */
 async function scan(page: Page, download: Download): Promise<string | undefined> {
   const base64 = (await readFile(await download.path())).toString('base64');
@@ -35,11 +37,6 @@ const LOGO_PNG = new Resvg(
   .render()
   .asPng();
 
-async function openCustomize(page: Page) {
-  await page.getByText('Customize', { exact: true }).click();
-  await expect(page.getByTestId('customize-panel')).toBeVisible();
-}
-
 async function downloadPng(page: Page) {
   const pending = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Download PNG' }).filter({ visible: true }).click();
@@ -52,12 +49,14 @@ test('a preset and a logo still give a code that scans, at the chosen size', asy
   await openCustomize(page);
 
   await page.getByRole('radio', { name: 'Ocean' }).check();
+  await page.getByRole('tab', { name: 'Logo' }).click();
   await page.getByTestId('logo-file').setInputFiles({
     name: 'cafe.png',
     mimeType: 'image/png',
     buffer: LOGO_PNG,
   });
   await expect(page.getByText('Logo: cafe.png')).toBeVisible();
+  await page.getByRole('tab', { name: 'Advanced' }).click();
   await page.getByRole('combobox', { name: 'PNG size' }).selectOption('2048');
   await expect(page.getByRole('combobox', { name: 'Error correction' })).toContainText(
     'Automatic (H)',
@@ -85,7 +84,7 @@ test('an SVG logo with a script is only ever drawn as pixels', async ({ page }) 
   });
   await page.goto('/');
   await page.getByRole('textbox', { name: 'Website or link' }).fill('example.com');
-  await openCustomize(page);
+  await openCustomize(page, 'Logo');
   await page.getByTestId('logo-file').setInputFiles({
     name: 'evil.svg',
     mimeType: 'image/svg+xml',
@@ -103,7 +102,7 @@ test('an SVG logo with a script is only ever drawn as pixels', async ({ page }) 
 
 test('a file that is not an image is refused with a message', async ({ page }) => {
   await page.goto('/');
-  await openCustomize(page);
+  await openCustomize(page, 'Logo');
   await page.getByTestId('logo-file').setInputFiles({
     name: 'notes.txt',
     mimeType: 'text/plain',
@@ -117,22 +116,25 @@ test('a file that is not an image is refused with a message', async ({ page }) =
 test('colors warn when the contrast is too low, and shapes leave the preset', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('textbox', { name: 'Website or link' }).fill('example.com');
-  await openCustomize(page);
+  await openCustomize(page, 'Colors');
   await expect(page.getByTestId('contrast')).toContainText('scans well');
 
   await page.getByRole('textbox', { name: 'Hex code for Dots' }).fill('#cccccc');
   await expect(page.getByTestId('contrast')).toContainText('too low');
+  await page.getByRole('tab', { name: 'Templates' }).click();
   await expect(page.getByRole('radio', { name: 'Soft' })).not.toBeChecked();
 
   await page.getByRole('radio', { name: 'Classic' }).check();
+  await page.getByRole('tab', { name: 'Shape' }).click();
   await page.getByRole('radio', { name: 'Classy' }).check();
+  await page.getByRole('tab', { name: 'Templates' }).click();
   await expect(page.getByText('Custom', { exact: true })).toBeVisible();
 });
 
 test('a built-in icon becomes the logo', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('textbox', { name: 'Website or link' }).fill('example.com/wifi');
-  await openCustomize(page);
+  await openCustomize(page, 'Logo');
   await page.getByRole('button', { name: 'Wi-Fi', exact: true }).click();
   await expect(page.getByText('Logo: Wi-Fi')).toBeVisible();
   expect(await scan(page, await downloadPng(page))).toBe('https://example.com/wifi');
@@ -142,27 +144,31 @@ test('a built-in icon becomes the logo', async ({ page }) => {
 
 test('the open panel has no accessibility violations (RTL)', async ({ page }) => {
   await page.goto('/ar');
-  await page.getByText('تخصيص', { exact: true }).click();
-  await expect(page.getByTestId('customize-panel')).toBeVisible();
-  const results = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-    .analyze();
-  expect(
-    results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' | ')}`),
-  ).toEqual([]);
+  for (const tab of ['قوالب', 'الألوان', 'الشكل', 'الشعار', 'الإطار', 'متقدم']) {
+    await openCustomize(page, tab, 'تخصيص');
+    const results = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+      .analyze();
+    expect(
+      results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' | ')}`),
+      tab,
+    ).toEqual([]);
+  }
 });
 
 test('a gradient and two-part corners give a code that scans', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('textbox', { name: 'Website or link' }).fill('qrevermore.com/menu');
-  await openCustomize(page);
+  await openCustomize(page, 'Colors');
   await page.getByRole('checkbox', { name: 'Gradient on the dots' }).check();
   await page.getByRole('radio', { name: 'Radial' }).check();
   await page.getByRole('textbox', { name: 'Hex code for Corner centers' }).fill('#b91c1c');
+  await page.getByRole('tab', { name: 'Shape' }).click();
   await page
     .getByRole('group', { name: 'Corner centers' })
     .getByRole('radio', { name: 'Circle' })
     .check();
+  await page.getByRole('tab', { name: 'Templates' }).click();
   await expect(page.getByText('Custom', { exact: true })).toBeVisible();
   const svg = async () =>
     decodeURIComponent((await page.getByTestId('qr-preview').getAttribute('src')) ?? '');
@@ -174,8 +180,7 @@ test('a gradient and two-part corners give a code that scans', async ({ page }) 
 test('PDF and EPS downloads keep the design, with any frame text', async ({ page }) => {
   await page.goto('/ar');
   await page.getByRole('textbox').first().fill('qrevermore.com/menu');
-  await page.getByText('تخصيص', { exact: true }).click();
-  await expect(page.getByTestId('customize-panel')).toBeVisible();
+  await openCustomize(page, 'الإطار', 'تخصيص');
   await page.getByRole('checkbox', { name: 'إضافة إطار مع دعوة لاتخاذ إجراء' }).check();
 
   for (const format of ['pdf', 'eps'] as const) {
@@ -199,6 +204,7 @@ test('a template, a caption and a saved style', async ({ page }) => {
   await page.getByRole('textbox', { name: 'Website or link' }).fill('qrevermore.com/menu');
   await openCustomize(page);
   await page.getByRole('button', { name: 'Restaurant' }).click();
+  await page.getByRole('tab', { name: 'Frame' }).click();
   await expect(page.getByRole('textbox', { name: 'Frame text' })).toHaveValue('Scan for the menu');
   await page.getByRole('checkbox', { name: 'Show a line of text under the code' }).check();
   const svg = async () =>
@@ -227,6 +233,7 @@ test('a template, a caption and a saved style', async ({ page }) => {
     'https://qrevermore.com/menu',
   );
 
+  await page.getByRole('tab', { name: 'Templates' }).click();
   await page.getByRole('button', { name: 'Save this style' }).click();
   await page.getByRole('radio', { name: 'Classic' }).check();
   await expect.poll(svg).not.toContain('fill="#7c2d12"');
@@ -236,4 +243,40 @@ test('a template, a caption and a saved style', async ({ page }) => {
   await openCustomize(page);
   await page.getByRole('button', { name: 'Remove Style 1' }).click();
   await expect(page.getByRole('button', { name: 'Style 1', exact: true })).toHaveCount(0);
+});
+
+test('the design options are tabs: arrows, Home and End move between them', async ({ page }) => {
+  await page.goto('/');
+  await openCustomize(page);
+  const tab = (name: string) => page.getByRole('tab', { name, exact: true });
+  await expect(page.getByRole('tabpanel', { name: 'Templates' })).toBeVisible();
+  await tab('Templates').press('ArrowRight');
+  await expect(tab('Colors')).toBeFocused();
+  await expect(tab('Colors')).toHaveAttribute('aria-selected', 'true');
+  await expect(page.getByRole('tabpanel', { name: 'Colors' })).toBeVisible();
+  await expect(page.getByRole('tabpanel')).toHaveCount(1);
+  await tab('Colors').press('End');
+  await expect(tab('Advanced')).toBeFocused();
+  await tab('Advanced').press('ArrowRight');
+  await expect(tab('Templates')).toBeFocused();
+
+  // Right-to-left: the next tab is on the left.
+  await page.goto('/ar');
+  await openCustomize(page, 'قوالب', 'تخصيص');
+  await tab('قوالب').press('ArrowLeft');
+  await expect(tab('الألوان')).toBeFocused();
+});
+
+test('the design options are open on large screens and closed on phones', async ({
+  page,
+  isMobile,
+}) => {
+  await page.goto('/');
+  await page.locator('[data-generator][data-interactive]').waitFor();
+  const button = page.getByRole('button', { name: 'Customize', exact: true });
+  const panel = page.getByTestId('customize-panel');
+  await expect(button).toHaveAttribute('aria-expanded', String(!isMobile));
+  await expect(panel).toBeVisible({ visible: !isMobile });
+  await button.click();
+  await expect(panel).toBeVisible({ visible: isMobile });
 });

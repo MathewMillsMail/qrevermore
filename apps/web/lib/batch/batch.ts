@@ -1,4 +1,4 @@
-import type { QrContent } from '@qrevermore/qr';
+import { buildPayload, type QrContent } from '@qrevermore/qr';
 
 import { generate, type GenerateResult } from '../generator/result.ts';
 import { parseCsv } from './csv.ts';
@@ -78,7 +78,7 @@ export function planBatch(text: string): BatchPlan {
   const rows = body.slice(0, MAX_ROWS).map((cells, index): BatchRow => {
     const line = index + (header ? 2 : 1);
     const value = cells[contentColumn] ?? '';
-    const result = generate(contentOf(value), value.trim() === '');
+    const result = generate(buildPayload, contentOf(value), value.trim() === '');
     const base =
       slug(nameColumn >= 0 ? (cells[nameColumn] ?? '') : '') ||
       slug(value) ||

@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test';
 
+import { openCustomize } from './helpers.ts';
+
 test.describe('with clipboard access', () => {
   test.skip(
     ({ browserName }) => browserName !== 'chromium',
@@ -12,7 +14,7 @@ test.describe('with clipboard access', () => {
     await page.getByRole('radio', { name: 'Wi-Fi' }).check();
     await page.getByRole('textbox', { name: 'Network name' }).fill('Home');
     await page.getByLabel('Password', { exact: true }).fill('secret123');
-    await page.getByText('Customize', { exact: true }).click();
+    await openCustomize(page);
     await page.getByRole('radio', { name: 'Ocean' }).check();
     await expect(page.getByTestId('scan-badge')).toHaveText('Checked: it scans.');
 
@@ -31,7 +33,7 @@ test.describe('with clipboard access', () => {
     await expect(other.getByLabel('Password', { exact: true })).toHaveValue('');
     await expect(other).toHaveURL(/\/$/);
     await other.getByLabel('Password', { exact: true }).fill('secret123');
-    await other.getByText('Customize', { exact: true }).click();
+    await openCustomize(other);
     await expect(other.getByRole('radio', { name: 'Ocean' })).toBeChecked();
   });
 

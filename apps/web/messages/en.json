@@ -112,6 +112,14 @@
   "generator": {
     "label": "QR code generator",
     "typesLabel": "What should the code open?",
+    "moreTypes": "More types",
+    "typeGroups": {
+      "basics": "Basics",
+      "messages": "Messages",
+      "places": "Places and events",
+      "social": "Social",
+      "payments": "Payments"
+    },
     "types": {
       "url": "Link",
       "text": "Text",
@@ -186,7 +194,7 @@
       "INVALID_HANDLE": "Enter a username without spaces, or a link to the profile on this network."
     },
     "preview": {
-      "blank": "Your QR code appears here as you type.",
+      "blank": "This is an example. Fill in the form to make yours.",
       "static": "Static code: it works forever, even offline.",
       "size": "{size} × {size} modules",
       "label": {
@@ -203,7 +211,9 @@
         "social": "QR code for the profile {value}",
         "review": "QR code to review your place on {value}",
         "sepa": "QR code to pay {value} by SEPA transfer"
-      }
+      },
+      "example": "Example",
+      "exampleAlt": "Example QR code"
     },
     "download": {
       "png": "Download PNG",

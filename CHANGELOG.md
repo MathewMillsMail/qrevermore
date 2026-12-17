@@ -10,11 +10,14 @@ All notable changes to this project are documented here. The format follows
 
 - Home page: a gallery of 6 example designs that load in the generator, a trust strip, and a
   comparison of static and trial codes.
+- Generator: a scannable example code until something is typed, so designs can be tried at once.
 
 ### Changed
 
 - Navigation: the header links to the generator, the bulk tool, the reader, the guides and the
   FAQ, in a menu sheet on phones; the footer lists every page in columns.
+- Generator: the 6 most used types first, the others in groups behind "More types"; the design
+  options are tabs, open by default on large screens.
 - Home page: steps, tools and QR code types are cards instead of bullet lists.
 
 ## [1.3.0] - 2026-12-06

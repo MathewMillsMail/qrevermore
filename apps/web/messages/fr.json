@@ -112,6 +112,14 @@
   "generator": {
     "label": "Générateur de QR code",
     "typesLabel": "Que doit ouvrir le code ?",
+    "moreTypes": "Autres types",
+    "typeGroups": {
+      "basics": "Essentiels",
+      "messages": "Messages",
+      "places": "Lieux et événements",
+      "social": "Réseaux sociaux",
+      "payments": "Paiements"
+    },
     "types": {
       "url": "Lien",
       "text": "Texte",
@@ -186,7 +194,7 @@
       "INVALID_HANDLE": "Saisissez un nom d’utilisateur sans espace, ou un lien vers le profil sur ce réseau."
     },
     "preview": {
-      "blank": "Votre QR code apparaît ici pendant que vous tapez.",
+      "blank": "Ceci est un exemple. Remplissez le formulaire pour créer le vôtre.",
       "static": "Code statique : il marche pour toujours, même hors ligne.",
       "size": "{size} × {size} modules",
       "label": {
@@ -203,7 +211,9 @@
         "social": "QR code du profil {value}",
         "review": "QR code pour laisser un avis sur {value}",
         "sepa": "QR code pour payer {value} par virement SEPA"
-      }
+      },
+      "example": "Exemple",
+      "exampleAlt": "QR code d’exemple"
     },
     "download": {
       "png": "Télécharger en PNG",
