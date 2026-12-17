@@ -10,7 +10,6 @@ import { describe, expect, it } from 'vitest';
 
 import { encodeMatrix } from './encode.ts';
 import {
-  helveticaBoldWidth,
   type PrintEnv,
   type PrintOptions,
   type RasterImage,
@@ -18,6 +17,7 @@ import {
   renderPdf,
   renderScenePdf,
 } from './print.ts';
+import { helveticaWidth } from './helvetica.ts';
 import { businessCard, KIT_PAGES, mmToPt, tableTent, wifiCard } from './kits.ts';
 import { drawQr } from './svg.ts';
 
@@ -234,10 +234,12 @@ describe.each([
   );
 });
 
-describe('helveticaBoldWidth', () => {
-  it('uses the Helvetica-Bold widths', () => {
-    expect(helveticaBoldWidth('Scan me')).toBeCloseTo(4.113);
-    expect(helveticaBoldWidth('café')).toBeCloseTo(2.001);
+describe('helveticaWidth', () => {
+  it('uses the Helvetica widths', () => {
+    expect(helveticaWidth('Scan me', true)).toBeCloseTo(4.113);
+    expect(helveticaWidth('café', true)).toBeCloseTo(2.001);
+    expect(helveticaWidth('Scan me')).toBeCloseTo(3.946);
+    expect(helveticaWidth('Łódź')).toBeCloseTo(helveticaWidth('Lódz'), 1);
   });
 });
 
