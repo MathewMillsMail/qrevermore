@@ -153,3 +153,25 @@ test('the payment form has no accessibility violations (RTL)', async ({ page }) 
     .analyze();
   expect(results.violations.map((v) => v.id)).toEqual([]);
 });
+
+test('leaving a field that was just filled never flashes its old error', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('radio', { name: 'Wi-Fi' }).check();
+  await page.getByRole('textbox', { name: 'Network name' }).fill('Home');
+  await expect(page.getByTestId('qr-status')).toHaveText(
+    'Enter the password, or choose an open network.',
+  );
+  await page.evaluate(() => {
+    const form = document.querySelector('[data-generator] > div') as HTMLElement;
+    Object.assign(window, { flashes: 0 });
+    new MutationObserver(() => {
+      if (form.textContent?.includes('Enter the password'))
+        (window as unknown as { flashes: number }).flashes++;
+    }).observe(form, { childList: true, subtree: true });
+  });
+  const password = page.getByLabel('Password', { exact: true });
+  await password.fill('secret123');
+  await password.press('Tab');
+  await expect(page.getByTestId('scan-badge')).toHaveText('Checked: it scans.');
+  expect(await page.evaluate(() => (window as unknown as { flashes: number }).flashes)).toBe(0);
+});

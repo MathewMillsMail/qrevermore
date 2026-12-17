@@ -106,6 +106,7 @@ await writeFile(
         '/_next/*',
         '/icons/*',
         '/og/*',
+        '/designs/*',
         ...LOCALE_CODES.filter((l) => l !== DEFAULT_LOCALE).flatMap((l) => [`/${l}`, `/${l}/*`]),
         ...files.map((f) => `/${f}`),
       ],

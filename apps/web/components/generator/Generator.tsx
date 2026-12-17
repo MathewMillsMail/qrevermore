@@ -143,12 +143,18 @@ export function Generator({ initialType = 'url' }: { initialType?: QrContentType
     return { result: fresh, label: describe(fresh), design: state.design };
   };
 
+  // The result runs a moment behind the form: an error that is already fixed must not show, as it
+  // would also move what is below just as it is tapped.
+  const settled = debounced === state;
   const errorFor = useCallback(
     (field: string) =>
-      result.status === 'error' && ERROR_FIELD[result.code] === field && visited.has(field)
+      settled &&
+      result.status === 'error' &&
+      ERROR_FIELD[result.code] === field &&
+      visited.has(field)
         ? t(`generator.errors.${result.code}`)
         : undefined,
-    [result, visited, t],
+    [settled, result, visited, t],
   );
   const onBlurField = useCallback(
     (field: string) =>
@@ -174,15 +180,33 @@ export function Generator({ initialType = 'url' }: { initialType?: QrContentType
     () => false,
   );
 
-  // A design link (#d=…) opens the generator on that design, then leaves a clean address.
+  // Fragments the generator reads, then removes from the address: a design link (#d=…), and a
+  // template of the home gallery (#template=…), which also brings the generator into view.
+  const sectionRef = useRef<HTMLElement>(null);
   useEffect(() => {
-    if (!window.location.hash.startsWith('#d=')) return;
-    void import('@/lib/generator/link.ts').then(({ decodeDesign }) => {
-      const shared = decodeDesign(window.location.hash);
-      if (shared) dispatch({ kind: 'restore', state: shared });
-      window.history.replaceState(null, '', window.location.pathname + window.location.search);
-    });
-  }, []);
+    const read = async () => {
+      const { hash, pathname, search } = window.location;
+      if (hash.startsWith('#d=')) {
+        const { decodeDesign } = await import('@/lib/generator/link.ts');
+        const shared = decodeDesign(hash);
+        if (shared) dispatch({ kind: 'restore', state: shared });
+      } else if (hash.startsWith('#template=')) {
+        const { templateFromHash, templatePatch } = await import('@/lib/generator/templates.ts');
+        const template = templateFromHash(hash);
+        if (template) {
+          const cta = t(`generator.customize.frame.cta.${template.cta}`);
+          dispatch({ kind: 'design', patch: templatePatch(template, cta) });
+          sectionRef.current?.focus({ preventScroll: true });
+          sectionRef.current?.scrollIntoView();
+        }
+      } else return;
+      window.history.replaceState(null, '', pathname + search);
+    };
+    void read();
+    const onHashChange = () => void read();
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, [t]);
 
   const [historyVersion, setHistoryVersion] = useState(0);
   const latestWithSave = () => {
@@ -225,10 +249,12 @@ export function Generator({ initialType = 'url' }: { initialType?: QrContentType
   return (
     <>
       <section
+        ref={sectionRef}
+        tabIndex={-1}
         data-generator
         data-interactive={interactive || undefined}
         aria-label={t('generator.label')}
-        className="grid w-full grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start lg:gap-10 lg:pb-0"
+        className="grid w-full scroll-mt-4 grid-cols-[minmax(0,1fr)] gap-6 outline-none lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start lg:gap-10 lg:pb-0"
       >
         <div className="flex min-w-0 flex-col gap-6">
           <TypePicker value={state.type} onChange={selectType} />

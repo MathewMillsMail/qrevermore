@@ -13,6 +13,7 @@ export const en: TypePagesContent = {
         'Turn any link into a QR code that never expires: menus, websites, forms, videos. Free, no sign-up, made on your device, PNG or SVG.',
       h1: 'QR code for a link',
       name: 'Link QR code',
+      card: 'Open a website, a menu or a form.',
       intro:
         'A link QR code opens a web page when someone points their phone camera at it. The link is stored in the code itself, so it keeps working as long as the page exists.',
       how: {
@@ -52,6 +53,7 @@ export const en: TypePagesContent = {
         'Put any text in a QR code: a message, a serial number, instructions. It shows up on the phone without internet. Free, private, PNG or SVG.',
       h1: 'QR code for text',
       name: 'Text QR code',
+      card: 'Show a short message, even offline.',
       intro:
         'A text QR code shows a piece of text on the phone that scans it, with no internet needed. It suits short messages, codes, instructions or labels.',
       how: {
@@ -91,6 +93,7 @@ export const en: TypePagesContent = {
         'Let guests join your Wi-Fi by scanning a QR code, no password to type. Works on iPhone and Android. Free, and your password never leaves your device.',
       h1: 'Wi-Fi QR code',
       name: 'Wi-Fi QR code',
+      card: 'Join the network without typing the password.',
       intro:
         'A Wi-Fi QR code lets guests join your network by pointing their camera at it: no password to spell out. iPhone and Android cameras both read it.',
       how: {
@@ -130,6 +133,7 @@ export const en: TypePagesContent = {
         'Share your contact details with a QR code: phone, email, company, address. Phones save it to contacts in one tap. Free, private, PNG or SVG.',
       h1: 'Contact card QR code (vCard)',
       name: 'Contact QR code',
+      card: 'Save your contact details in one scan.',
       intro:
         'A contact QR code holds a digital business card (vCard). When someone scans it, their phone offers to save your name, phone, email and address to their contacts.',
       how: {
@@ -169,6 +173,7 @@ export const en: TypePagesContent = {
         'Make a QR code that opens a new email with the address, subject and message ready to send. Free, no sign-up, made on your device.',
       h1: 'Email QR code',
       name: 'Email QR code',
+      card: 'Start an email that is already addressed.',
       intro:
         'An email QR code opens the phone’s mail app with a new message already addressed, and optionally a subject and a text. The person only has to press send.',
       how: {
@@ -208,6 +213,7 @@ export const en: TypePagesContent = {
         'Make a QR code that opens a text message to your number, with the message already written. Great for sign-ups and orders. Free and private.',
       h1: 'SMS QR code',
       name: 'SMS QR code',
+      card: 'Send a text message that is already written.',
       intro:
         'An SMS QR code opens the phone’s messages app with your number and a ready-made text. People just press send to reach you.',
       how: {
@@ -247,6 +253,7 @@ export const en: TypePagesContent = {
         'Make a QR code that calls your phone number in one tap: shops, taxis, help lines, posters. Free, no sign-up, PNG or SVG, made on your device.',
       h1: 'Phone call QR code',
       name: 'Phone QR code',
+      card: 'Call your number in one tap.',
       intro:
         'A phone QR code shows your number on the screen of whoever scans it, ready to call in one tap. No typing, no wrong digits.',
       how: {
@@ -286,6 +293,7 @@ export const en: TypePagesContent = {
         'Make a QR code that opens a WhatsApp chat with you, with a message ready to send. For shops, restaurants and freelancers. Free and private.',
       h1: 'WhatsApp QR code',
       name: 'WhatsApp QR code',
+      card: 'Open a chat with you on WhatsApp.',
       intro:
         'A WhatsApp QR code opens a chat with your number in WhatsApp, with a first message already written. Customers reach you without saving your number.',
       how: {
@@ -325,6 +333,7 @@ export const en: TypePagesContent = {
         'Make a QR code that opens an address or GPS coordinates in the phone’s map app, ready for directions. Free, works on iPhone and Android.',
       h1: 'Location QR code',
       name: 'Location QR code',
+      card: 'Show the way to your address.',
       intro:
         'A location QR code opens a place in the phone’s map app, ready for directions. Use an address or GPS coordinates.',
       how: {
@@ -364,6 +373,7 @@ export const en: TypePagesContent = {
         'Make a QR code that adds your event to the phone’s calendar: title, date, time, place. For posters, invitations and tickets. Free and private.',
       h1: 'Calendar event QR code',
       name: 'Event QR code',
+      card: 'Add your event to a calendar.',
       intro:
         'An event QR code offers to add your event to the calendar of whoever scans it, with its date, time, place and details. Nobody forgets the date.',
       how: {
@@ -403,6 +413,7 @@ export const en: TypePagesContent = {
         'Make a QR code that opens your Instagram, TikTok, Facebook, YouTube, LinkedIn, X or Telegram profile. Free, no sign-up, never expires.',
       h1: 'QR code for social media',
       name: 'Social media QR code',
+      card: 'Open your profile on a social network.',
       intro:
         'A social media QR code opens your profile in the Instagram, TikTok, Facebook, YouTube, LinkedIn, X or Telegram app, so people can follow you in one scan instead of searching for your name.',
       how: {
@@ -442,6 +453,7 @@ export const en: TypePagesContent = {
         'Get more Google reviews: a QR code that opens the review box of your business on Google. Free, no sign-up, no subscription, never expires.',
       h1: 'QR code for Google reviews',
       name: 'Google review QR code',
+      card: 'Ask happy customers for a review.',
       intro:
         'A Google review QR code opens the “write a review” box of your business on Google, with the stars ready to tap. Customers leave a review in a few seconds, without searching for you.',
       how: {
@@ -481,6 +493,7 @@ export const en: TypePagesContent = {
         'Make an EPC QR code for SEPA transfers: banking apps fill in the IBAN, the name, the amount and the reference. Free, private, never expires.',
       h1: 'QR code for a SEPA payment',
       name: 'SEPA payment QR code',
+      card: 'Fill in a bank transfer in euros.',
       intro:
         'A SEPA payment QR code (the EPC standard, also called GiroCode) fills in a bank transfer in the payer’s banking app: your name, your IBAN, the amount and the reference. Nobody types an IBAN by hand.',
       how: {

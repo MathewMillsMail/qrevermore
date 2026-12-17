@@ -7,8 +7,8 @@ export function Faq({
   items: ReadonlyArray<{ q: string; a: string }>;
 }) {
   return (
-    <section aria-labelledby="faq-title">
-      <h2 id="faq-title" className="text-xl font-semibold">
+    <section id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" className="text-2xl font-semibold tracking-tight">
         {title}
       </h2>
       <dl className="mt-4 flex flex-col gap-4">

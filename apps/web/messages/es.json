@@ -8,7 +8,16 @@
   },
   "header": {
     "home": "Inicio de {name}",
-    "reader": "Lector de QR"
+    "nav": "Navegación principal",
+    "links": {
+      "generator": "Generador",
+      "batch": "En masa",
+      "reader": "Lector",
+      "guides": "Guías",
+      "faq": "Preguntas"
+    },
+    "menu": "Menú",
+    "closeMenu": "Cerrar el menú"
   },
   "language": {
     "label": "Idioma: {language}. Cambiar idioma",
@@ -33,13 +42,28 @@
     "guides": "Guías",
     "cookies": "Configurar cookies",
     "reader": "Lector de QR",
-    "batch": "Generación masiva"
+    "batch": "Generación masiva",
+    "toolsTitle": "Herramientas",
+    "typesTitle": "Tipos de código QR",
+    "generator": "Generador de códigos QR"
   },
   "home": {
     "hero": {
       "title": "Generador de códigos QR gratis: códigos que funcionan para siempre",
       "subtitle": "Crea un código QR para un enlace, una red wifi, un contacto o un texto. Está listo mientras escribes.",
       "free": "Gratis · Sin registro · Sin marca de agua · Tus datos se quedan en tu dispositivo"
+    },
+    "trust": {
+      "label": "Por qué puedes confiar",
+      "free": "Gratis y sin límites",
+      "account": "Sin cuenta",
+      "offline": "Funciona sin conexión",
+      "source": "Código abierto"
+    },
+    "gallery": {
+      "title": "Empieza con un diseño",
+      "intro": "Elige uno: se carga en el generador con sus colores, formas y llamada a la acción. Luego añade tu contenido.",
+      "use": "Usar el diseño «{name}»"
     },
     "how": {
       "title": "¿Cómo funciona?",
@@ -58,12 +82,24 @@
       "q4": "¿Qué formato: PNG, SVG, PDF o EPS?",
       "a4": "El PNG funciona en todas partes, en pantalla y para la mayoría de impresiones. SVG, PDF y EPS son archivos vectoriales que se ven nítidos a cualquier tamaño, con tus colores, degradado, logo y marco: ideales para imprentas y grandes formatos."
     },
-    "why": {
-      "title": "¿Por qué crear tu código QR con QRevermore?",
-      "free": "Gratis de verdad: sin registro, sin marca de agua, sin anuncios, en PNG, SVG, PDF y EPS a cualquier tamaño.",
-      "forever": "Códigos estáticos que nunca caducan: sin redirección ni pruebas que apaguen tus códigos impresos.",
-      "private": "Privado por diseño: tus enlaces, contraseñas wifi y contactos nunca salen de tu dispositivo.",
-      "checked": "Comprobado antes de descargar: cada código se lee de nuevo, con un arreglo de un clic si un diseño podría no escanearse."
+    "compare": {
+      "title": "¿Código estático o código de prueba?",
+      "intro": "Muchos generadores «gratis» te dan un código que pasa por sus servidores y puede dejar de funcionar tras la prueba. Esta es la diferencia.",
+      "criterion": "Qué comparar",
+      "ours": "Código estático, hecho aquí",
+      "trial": "Código de prueba típico",
+      "expiresLabel": "¿Caduca?",
+      "expiresOurs": "Nunca: el contenido está en el propio código",
+      "expiresTrial": "A menudo, al acabar la prueba",
+      "accountLabel": "¿Hace falta una cuenta?",
+      "accountOurs": "No",
+      "accountTrial": "Normalmente, sí",
+      "watermarkLabel": "¿Lleva marca de agua?",
+      "watermarkOurs": "Ninguna",
+      "watermarkTrial": "A veces, hasta que pagas",
+      "dataLabel": "¿Adónde van tus datos?",
+      "dataOurs": "A ningún sitio: se quedan en tu dispositivo",
+      "dataTrial": "A los servidores del servicio"
     },
     "tools": {
       "title": "Más herramientas gratis",

@@ -1,11 +1,14 @@
+import { Files, Printer, ScanLine, WifiOff } from 'lucide-react';
 import type { Metadata } from 'next';
-import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { CloudNotice } from '@/components/CloudNotice.tsx';
 import { Generator } from '@/components/generator/Generator.tsx';
+import { CodeComparison } from '@/components/home/CodeComparison.tsx';
+import { DesignGallery } from '@/components/home/DesignGallery.tsx';
+import { TrustStrip } from '@/components/home/TrustStrip.tsx';
 import { JsonLd } from '@/components/JsonLd.tsx';
 import { Faq } from '@/components/seo/Faq.tsx';
-import { Section } from '@/components/seo/Prose.tsx';
 import { TypeLinks } from '@/components/seo/TypeLinks.tsx';
 import { GuideLinks } from '@/components/seo/GuideLinks.tsx';
 import { Link } from '@/i18n/navigation.ts';
@@ -20,17 +23,28 @@ export async function generateMetadata({ params }: PageProps<'/[locale]'>): Prom
   return { alternates: alternatesFor(locale as Locale, '/') };
 }
 
-/**
- * The home page is the tool: headline, the tool, then short answer-first content that search
- * engines and AI answers can quote (how it works, FAQ), crawlable without JavaScript.
- */
+const TOOLS = [
+  { key: 'batch', Icon: Files, href: '/batch' },
+  { key: 'reader', Icon: ScanLine, href: '/qr-code-reader' },
+  { key: 'print', Icon: Printer, href: null },
+  { key: 'offline', Icon: WifiOff, href: null },
+] as const;
+
+const headingClass = 'text-2xl font-semibold tracking-tight';
+const cardClass =
+  'flex flex-col gap-3 rounded-(--radius-card) border border-zinc-200 p-5 text-zinc-700 dark:border-zinc-800 dark:text-zinc-300';
 const linkClass =
   'font-medium text-accent underline underline-offset-2 hover:no-underline dark:text-accent-on-dark';
 
+/**
+ * The home page is the tool: headline, the tool, then example designs and short answer-first content that search
+ * engines and AI answers can quote (how it works, FAQ), crawlable without JavaScript.
+ */
 export default async function HomePage({ params }: PageProps<'/[locale]'>) {
   const { locale } = await params;
   setRequestLocale(locale as Locale);
   const t = await getTranslations();
+  const format = await getFormatter();
   const steps = [t('home.how.step1'), t('home.how.step2'), t('home.how.step3')];
   const faq = [1, 2, 3, 4].map((n) => ({ q: t(`home.faq.q${n}`), a: t(`home.faq.a${n}`) }));
 
@@ -52,54 +66,61 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
         </p>
       </div>
       <Generator />
-      <div className="mt-6 flex w-full max-w-3xl flex-col gap-10">
-        <CloudNotice />
-        <Section id="why" title={t('home.why.title')}>
-          <ul className="flex list-disc flex-col gap-2 ps-5">
-            {[
-              t('home.why.free'),
-              t('home.why.forever'),
-              t('home.why.private'),
-              t('home.why.checked'),
-            ].map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </Section>
-        <Section id="how-it-works" title={t('home.how.title')}>
-          <ol className="flex list-decimal flex-col gap-2 ps-5">
-            {steps.map((step) => (
-              <li key={step}>{step}</li>
-            ))}
-          </ol>
-        </Section>
-        <Section id="tools" title={t('home.tools.title')}>
-          <ul className="flex list-disc flex-col gap-2 ps-5">
-            {(['batch', 'reader'] as const).map((tool) => (
-              <li key={tool}>
-                {t.rich(`home.tools.${tool}`, {
-                  link: (chunks) => (
-                    <Link
-                      href={tool === 'batch' ? '/batch' : '/qr-code-reader'}
-                      className={linkClass}
-                    >
-                      {chunks}
-                    </Link>
-                  ),
-                })}
+      <TrustStrip />
+      <div className="mt-8 flex w-full flex-col gap-14">
+        <DesignGallery />
+        <section aria-labelledby="how-it-works">
+          <h2 id="how-it-works" className={headingClass}>
+            {t('home.how.title')}
+          </h2>
+          <ol className="mt-5 grid gap-4 md:grid-cols-3">
+            {steps.map((step, i) => (
+              <li key={step} className={cardClass}>
+                <span
+                  aria-hidden="true"
+                  className="flex size-9 items-center justify-center rounded-full bg-accent font-semibold text-white"
+                >
+                  {format.number(i + 1)}
+                </span>
+                {step}
               </li>
             ))}
-            <li>{t('home.tools.print')}</li>
-            <li>{t('home.tools.offline')}</li>
-          </ul>
-        </Section>
-        <Faq title={t('home.faq.title')} items={faq} />
-        <GuideLinks locale={locale as Locale} />
+          </ol>
+        </section>
+        <CodeComparison />
         <TypeLinks
           locale={locale as Locale}
           current="url"
           title={typePages(locale as Locale).ui.otherTypes}
         />
+        <section aria-labelledby="tools">
+          <h2 id="tools" className={headingClass}>
+            {t('home.tools.title')}
+          </h2>
+          <ul className="mt-5 grid gap-4 sm:grid-cols-2">
+            {TOOLS.map(({ key, Icon, href }) => (
+              <li key={key} className={cardClass}>
+                <Icon className="size-6 text-accent dark:text-accent-on-dark" aria-hidden="true" />
+                <p>
+                  {href
+                    ? t.rich(`home.tools.${key}`, {
+                        link: (chunks) => (
+                          <Link href={href} className={linkClass}>
+                            {chunks}
+                          </Link>
+                        ),
+                      })
+                    : t(`home.tools.${key}`)}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <div className="grid gap-14 lg:grid-cols-2 lg:gap-10">
+          <Faq title={t('home.faq.title')} items={faq} />
+          <GuideLinks locale={locale as Locale} />
+        </div>
+        <CloudNotice />
       </div>
     </div>
   );
