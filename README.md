@@ -36,6 +36,8 @@ and Arabic.
   warns about dynamic QR services that can stop working and about links that look like phishing.
 - **Works offline** once visited (service worker), with no account and no tracking without
   consent.
+- **Installable app**: other apps can share a link, a text or an image with it, on the device
+  only. Its store pictures are made by `pnpm --filter @qrevermore/web app-screenshots`.
 
 <table>
   <tr>

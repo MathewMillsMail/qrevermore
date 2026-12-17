@@ -12,7 +12,8 @@
     "test:e2e": "playwright test",
     "js-budget": "node scripts/js-budget.js",
     "lighthouse": "lhci autorun --config=./lighthouserc.cjs",
-    "icons": "node scripts/icons.ts"
+    "icons": "node scripts/icons.ts",
+    "app-screenshots": "node scripts/app-screenshots.ts"
   },
   "dependencies": {
     "@qrevermore/qr": "workspace:*",

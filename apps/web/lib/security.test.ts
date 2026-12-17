@@ -51,6 +51,15 @@ describe('security headers', () => {
     );
   });
 
+  it('allows what the installed app needs, on this site only', () => {
+    const csp = contentSecurityPolicy(production);
+    // Its manifest, its worker, and the share target, which is a form sent to our own origin.
+    for (const name of ['manifest-src', 'worker-src', 'form-action'])
+      expect(directive(csp, name)).toEqual(["'self'"]);
+    const permissions = securityHeaders(production).find((h) => h.key === 'Permissions-Policy');
+    expect(permissions?.value).toContain('camera=(self)');
+  });
+
   it('reads origins from URLs', () => {
     expect(originOf('https://api.example.com/v1')).toBe('https://api.example.com');
     expect(originOf('')).toBeNull();

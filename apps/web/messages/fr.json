@@ -19,6 +19,21 @@
     "menu": "Menu",
     "closeMenu": "Fermer le menu"
   },
+  "install": {
+    "button": "Installer l’application",
+    "short": "Installer",
+    "ios": "Sur iPhone ou iPad : touchez Partager, puis « Sur l’écran d’accueil ».",
+    "shortcuts": {
+      "wifi": "Code Wi-Fi",
+      "link": "Code pour un lien",
+      "reader": "Lire un QR code",
+      "batch": "Codes en masse"
+    },
+    "screenshots": {
+      "phone": "Le générateur sur téléphone",
+      "desktop": "Le générateur sur ordinateur"
+    }
+  },
   "language": {
     "label": "Langue : {language}. Changer de langue",
     "suggestion": {

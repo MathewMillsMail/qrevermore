@@ -19,6 +19,21 @@
     "menu": "القائمة",
     "closeMenu": "إغلاق القائمة"
   },
+  "install": {
+    "button": "تثبيت التطبيق",
+    "short": "تثبيت",
+    "ios": "على iPhone أو iPad: اضغط على «مشاركة» ثم «إضافة إلى الشاشة الرئيسية».",
+    "shortcuts": {
+      "wifi": "رمز Wi-Fi",
+      "link": "رمز لرابط",
+      "reader": "قراءة رمز QR",
+      "batch": "رموز بالجملة"
+    },
+    "screenshots": {
+      "phone": "المولّد على الهاتف",
+      "desktop": "المولّد على الحاسوب"
+    }
+  },
   "language": {
     "label": "اللغة: {language}. تغيير اللغة",
     "suggestion": {
