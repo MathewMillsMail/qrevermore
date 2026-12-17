@@ -140,6 +140,30 @@
       "placeholder": "ejemplo.es/menu",
       "hint": "Si no pones https://, lo añadimos."
     },
+    "utm": {
+      "title": "Mide los escaneos en tus estadísticas",
+      "help": "Se añaden etiquetas al enlace: cada escaneo aparece como una visita en tus propias estadísticas (Google Analytics, Matomo, Plausible…). El código sigue siendo estático y nada pasa por QRevermore.",
+      "presetsLabel": "¿Dónde estará el código?",
+      "presets": {
+        "poster": "Cartel",
+        "flyer": "Folleto",
+        "businessCard": "Tarjeta de visita",
+        "packaging": "Embalaje",
+        "tableTent": "Expositor de mesa",
+        "event": "Evento"
+      },
+      "source": "Fuente (utm_source)",
+      "sourceHint": "El lugar donde se escanea.",
+      "medium": "Medio (utm_medium)",
+      "mediumHint": "«qr» si lo dejas vacío.",
+      "campaign": "Campaña (utm_campaign)",
+      "campaignHint": "Un nombre fácil de reconocer en tus informes. Escríbelo siempre igual.",
+      "term": "Término (utm_term), opcional",
+      "content": "Contenido (utm_content), opcional",
+      "result": "Enlace del código",
+      "copy": "Copiar el enlace",
+      "copied": "Enlace copiado"
+    },
     "text": {
       "label": "Tu texto",
       "placeholder": "Escribe el texto que irá en el código…"
@@ -674,7 +698,7 @@
     "tool": {
       "label": "Generador de códigos QR masivo",
       "list": "Enlaces o CSV, un código por fila",
-      "hint": "Pega enlaces o texto, uno por línea, o un CSV con las columnas url, nombre y etiqueta. Hasta {max} filas.",
+      "hint": "Pega enlaces o texto, uno por línea, o un CSV con las columnas url, nombre y etiqueta. Hasta {max} filas. Las columnas utm_source, utm_medium y utm_campaign etiquetan cada enlace.",
       "file": "Abrir un archivo CSV",
       "example": "Cargar un ejemplo",
       "fileTooBig": "Este archivo es demasiado grande: una lista de enlaces pesa mucho menos de 2 MB.",

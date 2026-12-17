@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { NO_UTM } from '../generator/utm.ts';
 import { contentOf, MAX_ROWS, planBatch, slug } from './batch.ts';
 import { detectSeparator, parseCsv } from './csv.ts';
 import { crc32, zip } from './zip.ts';
@@ -53,6 +54,25 @@ describe('planBatch', () => {
     expect(plan.rows).toHaveLength(MAX_ROWS);
     expect(plan.skipped).toBe(3);
     expect(plan.rows[0]?.name).toBe('code-0');
+  });
+
+  it('tags links from the utm columns, then from the tags of the whole batch', () => {
+    const tags = { ...NO_UTM, utmSource: 'table-tent', utmCampaign: 'summer' };
+    const payloads = (csv: string, all = NO_UTM) =>
+      planBatch(csv, all).rows.map((r) => (r.result.status === 'ready' ? r.result.payload : null));
+    const csv = 'url,UTM_Source,utm_campaign\na.com/1,flyer,spring\na.com/2,,\nHello,flyer,x\n';
+    expect(payloads(csv)).toEqual([
+      'https://a.com/1?utm_source=flyer&utm_medium=qr&utm_campaign=spring',
+      'https://a.com/2',
+      'Hello',
+    ]);
+    expect(payloads(csv, tags)).toEqual([
+      'https://a.com/1?utm_source=flyer&utm_medium=qr&utm_campaign=spring',
+      'https://a.com/2?utm_source=table-tent&utm_medium=qr&utm_campaign=summer',
+      'Hello',
+    ]);
+    // File names and captions come from the link itself, not from its tags.
+    expect(planBatch('a.com/1', tags).rows[0]?.name).toBe('a-com-1');
   });
 
   it('turns links into link codes and the rest into text', () => {

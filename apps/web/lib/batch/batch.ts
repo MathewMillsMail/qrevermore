@@ -1,6 +1,7 @@
 import { buildPayload, type QrContent } from '@qrevermore/qr';
 
 import { generate, type GenerateResult } from '../generator/result.ts';
+import { addUtm, NO_UTM, UTM_KEYS, type UtmTags } from '../generator/utm.ts';
 import { parseCsv } from './csv.ts';
 
 /** Rows read from one file: enough for a menu, a shop's shelves or an event's badges. */
@@ -16,6 +17,15 @@ const CAPTION_HEADERS =
 
 /** A link a person would type: a scheme, or a domain name with no spaces. */
 const LOOKS_LIKE_URL = /^(?:https?:\/\/\S+|(?:[a-z0-9-]+\.)+[a-z]{2,}(?:[/?#]\S*)?)$/i;
+
+/** Campaign columns, named like the tags they fill. */
+const UTM_HEADERS: Record<keyof UtmTags, RegExp> = {
+  utmSource: /^utm_source$/i,
+  utmMedium: /^utm_medium$/i,
+  utmCampaign: /^utm_campaign$/i,
+  utmTerm: /^utm_term$/i,
+  utmContent: /^utm_content$/i,
+};
 
 export interface BatchRow {
   /** Line number in the file, from 1, for error messages. */
@@ -56,17 +66,24 @@ export function contentOf(value: string): QrContent {
     : { type: 'text', text: value.replace(/\r\n?/g, '\n') };
 }
 
-/** Reads a CSV (or a plain list, one item per line) into the codes to make. */
-export function planBatch(text: string): BatchPlan {
+/**
+ * Reads a CSV (or a plain list, one item per line) into the codes to make. `tags` are the
+ * campaign tags of every link; a row's own utm_* columns win over them.
+ */
+export function planBatch(text: string, tags: UtmTags = NO_UTM): BatchPlan {
   const table = parseCsv(text);
   const first = table[0] ?? [];
   const header = first.some(
     (cell) =>
       CONTENT_HEADERS.test(cell.trim()) ||
       NAME_HEADERS.test(cell.trim()) ||
-      CAPTION_HEADERS.test(cell.trim()),
+      CAPTION_HEADERS.test(cell.trim()) ||
+      UTM_KEYS.some((key) => UTM_HEADERS[key].test(cell.trim())),
   );
   const find = (pattern: RegExp) => (header ? first.findIndex((c) => pattern.test(c.trim())) : -1);
+  const utmColumns = UTM_KEYS.map((key) => [key, find(UTM_HEADERS[key])] as const).filter(
+    ([, column]) => column >= 0,
+  );
   const contentColumn = Math.max(0, find(CONTENT_HEADERS));
   let nameColumn = find(NAME_HEADERS);
   const captionColumn = find(CAPTION_HEADERS);
@@ -78,7 +95,15 @@ export function planBatch(text: string): BatchPlan {
   const rows = body.slice(0, MAX_ROWS).map((cells, index): BatchRow => {
     const line = index + (header ? 2 : 1);
     const value = cells[contentColumn] ?? '';
-    const result = generate(buildPayload, contentOf(value), value.trim() === '');
+    const content = contentOf(value);
+    if (content.type === 'url') {
+      const own = utmColumns.flatMap(([key, column]) => {
+        const cell = (cells[column] ?? '').trim();
+        return cell ? [[key, cell]] : [];
+      });
+      content.url = addUtm(content.url, { ...tags, ...Object.fromEntries(own) } as UtmTags);
+    }
+    const result = generate(buildPayload, content, value.trim() === '');
     const base =
       slug(nameColumn >= 0 ? (cells[nameColumn] ?? '') : '') ||
       slug(value) ||

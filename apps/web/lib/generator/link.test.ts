@@ -56,7 +56,7 @@ describe('design links', () => {
   });
 
   it('keeps the preset name when the style still matches it', () => {
-    const state = { ...INITIAL_STATE, url: { url: 'example.com' } };
+    const state = { ...INITIAL_STATE, url: { ...INITIAL_STATE.url, url: 'example.com' } };
     expect(decodeDesign(encodeDesign(state))?.design.preset).toBe('soft');
   });
 
@@ -73,7 +73,7 @@ describe('design links', () => {
       }),
     );
     const restored = decodeDesign(`${LINK_PREFIX}${bad}`);
-    expect(restored?.url).toEqual({ url: '' });
+    expect(restored?.url).toEqual(INITIAL_STATE.url);
     expect(restored?.design).toMatchObject({
       foreground: DEFAULT_DESIGN.foreground,
       dotStyle: DEFAULT_DESIGN.dotStyle,
@@ -87,7 +87,7 @@ describe('design links', () => {
   it('round-trips the gradient and both parts of the eyes', () => {
     const state: GeneratorState = {
       ...INITIAL_STATE,
-      url: { url: 'example.com' },
+      url: { ...INITIAL_STATE.url, url: 'example.com' },
       design: {
         ...DEFAULT_DESIGN,
         preset: null,

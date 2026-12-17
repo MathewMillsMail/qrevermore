@@ -11,6 +11,8 @@ All notable changes to this project are documented here. The format follows
 - Home page: a gallery of 6 example designs that load in the generator, a trust strip, and a
   comparison of static and trial codes.
 - Generator: a scannable example code until something is typed, so designs can be tried at once.
+- Link codes: campaign tags (UTM) with ready-made choices, so scans show up in the site's own
+  analytics; in the bulk tool, `utm_*` columns or one set of tags for every row.
 
 ### Changed
 

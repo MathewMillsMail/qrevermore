@@ -18,6 +18,7 @@ const sourceDirs = ['app', 'components', 'lib', 'i18n'];
 const DYNAMIC_PREFIXES = [
   'generator.types.',
   'generator.typeGroups.',
+  'generator.utm.presets.',
   'generator.vcard.',
   'generator.wifi.security',
   'generator.customize.presets.',

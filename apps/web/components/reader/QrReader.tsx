@@ -54,7 +54,7 @@ const hasCamera = () => Boolean(navigator.mediaDevices?.getUserMedia);
 function generatorLink(locale: Locale, result: ReadResult, finalUrl?: string): string {
   const url = finalUrl ?? (result.durability.status === 'link' ? result.text.trim() : null);
   const state = url
-    ? { ...INITIAL_STATE, type: 'url' as const, url: { url } }
+    ? { ...INITIAL_STATE, type: 'url' as const, url: { ...INITIAL_STATE.url, url } }
     : { ...INITIAL_STATE, type: 'text' as const, text: { text: result.text } };
   return `${localizedPath(locale, '/')}${encodeDesign(state)}`;
 }

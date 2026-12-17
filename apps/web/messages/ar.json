@@ -140,6 +140,30 @@
       "placeholder": "example.com/menu",
       "hint": "نضيف https:// إذا لم تكتبه."
     },
+    "utm": {
+      "title": "تتبّع عمليات المسح في إحصاءاتك",
+      "help": "تُضاف وسوم إلى الرابط، فتظهر كل عملية مسح كزيارة في إحصاءات موقعك (Google Analytics أو Matomo أو Plausible…). يبقى الرمز ثابتًا ولا يمرّ شيء عبر QRevermore.",
+      "presetsLabel": "أين سيوضع الرمز؟",
+      "presets": {
+        "poster": "ملصق",
+        "flyer": "منشور",
+        "businessCard": "بطاقة عمل",
+        "packaging": "عبوة",
+        "tableTent": "حامل طاولة",
+        "event": "فعالية"
+      },
+      "source": "المصدر (utm_source)",
+      "sourceHint": "المكان الذي يُمسح فيه الرمز.",
+      "medium": "الوسيط (utm_medium)",
+      "mediumHint": "«qr» إذا تركته فارغًا.",
+      "campaign": "الحملة (utm_campaign)",
+      "campaignHint": "اسم تتعرّف عليه في تقاريرك. اكتبه بالطريقة نفسها دائمًا.",
+      "term": "المصطلح (utm_term)، اختياري",
+      "content": "المحتوى (utm_content)، اختياري",
+      "result": "الرابط في الرمز",
+      "copy": "نسخ الرابط",
+      "copied": "نُسخ الرابط"
+    },
     "text": {
       "label": "نصّك",
       "placeholder": "اكتب النص الذي تريد وضعه في الرمز…"
@@ -674,7 +698,7 @@
     "tool": {
       "label": "إنشاء رموز QR بالجملة",
       "list": "روابط أو CSV، رمز لكل سطر",
-      "hint": "الصق روابط أو نصًا، سطرًا لكل عنصر، أو ملف CSV بأعمدة url وname وcaption. حتى {max} سطر.",
+      "hint": "الصق روابط أو نصًا، سطرًا لكل عنصر، أو ملف CSV بأعمدة url وname وcaption. حتى {max} سطر. تضيف الأعمدة utm_source وutm_medium وutm_campaign وسومًا إلى كل رابط.",
       "file": "فتح ملف CSV",
       "example": "تحميل مثال",
       "fileTooBig": "هذا الملف كبير جدًا: قائمة الروابط أصغر بكثير من 2 ميغابايت.",

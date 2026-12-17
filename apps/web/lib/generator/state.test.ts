@@ -46,7 +46,7 @@ describe('isBlank', () => {
 
 describe('contentOf', () => {
   it('maps each form to engine content', () => {
-    expect(contentOf({ ...INITIAL_STATE, url: { url: 'x.com' } })).toEqual({
+    expect(contentOf({ ...INITIAL_STATE, url: { ...INITIAL_STATE.url, url: 'x.com' } })).toEqual({
       type: 'url',
       url: 'x.com',
     });

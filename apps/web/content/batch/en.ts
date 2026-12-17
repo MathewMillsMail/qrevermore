@@ -22,6 +22,7 @@ export const en: BatchPage = {
       'The simplest file is a list of links, one per line. Add a second column to name each file, for example “Table 12” or a product reference.',
       'With a header row, the columns can be in any order: “url” (or “link”, “content”, “text”) for what the code holds, “name” for the file name and “caption” for a line of text printed under the code.',
       'Commas, semicolons and tabs all work, and accents are kept. A row that isn’t a valid link becomes a text code; up to 500 rows are made at once.',
+      'Optional “utm_source”, “utm_medium” and “utm_campaign” columns add campaign tags to each link, so you can tell the codes apart in your own analytics.',
     ],
   },
   faq: [
