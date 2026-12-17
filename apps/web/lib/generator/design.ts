@@ -10,7 +10,6 @@ import {
   type GradientAngle,
   type GradientType,
   parseHex,
-  type PngSize,
   PRESETS,
   type SvgOptions,
 } from '@qrevermore/qr';
@@ -58,7 +57,8 @@ export interface Design {
   /** `auto`: M, or H as soon as there is a logo (it hides part of the code). */
   errorCorrection: 'auto' | ErrorCorrection;
   quietZone: number;
-  pngSize: PngSize;
+  /** Width of PNG, JPEG and WebP files, in pixels. */
+  pngSize: number;
 }
 
 export const DEFAULT_DESIGN: Design = {

@@ -40,7 +40,7 @@ export const de: BatchPage = {
     },
     {
       q: 'Welches Format soll ich wählen?',
-      a: 'PNG für Dokumente, Präsentationen und Websites; SVG oder PDF für Druckereien und Grafikprogramme, da sie in jeder Größe scharf bleiben.',
+      a: 'PNG für Dokumente, Präsentationen und Websites; SVG oder PDF für Druckereien und Grafikprogramme, da sie in jeder Größe scharf bleiben. JPEG oder WebP, wenn eine Website danach verlangt.',
     },
   ],
   home: 'QR-Code-Generator',

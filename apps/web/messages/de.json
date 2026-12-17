@@ -69,7 +69,7 @@
       "title": "Wie funktioniert es?",
       "step1": "Wählen Sie, was der Code öffnet: einen Link, ein WLAN, eine Visitenkarte oder einen Text.",
       "step2": "Füllen Sie das Formular aus: Die Vorschau aktualisiert sich beim Tippen.",
-      "step3": "Laden Sie ihn als PNG, SVG, PDF oder EPS herunter und drucken oder teilen Sie ihn, wo Sie möchten."
+      "step3": "Laden Sie ihn als PNG, JPEG, SVG, PDF oder EPS herunter und drucken oder teilen Sie ihn, wo Sie möchten."
     },
     "faq": {
       "title": "Häufige Fragen",
@@ -80,7 +80,7 @@
       "q3": "Ist es wirklich kostenlos?",
       "a3": "Ja: kostenlos, ohne Anmeldung, ohne Wasserzeichen, ohne Werbung und ohne Limit, auch für die gewerbliche Nutzung.",
       "q4": "Welches Format: PNG, SVG, PDF oder EPS?",
-      "a4": "PNG funktioniert überall, am Bildschirm und für die meisten Drucke. SVG, PDF und EPS sind Vektordateien, die in jeder Größe scharf bleiben, mit Ihren Farben, Ihrem Farbverlauf, Logo und Rahmen: ideal für Druckereien und große Formate."
+      "a4": "PNG funktioniert überall, am Bildschirm und für die meisten Drucke. SVG, PDF und EPS sind Vektordateien, die in jeder Größe scharf bleiben, mit Ihren Farben, Ihrem Farbverlauf, Logo und Rahmen: ideal für Druckereien und große Formate. JPEG und WebP gibt es für Websites und Apps, die danach verlangen."
     },
     "compare": {
       "title": "Statischer Code oder Testphasen-Code?",
@@ -247,7 +247,19 @@
       "more": "Weitere Formate",
       "done": "Heruntergeladen",
       "error": "Der Download ist fehlgeschlagen. Bitte versuchen Sie es erneut.",
-      "local": "Auf Ihrem Gerät erstellt: Nichts wird hochgeladen."
+      "local": "Auf Ihrem Gerät erstellt: Nichts wird hochgeladen.",
+      "jpeg": "JPEG herunterladen",
+      "webp": "WebP herunterladen",
+      "unsupported": "Dieser Browser kann keine WebP-Dateien erstellen. Wählen Sie PNG oder JPEG.",
+      "unread": "Gespeichert, aber der Code im Bild ließ sich nicht zurücklesen. Wählen Sie eine größere Größe.",
+      "jpegWhite": "JPEG kennt keine Transparenz: Der Hintergrund wird weiß."
+    },
+    "imageSize": {
+      "label": "Bildgröße (PNG, JPEG, WebP)",
+      "value": "{size} px",
+      "custom": "Eigene…",
+      "width": "Breite in Pixeln",
+      "range": "Von {min} bis {max} px."
     },
     "customize": {
       "title": "Anpassen",
@@ -349,9 +361,7 @@
         "ecH": "H · 30 % (ideal mit Logo)",
         "ecHint": "Mehr Korrektur macht den Code robuster gegen Schäden oder ein Logo, fügt aber Punkte hinzu.",
         "quietZone": "Rand",
-        "quietZoneValue": "{count} Module",
-        "pngSize": "PNG-Größe",
-        "pngSizeValue": "{size} × {size} px"
+        "quietZoneValue": "{count} Module"
       },
       "frame": {
         "title": "Rahmen",

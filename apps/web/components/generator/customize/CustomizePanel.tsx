@@ -12,8 +12,6 @@ import {
   type GradientType,
   MAX_QUIET_ZONE,
   MIN_QUIET_ZONE,
-  PNG_SIZES,
-  type PngSize,
   PRESETS,
   type QrContentType,
   renderSvg,
@@ -31,6 +29,7 @@ import {
 } from '@/lib/generator/design.ts';
 
 import { Field, inputClass, TextField } from '../forms/Field.tsx';
+import { ImageSizeField } from '../ImageSizeField.tsx';
 import { ChoiceGroup } from './ChoiceGroup.tsx';
 import { ColorField } from './ColorField.tsx';
 import { FrameField } from './FrameField.tsx';
@@ -409,24 +408,10 @@ export default function CustomizePanel({
                     className="h-11 accent-accent"
                   />
                 </label>
-                <Field label={t('generator.customize.advanced.pngSize')}>
-                  {({ id }) => (
-                    <select
-                      id={id}
-                      value={design.pngSize}
-                      onChange={(event) =>
-                        onChange({ pngSize: Number(event.target.value) as PngSize })
-                      }
-                      className={inputClass}
-                    >
-                      {PNG_SIZES.map((size) => (
-                        <option key={size} value={size}>
-                          {t('generator.customize.advanced.pngSizeValue', { size })}
-                        </option>
-                      ))}
-                    </select>
-                  )}
-                </Field>
+                <ImageSizeField
+                  value={design.pngSize}
+                  onChange={(pngSize) => onChange({ pngSize })}
+                />
               </>
             ),
           },

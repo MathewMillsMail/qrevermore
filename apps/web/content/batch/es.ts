@@ -40,7 +40,7 @@ export const es: BatchPage = {
     },
     {
       q: '¿Qué formato elijo?',
-      a: 'PNG para documentos, presentaciones y webs; SVG o PDF para la imprenta y los programas de diseño, porque se ven nítidos a cualquier tamaño.',
+      a: 'PNG para documentos, presentaciones y webs; SVG o PDF para la imprenta y los programas de diseño, porque se ven nítidos a cualquier tamaño. JPEG o WebP cuando una web los pida.',
     },
   ],
   home: 'Generador de códigos QR',
