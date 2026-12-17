@@ -25,6 +25,7 @@ import {
   isBlank,
 } from '@/lib/generator/state.ts';
 import { captionOf, subject } from '@/lib/generator/subject.ts';
+import { usePayloadBuilder } from '@/lib/generator/usePayloadBuilder.ts';
 import { useScanCheck } from '@/lib/generator/useScanCheck.ts';
 import { useDebounced } from '@/lib/useDebounced.ts';
 
@@ -92,13 +93,28 @@ const CodeHealth = dynamic(() => import('./CodeHealth.tsx'), { ssr: false });
 /** The device's recent codes, read from IndexedDB after the page has loaded. */
 const RecentCodes = dynamic(() => import('./RecentCodes.tsx'), { ssr: false });
 
+/** As tall as the panel's first tab (measured), so the page doesn't jump when it loads. */
+const CustomizePlaceholder = () => <div className="h-40 lg:h-[578px]" aria-hidden="true" />;
+
 /** Loaded on first opening: the design options stay out of the landing page's JavaScript. */
 const CustomizePanel = dynamic(() => import('./customize/CustomizePanel.tsx'), {
   ssr: false,
-  loading: () => <div className="h-40" aria-hidden="true" />,
+  loading: () => <CustomizePlaceholder />,
 });
 
 const noSubscribe = () => () => {};
+
+/** Tailwind's `lg`: the two-column layout. */
+const WIDE = '(min-width: 64rem)';
+const onWideChange = (onChange: () => void) => {
+  const query = matchMedia(WIDE);
+  query.addEventListener('change', onChange);
+  return () => query.removeEventListener('change', onChange);
+};
+
+/** What the example code opens. */
+const EXAMPLE = { type: 'url', url: 'https://qrevermore.com' } as const;
+type ReadyResult = Extract<GenerateResult, { status: 'ready' }>;
 
 /** The preview follows the typing after this pause, so it doesn't flicker on every key. */
 const PREVIEW_DELAY_MS = 150;
@@ -120,26 +136,46 @@ export function Generator({ initialType = 'url' }: { initialType?: QrContentType
       ? t(`generator.preview.label.${r.content.type}`, { value: subject(r.content, r.payload) })
       : t('generator.preview.blank');
 
+  const build = usePayloadBuilder(state.type);
   const debounced = useDebounced(state, PREVIEW_DELAY_MS);
   const result: GenerateResult = useMemo(
-    () => generate(contentOf(debounced), isBlank(debounced), errorCorrectionOf(debounced.design)),
-    [debounced],
+    () =>
+      generate(
+        build,
+        contentOf(debounced),
+        isBlank(debounced),
+        errorCorrectionOf(debounced.design),
+      ),
+    [build, debounced],
+  );
+  // Shown until something is typed, so the design options can be tried at once.
+  const example = useMemo(
+    () => generate(build, EXAMPLE, false, errorCorrectionOf(debounced.design)) as ReadyResult,
+    [build, debounced.design],
   );
   const svgOptions = useMemo(
-    () => svgOptionsOf(debounced.design, captionOf(result)),
-    [debounced.design, result],
+    () => svgOptionsOf(debounced.design, captionOf(result.status === 'blank' ? example : result)),
+    [debounced.design, result, example],
   );
   const scan = useScanCheck(result, debounced.design);
-  const [customizeOpen, setCustomizeOpen] = useState(false);
-  const customizeRef = useRef<HTMLDetailsElement>(null);
-  // Opened before the page was interactive: the toggle event was missed, catch up.
-  useEffect(() => {
-    if (customizeRef.current?.open) setCustomizeOpen(true);
-  }, []);
+  // The design options are open on large screens and closed on small ones, until the visitor
+  // decides. The CSS alone gives the first state, so nothing moves when the page gets interactive.
+  const wide = useSyncExternalStore(
+    onWideChange,
+    () => matchMedia(WIDE).matches,
+    () => false,
+  );
+  const [customizeChoice, setCustomizeChoice] = useState<boolean | null>(null);
+  const customizeOpen = customizeChoice ?? wide;
   const label = describe(result);
   // Recreated on every render, so a click always sees what is typed right now.
   const latest = () => {
-    const fresh = generate(contentOf(state), isBlank(state), errorCorrectionOf(state.design));
+    const fresh = generate(
+      build,
+      contentOf(state),
+      isBlank(state),
+      errorCorrectionOf(state.design),
+    );
     return { result: fresh, label: describe(fresh), design: state.design };
   };
 
@@ -291,32 +327,45 @@ export function Generator({ initialType = 'url' }: { initialType?: QrContentType
           {state.type === 'sepa' && (
             <SepaForm values={state.sepa} onChange={update('sepa')} {...formProps} />
           )}
-          <details
-            ref={customizeRef}
-            className="group rounded-(--radius-card) border border-zinc-200 p-4 dark:border-zinc-800"
-            onToggle={(event) => setCustomizeOpen(event.currentTarget.open)}
-          >
-            <summary className="flex min-h-11 cursor-pointer list-none items-center gap-3 rounded-(--radius-input) font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
-              <Palette className="size-5 text-accent dark:text-accent-on-dark" aria-hidden="true" />
-              {t('generator.customize.title')}
-              <ChevronDown
-                className="ms-auto size-5 transition-transform group-open:rotate-180 motion-reduce:transition-none"
-                aria-hidden="true"
-              />
-            </summary>
-            {customizeOpen && (
-              <CustomizePanel
-                design={state.design}
-                type={state.type}
-                onChange={(patch) => dispatch({ kind: 'design', patch })}
-                onPreset={(id) => dispatch({ kind: 'preset', id })}
-                autoCaption={captionOf(result)}
-              />
-            )}
-          </details>
+          <section className="rounded-(--radius-card) border border-zinc-200 p-4 dark:border-zinc-800">
+            <h2>
+              <button
+                type="button"
+                aria-expanded={customizeOpen}
+                aria-controls="customize"
+                onClick={() => setCustomizeChoice(!customizeOpen)}
+                className="flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-(--radius-input) text-start font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                <Palette
+                  className="size-5 text-accent dark:text-accent-on-dark"
+                  aria-hidden="true"
+                />
+                {t('generator.customize.title')}
+                <ChevronDown
+                  className={`ms-auto size-5 transition-transform motion-reduce:transition-none ${customizeOpen ? 'rotate-180' : ''}`}
+                  aria-hidden="true"
+                />
+              </button>
+            </h2>
+            <div
+              id="customize"
+              className={`pt-3 ${customizeChoice === null ? 'hidden lg:block' : customizeChoice ? '' : 'hidden'}`}
+            >
+              {!customizeOpen && <CustomizePlaceholder />}
+              {customizeOpen && (
+                <CustomizePanel
+                  design={state.design}
+                  type={state.type}
+                  onChange={(patch) => dispatch({ kind: 'design', patch })}
+                  onPreset={(id) => dispatch({ kind: 'preset', id })}
+                  autoCaption={captionOf(result)}
+                />
+              )}
+            </div>
+          </section>
         </div>
         <div className="sticky top-0 z-10 order-first -mx-4 border-b border-zinc-200 bg-white px-4 py-3 lg:top-6 lg:order-none lg:mx-0 lg:border-0 lg:bg-transparent lg:p-0 dark:border-zinc-800 dark:bg-zinc-950 lg:dark:bg-transparent">
-          <QrPreview result={result} label={label} options={svgOptions} />
+          <QrPreview result={result} label={label} options={svgOptions} sample={example.matrix} />
           <div className="mt-3">
             <ScanBadge scan={scan} onFix={(patch) => dispatch({ kind: 'design', patch })} />
           </div>

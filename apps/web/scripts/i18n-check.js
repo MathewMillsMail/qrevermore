@@ -17,6 +17,7 @@ const sourceDirs = ['app', 'components', 'lib', 'i18n'];
 // (components/generator); `home.faq.q|a<n>`: the home FAQ.
 const DYNAMIC_PREFIXES = [
   'generator.types.',
+  'generator.typeGroups.',
   'generator.vcard.',
   'generator.wifi.security',
   'generator.customize.presets.',

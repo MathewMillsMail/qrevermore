@@ -44,13 +44,16 @@ const TEMPLATE_THUMBNAILS = Object.fromEntries(
 );
 
 const tileClass =
-  'flex w-full cursor-pointer flex-col items-center gap-1 rounded-(--radius-input) border border-zinc-300 bg-white p-1.5 pb-1 text-xs font-medium hover:bg-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent dark:border-zinc-700 dark:bg-zinc-900 dark:hover:bg-zinc-800';
+  'flex w-full cursor-pointer flex-col items-center gap-1 rounded-(--radius-input) border border-zinc-300 bg-white p-1.5 pb-1 text-center text-xs font-medium hover:bg-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent dark:border-zinc-700 dark:bg-zinc-900 dark:hover:bg-zinc-800';
+
+/** Uses the tile's padding, so most names fit on one line; the longest are hyphenated. */
+const labelClass = '-mx-1.5 max-w-[calc(100%+0.75rem)] wrap-anywhere hyphens-auto';
 
 /** Ready-made designs for a trade, in one click. */
 export function TemplateGallery({ onChange }: { onChange: (patch: DesignPatch) => void }) {
   const t = useTranslations();
   return (
-    <ul className="grid grid-cols-4 gap-2">
+    <ul className="grid grid-cols-4 gap-2 sm:grid-cols-8">
       {TEMPLATES.map((template) => (
         <li key={template.id}>
           <button
@@ -68,7 +71,7 @@ export function TemplateGallery({ onChange }: { onChange: (patch: DesignPatch) =
               height={72}
               className="h-auto w-full rounded-sm"
             />
-            {t(`generator.customize.templates.${template.id}`)}
+            <span className={labelClass}>{t(`generator.customize.templates.${template.id}`)}</span>
           </button>
         </li>
       ))}
@@ -98,7 +101,7 @@ export function SavedStyles({
   return (
     <div className="flex flex-col gap-3">
       {styles.length > 0 && (
-        <ul className="grid grid-cols-4 gap-2">
+        <ul className="grid grid-cols-4 gap-2 sm:grid-cols-8">
           {styles.map((style) => {
             const name = t('generator.customize.saved.name', { number: style.number });
             return (
