@@ -377,7 +377,11 @@ export function Generator({ initialType = 'url' }: { initialType?: QrContentType
           </div>
           <div className="mt-5 hidden flex-col gap-3 lg:flex">
             {health}
-            <DownloadBar result={result} latest={latestWithSave} />
+            <DownloadBar
+              result={result}
+              latest={latestWithSave}
+              transparent={state.design.transparent}
+            />
             <ShareActions result={result} latest={latest} link={link} />
             <div className="flex justify-center">
               <PrintKit result={result} state={debounced} />
@@ -392,7 +396,11 @@ export function Generator({ initialType = 'url' }: { initialType?: QrContentType
         {/* Mobile: the download bar sticks to the bottom while the generator is on screen, and
           stops at its end so it never covers the content below. */}
         <div className="sticky bottom-0 z-20 -mx-4 border-t border-zinc-200 bg-white/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden dark:border-zinc-800 dark:bg-zinc-950/95">
-          <DownloadBar result={result} latest={latestWithSave} />
+          <DownloadBar
+            result={result}
+            latest={latestWithSave}
+            transparent={state.design.transparent}
+          />
         </div>
       </section>
       <RecentCodes

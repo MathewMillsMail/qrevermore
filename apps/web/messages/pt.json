@@ -69,7 +69,7 @@
       "title": "Como funciona?",
       "step1": "Escolha o que o código abre: um link, uma rede Wi-Fi, um cartão de contato ou um texto.",
       "step2": "Preencha o formulário: a prévia é atualizada enquanto você digita.",
-      "step3": "Baixe em PNG, SVG, PDF ou EPS e depois imprima ou compartilhe onde quiser."
+      "step3": "Baixe em PNG, JPEG, SVG, PDF ou EPS e depois imprima ou compartilhe onde quiser."
     },
     "faq": {
       "title": "Perguntas frequentes",
@@ -80,7 +80,7 @@
       "q3": "É grátis mesmo?",
       "a3": "Sim: grátis, sem cadastro, sem marca d’água, sem anúncios e sem limites, inclusive para uso comercial.",
       "q4": "Qual formato: PNG, SVG, PDF ou EPS?",
-      "a4": "O PNG funciona em qualquer lugar, na tela e na maioria das impressões. SVG, PDF e EPS são arquivos vetoriais que ficam nítidos em qualquer tamanho, com suas cores, degradê, logo e moldura: ideais para gráficas e grandes formatos."
+      "a4": "O PNG funciona em qualquer lugar, na tela e na maioria das impressões. SVG, PDF e EPS são arquivos vetoriais que ficam nítidos em qualquer tamanho, com suas cores, degradê, logo e moldura: ideais para gráficas e grandes formatos. JPEG e WebP servem para os sites e aplicativos que pedem esses formatos."
     },
     "compare": {
       "title": "Código estático ou código de teste?",
@@ -247,7 +247,19 @@
       "more": "Outros formatos",
       "done": "Baixado",
       "error": "O download falhou. Tente de novo.",
-      "local": "Feito no seu dispositivo: nada é enviado."
+      "local": "Feito no seu dispositivo: nada é enviado.",
+      "jpeg": "Baixar JPEG",
+      "webp": "Baixar WebP",
+      "unsupported": "Este navegador não consegue criar arquivos WebP. Escolha PNG ou JPEG.",
+      "unread": "Salvo, mas o código da imagem não pôde ser lido de volta. Escolha um tamanho maior.",
+      "jpegWhite": "JPEG não tem transparência: o fundo ficará branco."
+    },
+    "imageSize": {
+      "label": "Tamanho da imagem (PNG, JPEG, WebP)",
+      "value": "{size} px",
+      "custom": "Personalizado…",
+      "width": "Largura em pixels",
+      "range": "De {min} a {max} px."
     },
     "customize": {
       "title": "Personalizar",
@@ -349,9 +361,7 @@
         "ecH": "H · 30 % (ideal com logo)",
         "ecHint": "Mais correção ajuda o código a resistir a danos ou a um logo, mas acrescenta pontos.",
         "quietZone": "Margem",
-        "quietZoneValue": "{count} módulos",
-        "pngSize": "Tamanho do PNG",
-        "pngSizeValue": "{size} × {size} px"
+        "quietZoneValue": "{count} módulos"
       },
       "frame": {
         "title": "Moldura",

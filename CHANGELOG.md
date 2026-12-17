@@ -13,6 +13,8 @@ All notable changes to this project are documented here. The format follows
 - Generator: a scannable example code until something is typed, so designs can be tried at once.
 - Link codes: campaign tags (UTM) with ready-made choices, so scans show up in the site's own
   analytics; in the bulk tool, `utm_*` columns or one set of tags for every row.
+- JPEG and WebP downloads, in the generator and in the bulk tool, and a custom image width from
+  128 to 4096 px. The saved image is read back to check that it scans.
 
 ### Changed
 

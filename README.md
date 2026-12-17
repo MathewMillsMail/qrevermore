@@ -25,7 +25,8 @@ and Arabic.
   leaf…), a logo or an icon, a frame with a call to action, a line of text under the code,
   8 trade templates (restaurant, café, hotel, shop, event, real estate, salon, reviews) and
   styles saved on the device. Every design is checked: the preview tells you if it scans.
-- **Downloads**: PNG, SVG, PDF and EPS, vector and print-ready, made on the device.
+- **Downloads**: PNG, JPEG and WebP at any size up to 4096 px, and SVG, PDF and EPS, vector and
+  print-ready, made on the device.
 - **Print kits**: Wi-Fi card, table tent, business card and an A4 sheet of codes with cut lines,
   with print size guidance (width in cm, scanning distance, pixels at 300 DPI).
 - **Bulk generator**: a CSV file (or a pasted list) to a ZIP of up to 500 codes.

@@ -69,7 +69,7 @@
       "title": "How does it work?",
       "step1": "Choose what the code opens: a link, a Wi-Fi network, a contact card or text.",
       "step2": "Fill in the form: the preview updates as you type.",
-      "step3": "Download it as PNG, SVG, PDF or EPS, then print it or share it anywhere."
+      "step3": "Download it as PNG, JPEG, SVG, PDF or EPS, then print it or share it anywhere."
     },
     "faq": {
       "title": "Frequently asked questions",
@@ -80,7 +80,7 @@
       "q3": "Is it really free?",
       "a3": "Yes: free, with no sign-up, no watermark, no ads and no limit, including for commercial use.",
       "q4": "Which format: PNG, SVG, PDF or EPS?",
-      "a4": "PNG works everywhere, on screens and for most printing. SVG, PDF and EPS are vector files that stay sharp at any size, with your colors, gradient, logo and frame: best for print shops and large formats."
+      "a4": "PNG works everywhere, on screens and for most printing. SVG, PDF and EPS are vector files that stay sharp at any size, with your colors, gradient, logo and frame: best for print shops and large formats. JPEG and WebP are there for the sites and apps that ask for them."
     },
     "compare": {
       "title": "Static code or trial code?",
@@ -247,7 +247,19 @@
       "more": "Other formats",
       "done": "Downloaded",
       "error": "The download failed. Please try again.",
-      "local": "Made on your device: nothing is uploaded."
+      "local": "Made on your device: nothing is uploaded.",
+      "jpeg": "Download JPEG",
+      "webp": "Download WebP",
+      "unsupported": "This browser can’t make WebP files. Choose PNG or JPEG.",
+      "unread": "Saved, but the code in the image didn’t read back. Choose a bigger size.",
+      "jpegWhite": "JPEG has no transparency: the background will be white."
+    },
+    "imageSize": {
+      "label": "Image size (PNG, JPEG, WebP)",
+      "value": "{size} px",
+      "custom": "Custom…",
+      "width": "Width in pixels",
+      "range": "From {min} to {max} px."
     },
     "customize": {
       "title": "Customize",
@@ -349,9 +361,7 @@
         "ecH": "H · 30 % (best with a logo)",
         "ecHint": "More correction lets the code survive damage or a logo, but adds dots.",
         "quietZone": "Margin",
-        "quietZoneValue": "{count} modules",
-        "pngSize": "PNG size",
-        "pngSizeValue": "{size} × {size} px"
+        "quietZoneValue": "{count} modules"
       },
       "frame": {
         "title": "Frame",

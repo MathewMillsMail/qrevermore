@@ -17,7 +17,7 @@ const wifi: GeneratorState = {
     caption: { text: 'Wi-Fi: Home' },
     dotStyle: 'diamond',
     eyeStyle: 'leaf',
-    pngSize: 2048,
+    pngSize: 1500,
   },
 };
 
@@ -32,7 +32,7 @@ describe('design links', () => {
       eyeStyle: 'leaf',
       frame: { text: 'Scan for Wi-Fi', color: null },
       caption: { text: 'Wi-Fi: Home' },
-      pngSize: 2048,
+      pngSize: 1500,
     });
   });
 
@@ -69,7 +69,7 @@ describe('design links', () => {
         v: 1,
         t: 'url',
         f: { url: 42, extra: 'x' },
-        d: { foreground: 'red', dotStyle: 'hearts', quietZone: 99, pngSize: 3000 },
+        d: { foreground: 'red', dotStyle: 'hearts', quietZone: 99, pngSize: 5000 },
       }),
     );
     const restored = decodeDesign(`${LINK_PREFIX}${bad}`);

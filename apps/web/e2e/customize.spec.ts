@@ -57,7 +57,7 @@ test('a preset and a logo still give a code that scans, at the chosen size', asy
   });
   await expect(page.getByText('Logo: cafe.png')).toBeVisible();
   await page.getByRole('tab', { name: 'Advanced' }).click();
-  await page.getByRole('combobox', { name: 'PNG size' }).selectOption('2048');
+  await page.getByRole('combobox', { name: 'Image size (PNG, JPEG, WebP)' }).selectOption('2048');
   await expect(page.getByRole('combobox', { name: 'Error correction' })).toContainText(
     'Automatic (H)',
   );
