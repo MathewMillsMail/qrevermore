@@ -179,12 +179,18 @@ export function Generator({ initialType = 'url' }: { initialType?: QrContentType
     return { result: fresh, label: describe(fresh), design: state.design };
   };
 
+  // The result runs a moment behind the form: an error that is already fixed must not show, as it
+  // would also move what is below just as it is tapped.
+  const settled = debounced === state;
   const errorFor = useCallback(
     (field: string) =>
-      result.status === 'error' && ERROR_FIELD[result.code] === field && visited.has(field)
+      settled &&
+      result.status === 'error' &&
+      ERROR_FIELD[result.code] === field &&
+      visited.has(field)
         ? t(`generator.errors.${result.code}`)
         : undefined,
-    [result, visited, t],
+    [settled, result, visited, t],
   );
   const onBlurField = useCallback(
     (field: string) =>
