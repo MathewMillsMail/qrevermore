@@ -1,37 +1,7 @@
 import { CONTENT_TYPES, type QrContentType } from '@qrevermore/qr';
-import {
-  CalendarDays,
-  Contact,
-  Euro,
-  Link,
-  type LucideIcon,
-  Mail,
-  MapPin,
-  MessageCircle,
-  MessageSquareText,
-  Phone,
-  Share2,
-  Star,
-  Type,
-  Wifi,
-} from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
-const ICONS: Record<QrContentType, LucideIcon> = {
-  url: Link,
-  text: Type,
-  wifi: Wifi,
-  vcard: Contact,
-  email: Mail,
-  sms: MessageSquareText,
-  phone: Phone,
-  whatsapp: MessageCircle,
-  location: MapPin,
-  event: CalendarDays,
-  social: Share2,
-  review: Star,
-  sepa: Euro,
-};
+import { TYPE_ICONS } from './typeIcons.ts';
 
 interface TypePickerProps {
   value: QrContentType;
@@ -49,7 +19,7 @@ export function TypePicker({ value, onChange }: TypePickerProps) {
       <legend className="mb-2 text-sm font-semibold">{t('generator.typesLabel')}</legend>
       <div className="-mx-1 flex gap-2 overflow-x-auto px-1 py-1 sm:flex-wrap">
         {CONTENT_TYPES.map((type) => {
-          const Icon = ICONS[type];
+          const Icon = TYPE_ICONS[type];
           return (
             <label key={type} className="relative shrink-0">
               <input

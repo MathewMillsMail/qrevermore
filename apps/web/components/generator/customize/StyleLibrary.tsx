@@ -1,4 +1,4 @@
-import { encodeMatrix, renderSvg, TEMPLATES, type Template } from '@qrevermore/qr';
+import { encodeMatrix, renderSvg, TEMPLATES } from '@qrevermore/qr';
 import { BookmarkPlus, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
@@ -12,6 +12,7 @@ import {
   type SavedStyle,
   storeStyles,
 } from '@/lib/generator/styles.ts';
+import { templatePatch } from '@/lib/generator/templates.ts';
 
 /** One small code drawn in every template and saved style. */
 const SAMPLE = encodeMatrix('https://qrevermore.com');
@@ -44,22 +45,6 @@ const TEMPLATE_THUMBNAILS = Object.fromEntries(
 
 const tileClass =
   'flex w-full cursor-pointer flex-col items-center gap-1 rounded-(--radius-input) border border-zinc-300 bg-white p-1.5 pb-1 text-xs font-medium hover:bg-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent dark:border-zinc-700 dark:bg-zinc-900 dark:hover:bg-zinc-800';
-
-/** The design patch a template applies: its look and a frame with its call to action. */
-export function templatePatch(template: Template, cta: string): DesignPatch {
-  return {
-    foreground: template.foreground,
-    background: template.background,
-    transparent: false,
-    gradient: null,
-    eyeColor: template.eyeColor,
-    eyeInnerColor: template.eyeColor,
-    dotStyle: template.dotStyle,
-    eyeStyle: template.eyeStyle,
-    eyeInnerStyle: template.eyeStyle,
-    frame: { text: cta, color: template.eyeColor },
-  };
-}
 
 /** Ready-made designs for a trade, in one click. */
 export function TemplateGallery({ onChange }: { onChange: (patch: DesignPatch) => void }) {
