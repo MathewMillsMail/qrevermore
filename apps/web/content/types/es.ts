@@ -567,5 +567,85 @@ export const es: TypePagesContent = {
         },
       ],
     },
+    pix: {
+      title: 'Código QR Pix gratis (estático)',
+      description:
+        'Crea un código QR Pix estático con tu clave, un importe y una descripción. La clave se comprueba, no se envía nada y el código no caduca.',
+      h1: 'Generador de código QR Pix',
+      name: 'Código QR Pix',
+      card: 'Cobrar en Brasil con una clave Pix.',
+      intro:
+        'Un código QR Pix estático contiene tu clave Pix, tu nombre y, si quieres, un importe. Quien paga lo escanea con una app bancaria brasileña, comprueba el nombre y confirma. Un solo código impreso se puede pagar muchas veces, y no necesitas ningún proveedor de pagos para crearlo.',
+      how: {
+        title: '¿Cómo creo un código QR Pix?',
+        steps: [
+          'Elige el tipo de clave (teléfono móvil, correo, CPF o CNPJ, aleatoria) y escríbela. Se comprueban su formato y sus dígitos de control.',
+          'Añade el nombre y la ciudad del beneficiario. El importe y la descripción son opcionales.',
+          'Descarga el código, págalo una vez desde otra cuenta para probarlo y luego imprímelo.',
+        ],
+      },
+      tips: {
+        title: 'Consejos para los códigos Pix',
+        items: [
+          'Usa una clave aleatoria en un cartel público: un CPF, un teléfono o un correo lo puede leer cualquiera que escanee el código.',
+          'Deja el importe vacío en un mostrador o para propinas, y rellénalo si el precio es fijo.',
+          'Revisa tus carteles de vez en cuando: alguien podría pegar otro código sobre el tuyo.',
+        ],
+      },
+      faq: [
+        {
+          q: '¿Caduca un código Pix estático?',
+          a: 'No. Funciona mientras la clave Pix esté activa en tu banco. Si llevas la clave a otro banco, el código la sigue; si borras la clave, el código deja de funcionar.',
+        },
+        {
+          q: '¿Por qué quien paga ve otro nombre?',
+          a: 'Las apps bancarias muestran el nombre registrado con la clave, no el que se escribe aquí. Así quien paga puede comprobar quién recibe el dinero.',
+        },
+        {
+          q: '¿Qué diferencia hay con un código Pix dinámico?',
+          a: 'Un código dinámico lo crea un banco o un proveedor para un solo cobro, por ejemplo con fecha de vencimiento. Uno estático lo crea cualquiera que tenga una clave Pix, y se puede pagar una y otra vez.',
+        },
+      ],
+    },
+    upi: {
+      title: 'Código QR UPI gratis',
+      description:
+        'Crea un código QR UPI con tu ID de UPI, con importe y nota si quieres. Gratis, sin cuenta, hecho en tu dispositivo y sin fecha de caducidad.',
+      h1: 'Generador de código QR UPI',
+      name: 'Código QR UPI',
+      card: 'Cobrar en la India con un ID de UPI.',
+      intro:
+        'Un código QR UPI abre la app UPI de quien paga con tu ID y tu nombre ya rellenados, además del importe y una nota si los añades. Quien paga comprueba el nombre y escribe su PIN. Un solo código impreso se puede pagar muchas veces.',
+      how: {
+        title: '¿Cómo creo un código QR UPI?',
+        steps: [
+          'Escribe tu ID de UPI, como nombre@banco. Está en el perfil de tu app UPI.',
+          'Añade el nombre del beneficiario y, si lo necesitas, el importe y una nota.',
+          'Descarga el código, paga una cantidad pequeña desde otro teléfono para probarlo y luego imprímelo.',
+        ],
+      },
+      tips: {
+        title: 'Consejos para los códigos UPI',
+        items: [
+          'Deja el importe vacío en el mostrador de una tienda: lo escribe quien paga.',
+          'Prueba el código con dos o tres apps UPI, sobre todo si fijas un importe.',
+          'Revisa tus carteles de vez en cuando: alguien podría pegar otro código sobre el tuyo.',
+        ],
+      },
+      faq: [
+        {
+          q: '¿Funciona con todas las apps UPI?',
+          a: 'El código sigue el formato de enlaces UPI de la NPCI, que leen las apps UPI. Cada app puede poner sus límites, por ejemplo en los códigos con importe fijo, así que prueba el tuyo antes de imprimir muchas copias.',
+        },
+        {
+          q: '¿Por qué la app dice que no puede verificar el origen?',
+          a: 'Los códigos creados por un banco o una app de pago pueden llevar una firma digital. Uno que creas tú no la lleva, así que algunas apps muestran un aviso antes del pago. Quien paga debe comprobar el nombre que aparece.',
+        },
+        {
+          q: '¿Es seguro compartir mi ID de UPI en un código?',
+          a: 'Solo permite que te envíen dinero. Nadie puede sacar dinero de tu cuenta con él. Y nunca necesitas escribir tu PIN para recibir un pago.',
+        },
+      ],
+    },
   },
 };

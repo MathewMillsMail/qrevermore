@@ -83,6 +83,12 @@ const SepaForm = dynamic(() => import('./forms/BusinessForms.tsx').then((m) => m
 const SwissBillForm = dynamic(() => import('./forms/SwissBillForm.tsx'), {
   loading: placeholder('h-[1060px] sm:h-[860px]'),
 });
+const PixForm = dynamic(() => import('./forms/PaymentForms.tsx').then((m) => m.PixForm), {
+  loading: placeholder('h-[740px] sm:h-[644px]'),
+});
+const UpiForm = dynamic(() => import('./forms/PaymentForms.tsx').then((m) => m.UpiForm), {
+  loading: placeholder('h-[392px]'),
+});
 const EventForm = dynamic(() => import('./forms/PlaceForms.tsx').then((m) => m.EventForm), {
   loading: placeholder('h-[558px] sm:h-[470px]'),
 });
@@ -355,6 +361,12 @@ export function Generator({ initialType = 'url' }: { initialType?: QrContentType
               onChange={update('swiss-qr-bill')}
               {...formProps}
             />
+          )}
+          {state.type === 'pix' && (
+            <PixForm values={state.pix} onChange={update('pix')} {...formProps} />
+          )}
+          {state.type === 'upi' && (
+            <UpiForm values={state.upi} onChange={update('upi')} {...formProps} />
           )}
           {hasFixedDesign(state.type) ? (
             <p

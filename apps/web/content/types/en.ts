@@ -567,5 +567,85 @@ export const en: TypePagesContent = {
         },
       ],
     },
+    pix: {
+      title: 'Free Pix QR code generator (static)',
+      description:
+        'Make a static Pix QR code with your key, an amount and a description. The key is checked, nothing is sent, and the code never expires.',
+      h1: 'Pix QR code generator',
+      name: 'Pix QR code',
+      card: 'Get paid in Brazil with a Pix key.',
+      intro:
+        'A static Pix QR code holds your Pix key, your name and, if you like, an amount. The payer scans it in a Brazilian banking app, checks the name and confirms. One printed code can be paid many times, and you need no payment provider to make it.',
+      how: {
+        title: 'How do I make a Pix QR code?',
+        steps: [
+          'Choose the kind of key (mobile phone, email, CPF or CNPJ, random) and type it. Its format and check digits are verified.',
+          'Add the receiver’s name and city. The amount and the description are optional.',
+          'Download the code, pay it once from another account to test it, then print it.',
+        ],
+      },
+      tips: {
+        title: 'Tips for Pix codes',
+        items: [
+          'Use a random key on a public sign: a CPF, a phone number or an email can be read by anyone who scans the code.',
+          'Leave the amount empty at a counter or for tips, and fill it in for a fixed price.',
+          'Check your printed signs now and then: someone could stick another code over yours.',
+        ],
+      },
+      faq: [
+        {
+          q: 'Does a static Pix code expire?',
+          a: 'No. It works as long as the Pix key is active at your bank. If you move the key to another bank, the code follows it; if you delete the key, the code stops working.',
+        },
+        {
+          q: 'Why does the payer see another name?',
+          a: 'Banking apps show the name registered with the key, not the one typed here. This is how the payer can check who receives the money.',
+        },
+        {
+          q: 'What is the difference with a dynamic Pix code?',
+          a: 'A dynamic code is made by a bank or a provider for one charge, with a due date for example. A static code is made by anyone with a Pix key, and can be paid again and again.',
+        },
+      ],
+    },
+    upi: {
+      title: 'Free UPI QR code generator',
+      description:
+        'Make a UPI QR code from your UPI ID, with an amount and a note if you like. Free, no sign-up, made on your device, and it never expires.',
+      h1: 'UPI QR code generator',
+      name: 'UPI QR code',
+      card: 'Get paid in India with a UPI ID.',
+      intro:
+        'A UPI QR code opens the payer’s UPI app with your UPI ID and name filled in, plus the amount and a note if you add them. The payer checks the name and enters their PIN. One printed code can be paid many times.',
+      how: {
+        title: 'How do I make a UPI QR code?',
+        steps: [
+          'Type your UPI ID, like name@bank. It is in the profile of your UPI app.',
+          'Add the payee name, then the amount and a note if you need them.',
+          'Download the code, pay a small amount from another phone to test it, then print it.',
+        ],
+      },
+      tips: {
+        title: 'Tips for UPI codes',
+        items: [
+          'Leave the amount empty at a shop counter: the payer types it.',
+          'Test the code with two or three UPI apps, above all if you set an amount.',
+          'Check your printed signs now and then: someone could stick another code over yours.',
+        ],
+      },
+      faq: [
+        {
+          q: 'Does it work with every UPI app?',
+          a: 'The code follows NPCI’s UPI linking format, which UPI apps read. Apps can add their own limits, for example on codes with a fixed amount, so test yours before printing many copies.',
+        },
+        {
+          q: 'Why does the app say the source can’t be verified?',
+          a: 'Codes made by a bank or a payment app can carry a digital signature. A code you make yourself has none, so some apps show a warning before the payment. The payer should check the name shown.',
+        },
+        {
+          q: 'Is it safe to share my UPI ID in a code?',
+          a: 'It only lets people send you money. Nobody can take money from your account with it. Remember that you never need to enter your PIN to receive a payment.',
+        },
+      ],
+    },
   },
 };

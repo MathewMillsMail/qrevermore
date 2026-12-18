@@ -149,7 +149,9 @@
       "social": "Redes sociais",
       "review": "Avaliação Google",
       "sepa": "Pagamento SEPA",
-      "swiss-qr-bill": "QR-fatura suíça"
+      "swiss-qr-bill": "QR-fatura suíça",
+      "pix": "Pix",
+      "upi": "UPI (Índia)"
     },
     "url": {
       "label": "Site ou link",
@@ -238,7 +240,11 @@
       "INVALID_RF_REFERENCE": "Digite uma referência de credor que comece com RF, ou deixe vazio. As referências QR só funcionam com um QR-IBAN.",
       "INCOMPLETE_ADDRESS": "O nome, o código postal e a cidade são obrigatórios.",
       "INVALID_COUNTRY": "Digite o país com duas letras, como CH, LI ou DE.",
-      "LATIN_ONLY": "Os bancos só aceitam letras latinas em uma QR-fatura, sem emojis."
+      "LATIN_ONLY": "Aqui só funcionam letras latinas, sem emoji.",
+      "INVALID_PIX_KEY": "Esta chave Pix não é válida. Confira cada caractere ou escolha outro tipo de chave.",
+      "MISSING_CITY": "Digite a cidade de quem recebe.",
+      "INVALID_TXID": "Use até 25 letras e números, sem espaços nem acentos.",
+      "INVALID_UPI_ID": "Digite um ID UPI, como nome@banco."
     },
     "preview": {
       "blank": "Este é um exemplo. Preencha o formulário para criar o seu.",
@@ -258,7 +264,9 @@
         "social": "QR code do perfil {value}",
         "review": "QR code para avaliar o seu local no {value}",
         "sepa": "QR code para pagar {value} por transferência SEPA",
-        "swiss-qr-bill": "QR-fatura suíça para pagar {value}"
+        "swiss-qr-bill": "QR-fatura suíça para pagar {value}",
+        "pix": "QR code para pagar {value} com Pix",
+        "upi": "QR code para pagar {value} com UPI"
       },
       "example": "Exemplo",
       "exampleAlt": "QR code de exemplo"
@@ -544,6 +552,34 @@
         "prev": "Prévia da seção de pagamento"
       }
     },
+    "pix": {
+      "keyType": "Tipo de chave Pix",
+      "keyTypes": {
+        "phone": "Celular",
+        "email": "E-mail",
+        "document": "CPF ou CNPJ",
+        "random": "Chave aleatória"
+      },
+      "key": "Chave Pix",
+      "keyHint": "Quem escanear o código pode ler esta chave.",
+      "name": "Nome de quem recebe",
+      "nameHint": "Até 25 caracteres. O banco de quem paga mostra o nome registrado na chave.",
+      "city": "Cidade",
+      "amount": "Valor em reais (opcional)",
+      "amountHint": "Deixe vazio para quem paga digitar.",
+      "description": "Descrição (opcional)",
+      "descriptionHint": "Até {count} caracteres com esta chave. Os acentos são removidos.",
+      "txid": "Identificador da transação (opcional)",
+      "txidHint": "Letras e números, para achar o pagamento no extrato."
+    },
+    "upi": {
+      "id": "ID UPI",
+      "idHint": "É parecido com nome@banco. Fica no perfil do seu app UPI.",
+      "name": "Nome de quem recebe",
+      "amount": "Valor em rúpias (opcional)",
+      "amountHint": "Deixe vazio para quem paga digitar.",
+      "note": "Nota (opcional)"
+    },
     "share": {
       "share": "Compartilhar",
       "shared": "Compartilhado",
@@ -722,7 +758,9 @@
         "geo": "um local",
         "payment": "um pagamento SEPA",
         "text": "texto",
-        "swissBill": "uma QR-fatura suíça"
+        "swissBill": "uma QR-fatura suíça",
+        "pix": "um pagamento Pix",
+        "upi": "um pagamento UPI"
       },
       "durability": {
         "dynamic": {

@@ -149,7 +149,9 @@
       "social": "Social Media",
       "review": "Google-Bewertung",
       "sepa": "SEPA-Zahlung",
-      "swiss-qr-bill": "Schweizer QR-Rechnung"
+      "swiss-qr-bill": "Schweizer QR-Rechnung",
+      "pix": "Pix (Brasilien)",
+      "upi": "UPI (Indien)"
     },
     "url": {
       "label": "Website oder Link",
@@ -238,7 +240,11 @@
       "INVALID_RF_REFERENCE": "Geben Sie eine Creditor Reference ein, die mit RF beginnt, oder lassen Sie das Feld leer. QR-Referenzen gehen nur mit einer QR-IBAN.",
       "INCOMPLETE_ADDRESS": "Name, Postleitzahl und Ort sind alle erforderlich.",
       "INVALID_COUNTRY": "Geben Sie das Land mit zwei Buchstaben an, z. B. CH, LI oder DE.",
-      "LATIN_ONLY": "Banken akzeptieren auf einer QR-Rechnung nur lateinische Buchstaben, ohne Emojis."
+      "LATIN_ONLY": "Hier gehen nur lateinische Buchstaben, ohne Emoji.",
+      "INVALID_PIX_KEY": "Dieser Pix-Schlüssel ist ungültig. Prüfen Sie jedes Zeichen oder wählen Sie eine andere Art von Schlüssel.",
+      "MISSING_CITY": "Geben Sie die Stadt des Empfängers ein.",
+      "INVALID_TXID": "Höchstens 25 Buchstaben und Ziffern, ohne Leerzeichen und Akzente.",
+      "INVALID_UPI_ID": "Geben Sie eine UPI-ID ein, zum Beispiel name@bank."
     },
     "preview": {
       "blank": "Das ist ein Beispiel. Füllen Sie das Formular aus, um Ihren Code zu erstellen.",
@@ -258,7 +264,9 @@
         "social": "QR-Code für das Profil {value}",
         "review": "QR-Code für eine Bewertung auf {value}",
         "sepa": "QR-Code für eine SEPA-Überweisung an {value}",
-        "swiss-qr-bill": "Schweizer QR-Rechnung zur Zahlung an {value}"
+        "swiss-qr-bill": "Schweizer QR-Rechnung zur Zahlung an {value}",
+        "pix": "QR-Code für eine Pix-Zahlung an {value}",
+        "upi": "QR-Code für eine UPI-Zahlung an {value}"
       },
       "example": "Beispiel",
       "exampleAlt": "Beispiel-QR-Code"
@@ -544,6 +552,34 @@
         "prev": "Vorschau des Zahlteils"
       }
     },
+    "pix": {
+      "keyType": "Art des Pix-Schlüssels",
+      "keyTypes": {
+        "phone": "Handynummer",
+        "email": "E-Mail",
+        "document": "CPF oder CNPJ",
+        "random": "Zufälliger Schlüssel"
+      },
+      "key": "Pix-Schlüssel",
+      "keyHint": "Wer den Code scannt, kann diesen Schlüssel lesen.",
+      "name": "Name des Empfängers",
+      "nameHint": "Höchstens 25 Zeichen. Die Bank des Zahlers zeigt den Namen, der zum Schlüssel gehört.",
+      "city": "Stadt",
+      "amount": "Betrag in Real (optional)",
+      "amountHint": "Leer lassen, damit der Zahler ihn eingibt.",
+      "description": "Beschreibung (optional)",
+      "descriptionHint": "Höchstens {count} Zeichen mit diesem Schlüssel. Akzente werden entfernt.",
+      "txid": "Transaktions-ID (optional)",
+      "txidHint": "Buchstaben und Ziffern, um die Zahlung im Kontoauszug zu finden."
+    },
+    "upi": {
+      "id": "UPI-ID",
+      "idHint": "Sie sieht aus wie name@bank und steht im Profil Ihrer UPI-App.",
+      "name": "Name des Empfängers",
+      "amount": "Betrag in Rupien (optional)",
+      "amountHint": "Leer lassen, damit der Zahler ihn eingibt.",
+      "note": "Notiz (optional)"
+    },
     "share": {
       "share": "Teilen",
       "shared": "Geteilt",
@@ -722,7 +758,9 @@
         "geo": "einen Ort",
         "payment": "eine SEPA-Zahlung",
         "text": "Text",
-        "swissBill": "eine Schweizer QR-Rechnung"
+        "swissBill": "eine Schweizer QR-Rechnung",
+        "pix": "eine Pix-Zahlung",
+        "upi": "eine UPI-Zahlung"
       },
       "durability": {
         "dynamic": {

@@ -32,6 +32,8 @@ const SUGGESTED: Partial<Record<QrContentType, Cta>> = {
   social: 'follow',
   review: 'review',
   sepa: 'pay',
+  pix: 'pay',
+  upi: 'pay',
 };
 
 interface FrameFieldProps {

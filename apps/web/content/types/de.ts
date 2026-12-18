@@ -567,5 +567,85 @@ export const de: TypePagesContent = {
         },
       ],
     },
+    pix: {
+      title: 'Pix-QR-Code kostenlos erstellen',
+      description:
+        'Statischen Pix-QR-Code mit Schlüssel, Betrag und Beschreibung erstellen. Der Schlüssel wird geprüft, nichts wird gesendet, der Code läuft nie ab.',
+      h1: 'Pix-QR-Code erstellen',
+      name: 'Pix-QR-Code',
+      card: 'In Brasilien per Pix bezahlt werden.',
+      intro:
+        'Ein statischer Pix-QR-Code enthält Ihren Pix-Schlüssel, Ihren Namen und auf Wunsch einen Betrag. Der Zahler scannt ihn in einer brasilianischen Banking-App, prüft den Namen und bestätigt. Ein gedruckter Code kann viele Male bezahlt werden, und Sie brauchen dafür keinen Zahlungsanbieter.',
+      how: {
+        title: 'Wie erstelle ich einen Pix-QR-Code?',
+        steps: [
+          'Wählen Sie die Art des Schlüssels (Handynummer, E-Mail, CPF oder CNPJ, zufällig) und geben Sie ihn ein. Format und Prüfziffern werden geprüft.',
+          'Ergänzen Sie Name und Stadt des Empfängers. Betrag und Beschreibung sind optional.',
+          'Laden Sie den Code herunter, bezahlen Sie ihn zum Test einmal von einem anderen Konto und drucken Sie ihn dann.',
+        ],
+      },
+      tips: {
+        title: 'Tipps für Pix-Codes',
+        items: [
+          'Nehmen Sie für öffentliche Schilder einen zufälligen Schlüssel: CPF, Telefonnummer oder E-Mail kann jeder lesen, der den Code scannt.',
+          'Lassen Sie den Betrag an der Theke oder für Trinkgeld leer und füllen Sie ihn bei Festpreisen aus.',
+          'Prüfen Sie Ihre Schilder ab und zu: Jemand könnte einen anderen Code über Ihren kleben.',
+        ],
+      },
+      faq: [
+        {
+          q: 'Läuft ein statischer Pix-Code ab?',
+          a: 'Nein. Er funktioniert, solange der Pix-Schlüssel bei Ihrer Bank aktiv ist. Ziehen Sie mit dem Schlüssel zu einer anderen Bank um, zieht der Code mit; löschen Sie den Schlüssel, funktioniert der Code nicht mehr.',
+        },
+        {
+          q: 'Warum sieht der Zahler einen anderen Namen?',
+          a: 'Banking-Apps zeigen den Namen, der zum Schlüssel registriert ist, nicht den hier eingegebenen. So kann der Zahler prüfen, wer das Geld erhält.',
+        },
+        {
+          q: 'Was ist der Unterschied zu einem dynamischen Pix-Code?',
+          a: 'Einen dynamischen Code erstellt eine Bank oder ein Anbieter für eine einzelne Forderung, zum Beispiel mit Fälligkeit. Einen statischen Code kann jeder mit einem Pix-Schlüssel erstellen, und er kann immer wieder bezahlt werden.',
+        },
+      ],
+    },
+    upi: {
+      title: 'UPI-QR-Code kostenlos erstellen',
+      description:
+        'UPI-QR-Code aus Ihrer UPI-ID erstellen, auf Wunsch mit Betrag und Notiz. Kostenlos, ohne Anmeldung, auf Ihrem Gerät, ohne Ablaufdatum.',
+      h1: 'UPI-QR-Code erstellen',
+      name: 'UPI-QR-Code',
+      card: 'In Indien per UPI bezahlt werden.',
+      intro:
+        'Ein UPI-QR-Code öffnet die UPI-App des Zahlers mit Ihrer UPI-ID und Ihrem Namen, auf Wunsch auch mit Betrag und Notiz. Der Zahler prüft den Namen und gibt seine PIN ein. Ein gedruckter Code kann viele Male bezahlt werden.',
+      how: {
+        title: 'Wie erstelle ich einen UPI-QR-Code?',
+        steps: [
+          'Geben Sie Ihre UPI-ID ein, zum Beispiel name@bank. Sie steht im Profil Ihrer UPI-App.',
+          'Ergänzen Sie den Namen des Empfängers und bei Bedarf Betrag und Notiz.',
+          'Laden Sie den Code herunter, bezahlen Sie zum Test einen kleinen Betrag von einem anderen Handy und drucken Sie ihn dann.',
+        ],
+      },
+      tips: {
+        title: 'Tipps für UPI-Codes',
+        items: [
+          'Lassen Sie den Betrag an der Ladentheke leer: Der Zahler gibt ihn ein.',
+          'Testen Sie den Code mit zwei oder drei UPI-Apps, vor allem mit festem Betrag.',
+          'Prüfen Sie Ihre Schilder ab und zu: Jemand könnte einen anderen Code über Ihren kleben.',
+        ],
+      },
+      faq: [
+        {
+          q: 'Funktioniert er mit jeder UPI-App?',
+          a: 'Der Code folgt dem UPI-Linkformat der NPCI, das UPI-Apps lesen. Apps können eigene Grenzen setzen, zum Beispiel bei Codes mit festem Betrag. Testen Sie Ihren Code, bevor Sie viele Exemplare drucken.',
+        },
+        {
+          q: 'Warum meldet die App, dass die Quelle nicht geprüft werden kann?',
+          a: 'Codes von Banken oder Zahlungs-Apps können eine digitale Signatur tragen. Ein selbst erstellter Code hat keine, daher zeigen manche Apps vor der Zahlung einen Hinweis. Der Zahler sollte den angezeigten Namen prüfen.',
+        },
+        {
+          q: 'Ist es sicher, meine UPI-ID im Code zu teilen?',
+          a: 'Damit kann man Ihnen nur Geld senden. Niemand kann damit Geld von Ihrem Konto abbuchen. Und um eine Zahlung zu erhalten, müssen Sie nie Ihre PIN eingeben.',
+        },
+      ],
+    },
   },
 };

@@ -21,6 +21,9 @@ All notable changes to this project are documented here. The format follows
 - Swiss QR-bill (`/swiss-qr-bill`, six languages): IBAN, QR-IBAN, references and addresses checked
   against the SIX guidelines 2.4, the code with its Swiss cross at 46 mm, and the payment part with
   receipt as a vector PDF in German, French, Italian, Romansh or English.
+- Pix (`/pix`) and UPI (`/upi`) payment codes, in six languages: static codes made from a Pix key
+  (phone, email, CPF, CNPJ with or without letters, random key) or a UPI ID, with the keys checked.
+  The reader recognizes both.
 
 ### Changed
 
