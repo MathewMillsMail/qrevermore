@@ -8,7 +8,10 @@ async function codeOf(page: Page, link: string) {
   await page.goto('/');
   await page.getByRole('textbox', { name: 'Website or link' }).fill(link);
   const pending = page.waitForEvent('download');
-  await page.getByRole('button', { name: 'Download PNG' }).filter({ visible: true }).click();
+  // By keyboard: a click right after the automatic scroll can miss on a busy machine.
+  const button = page.getByRole('button', { name: 'Download PNG' }).filter({ visible: true });
+  await expect(button).toBeEnabled();
+  await button.press('Enter');
   return (await readFile(await (await pending).path())).toString('base64');
 }
 
