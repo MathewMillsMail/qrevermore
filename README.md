@@ -18,9 +18,9 @@ and Arabic.
 
 ## Features
 
-- **13 content types**: link, text, Wi-Fi, contact card (vCard), email, SMS, phone, WhatsApp,
-  location, calendar event, social profiles, Google review and SEPA payment (EPC "GiroCode"),
-  each with its own page.
+- **14 content types**: link, text, Wi-Fi, contact card (vCard), email, SMS, phone, WhatsApp,
+  location, calendar event, social profiles, Google review, SEPA payment (EPC "GiroCode")
+  and Swiss QR-bill (with its payment part as a PDF), each with its own page.
 - **Design**: colors and gradients, dot and corner shapes (rounded, dots, diamonds, bars,
   leaf…), a logo or an icon, a frame with a call to action, a line of text under the code,
   8 trade templates (restaurant, café, hotel, shop, event, real estate, salon, reviews) and

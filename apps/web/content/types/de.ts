@@ -527,5 +527,45 @@ export const de: TypePagesContent = {
         },
       ],
     },
+    'swiss-qr-bill': {
+      title: 'Schweizer QR-Rechnung kostenlos erstellen',
+      description:
+        'Schweizer QR-Rechnung ohne Konto erstellen: IBAN oder QR-IBAN geprüft, Zahlteil mit Empfangsschein als PDF. Gratis, privat, auf Ihrem Gerät.',
+      h1: 'QR-Rechnung für die Schweiz erstellen',
+      name: 'Schweizer QR-Rechnung',
+      card: 'Schweizer Rechnung in Franken oder Euro bezahlen.',
+      intro:
+        'Eine Schweizer QR-Rechnung trägt einen QR-Code mit allem, was zum Bezahlen nötig ist: Konto, Name und Adresse, Betrag und Referenz. Der Zahler scannt ihn in seiner Schweizer Banking-App oder bezahlt am Postschalter. Diese Seite erstellt den Code und den Zahlteil mit Empfangsschein.',
+      how: {
+        title: 'Wie erstelle ich eine Schweizer QR-Rechnung?',
+        steps: [
+          'Geben Sie Ihre IBAN oder QR-IBAN, Ihren Namen und Ihre vollständige Adresse ein. Das Konto wird beim Tippen geprüft.',
+          'Ergänzen Sie Betrag, Referenz und Zahler, oder lassen Sie die Felder leer, damit der Zahler sie ausfüllt.',
+          'Laden Sie den Zahlteil mit Empfangsschein als PDF herunter, oder nur den QR-Code in der offiziellen Größe.',
+        ],
+      },
+      tips: {
+        title: 'Tipps für QR-Rechnungen',
+        items: [
+          'Drucken Sie mit 100 %: Der Code muss genau 46 mm breit sein, ohne Anpassung an die Seite.',
+          'Scannen Sie die Rechnung vor dem Versand mit Ihrer eigenen Banking-App und prüfen Sie jede Zeile.',
+          'Verwenden Sie weißes Papier, perforiert, wenn am Postschalter bezahlt werden kann.',
+        ],
+      },
+      faq: [
+        {
+          q: 'Was ist der Unterschied zwischen IBAN und QR-IBAN?',
+          a: 'Die QR-IBAN ist eine zweite Nummer Ihrer Bank für Rechnungen mit 27-stelliger QR-Referenz, nur in Franken. Mit Ihrer normalen IBAN ist die Referenz freiwillig und beginnt mit RF.',
+        },
+        {
+          q: 'Gelten die Regeln vom November 2025?',
+          a: 'Ja. Es werden nur strukturierte Adressen verwendet: Straße, Hausnummer, Postleitzahl, Ort und Land haben je ein eigenes Feld, wie es Schweizer Banken nun verlangen. Das Layout folgt Version 2.4 der SIX-Richtlinien.',
+        },
+        {
+          q: 'Kann ich mein Logo oder meine Farben verwenden?',
+          a: 'Nein. Der Standard verlangt einen schwarzen Code auf weißem Grund mit dem Schweizer Kreuz in der Mitte, daher sind diese Optionen hier deaktiviert. Ihr Logo passt auf den Rest der Rechnung.',
+        },
+      ],
+    },
   },
 };

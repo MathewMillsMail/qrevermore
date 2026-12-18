@@ -1,41 +1,15 @@
-import {
-  type QrFileFormat,
-  qrFileName,
-  type QrMatrix,
-  renderSvg,
-  type SvgOptions,
-  svgToImage,
-  UnsupportedImageError,
-} from '@qrevermore/qr';
+import type { QrFileFormat } from '@qrevermore/qr';
 import { Check, Download } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 
 import { track } from '@/lib/analytics.ts';
-import { type Design, svgOptionsOf } from '@/lib/generator/design.ts';
-import { saveFile } from '@/lib/generator/download.ts';
+import type { Design } from '@/lib/generator/design.ts';
 import type { GenerateResult } from '@/lib/generator/result.ts';
-import { captionOf } from '@/lib/generator/subject.ts';
 
 type Format = QrFileFormat;
 /** `unread`: saved, but the code in the image didn't read back. */
 type Status = 'busy' | 'done' | 'unread' | 'error' | 'unsupported';
-
-const MIME: Record<Format, string> = {
-  png: 'image/png',
-  jpeg: 'image/jpeg',
-  webp: 'image/webp',
-  svg: 'image/svg+xml',
-  pdf: 'application/pdf',
-  eps: 'application/postscript',
-};
-
-/** Vector formats for printers, written on demand: their code stays out of the landing page. */
-async function printFile(format: 'pdf' | 'eps', matrix: QrMatrix, options: SvgOptions) {
-  const { renderPdf, renderEps } = await import('@qrevermore/qr/print');
-  const { size: _size, ...print } = options;
-  return (format === 'pdf' ? renderPdf : renderEps)(matrix, print);
-}
 
 const OTHER_FORMATS = ['svg', 'pdf', 'eps', 'jpeg', 'webp'] as const;
 
@@ -75,20 +49,9 @@ export function DownloadBar({ result, latest, transparent }: DownloadBarProps) {
     if (current.status !== 'ready') return;
     setState({ format, status: 'busy' });
     try {
-      const size = design.pngSize;
-      const options = { ...svgOptionsOf(design, captionOf(current)), size, label };
-      let blob: Blob;
-      if (format === 'pdf' || format === 'eps') {
-        const bytes = await printFile(format, current.matrix, options);
-        blob = new Blob([bytes as BlobPart], { type: MIME[format] });
-      } else {
-        const svg = renderSvg(current.matrix, options);
-        blob =
-          format === 'svg'
-            ? new Blob([svg], { type: MIME.svg })
-            : await svgToImage(svg, size, format);
-      }
-      saveFile(blob, qrFileName(current.content, format));
+      const { saveCode } = await import('@/lib/generator/codeFile.ts');
+      const blob = await saveCode(format, current, design, label);
+      if (blob === 'unsupported') return setState({ format, status: 'unsupported' });
       setState({ format, status: 'done' });
       saved?.();
       track({
@@ -110,11 +73,8 @@ export function DownloadBar({ result, latest, transparent }: DownloadBarProps) {
               : { format, status: 'unread' },
           );
       }
-    } catch (cause) {
-      setState({
-        format,
-        status: cause instanceof UnsupportedImageError ? 'unsupported' : 'error',
-      });
+    } catch {
+      setState({ format, status: 'error' });
     }
   }
 

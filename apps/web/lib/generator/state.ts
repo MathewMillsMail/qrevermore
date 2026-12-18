@@ -3,6 +3,7 @@ import type {
   QrContent,
   QrContentType,
   SocialNetwork,
+  SwissCurrency,
   VCardContent,
   WifiContent,
   WifiSecurity,
@@ -59,7 +60,21 @@ export interface GeneratorState {
   social: { network: SocialNetwork; handle: string };
   review: { placeId: string };
   sepa: { name: string; iban: string; bic: string; amount: string; reference: string };
+  'swiss-qr-bill': {
+    iban: string;
+    currency: SwissCurrency;
+    amount: string;
+    reference: string;
+    message: string;
+  } & PartyFields<'creditor'> &
+    PartyFields<'debtor'>;
 }
+
+/** The address of one side of a Swiss QR-bill: `creditorName`, `creditorStreet`… */
+export type PartyFields<Role extends string> = Record<
+  `${Role}${'Name' | 'Street' | 'Building' | 'PostalCode' | 'City' | 'Country'}`,
+  string
+>;
 
 export type FormValues<T extends QrContentType> = GeneratorState[T];
 
@@ -102,6 +117,25 @@ export const INITIAL_STATE: GeneratorState = {
   social: { network: 'instagram', handle: '' },
   review: { placeId: '' },
   sepa: { name: '', iban: '', bic: '', amount: '', reference: '' },
+  'swiss-qr-bill': {
+    iban: '',
+    currency: 'CHF',
+    amount: '',
+    reference: '',
+    message: '',
+    creditorName: '',
+    creditorStreet: '',
+    creditorBuilding: '',
+    creditorPostalCode: '',
+    creditorCity: '',
+    creditorCountry: 'CH',
+    debtorName: '',
+    debtorStreet: '',
+    debtorBuilding: '',
+    debtorPostalCode: '',
+    debtorCity: '',
+    debtorCountry: 'CH',
+  },
 };
 
 export function generatorReducer(state: GeneratorState, action: GeneratorAction): GeneratorState {
@@ -137,7 +171,17 @@ export function isBlank(state: GeneratorState): boolean {
   // Campaign tags alone are not a link.
   if (state.type === 'url') return !state.url.url.trim();
   const values = Object.entries(state[state.type]).filter(
-    ([key]) => !['security', 'hidden', 'format', 'allDay', 'network'].includes(key),
+    ([key]) =>
+      ![
+        'security',
+        'hidden',
+        'format',
+        'allDay',
+        'network',
+        'currency',
+        'creditorCountry',
+        'debtorCountry',
+      ].includes(key),
   );
   return values.every(([, value]) => typeof value !== 'string' || !value.trim());
 }
@@ -189,5 +233,17 @@ export function contentOf(state: GeneratorState): QrContent {
       return { type: 'review', ...state.review };
     case 'sepa':
       return { type: 'sepa', ...state.sepa };
+    case 'swiss-qr-bill': {
+      const v = state['swiss-qr-bill'];
+      const party = (role: 'creditor' | 'debtor') => ({
+        name: v[`${role}Name`],
+        street: v[`${role}Street`],
+        building: v[`${role}Building`],
+        postalCode: v[`${role}PostalCode`],
+        city: v[`${role}City`],
+        country: v[`${role}Country`],
+      });
+      return { type: 'swiss-qr-bill', ...v, creditor: party('creditor'), debtor: party('debtor') };
+    }
   }
 }

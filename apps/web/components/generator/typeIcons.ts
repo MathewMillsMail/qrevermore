@@ -10,6 +10,7 @@ import {
   MessageCircle,
   MessageSquareText,
   Phone,
+  ReceiptText,
   Share2,
   Star,
   Type,
@@ -31,4 +32,5 @@ export const TYPE_ICONS: Record<QrContentType, LucideIcon> = {
   social: Share2,
   review: Star,
   sepa: Euro,
+  'swiss-qr-bill': ReceiptText,
 };

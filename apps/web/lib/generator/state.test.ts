@@ -123,6 +123,31 @@ describe('new content types', () => {
   });
 });
 
+describe('Swiss QR-bill', () => {
+  const bill = INITIAL_STATE['swiss-qr-bill'];
+
+  it('is blank until something is typed, whatever its currency and countries', () => {
+    const state = { ...INITIAL_STATE, type: 'swiss-qr-bill' as const };
+    expect(isBlank({ ...state, 'swiss-qr-bill': { ...bill, currency: 'EUR' } })).toBe(true);
+    expect(isBlank({ ...state, 'swiss-qr-bill': { ...bill, iban: 'CH52' } })).toBe(false);
+  });
+
+  it('gives the engine both addresses', () => {
+    const state = { ...INITIAL_STATE, type: 'swiss-qr-bill' as const };
+    expect(
+      contentOf({
+        ...state,
+        'swiss-qr-bill': { ...bill, creditorName: 'Ada', creditorCity: 'Bern', debtorName: 'Max' },
+      }),
+    ).toMatchObject({
+      type: 'swiss-qr-bill',
+      currency: 'CHF',
+      creditor: { name: 'Ada', city: 'Bern', country: 'CH' },
+      debtor: { name: 'Max', country: 'CH' },
+    });
+  });
+});
+
 describe('restore', () => {
   it('completes a state saved by an older version', () => {
     const {

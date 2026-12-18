@@ -148,7 +148,8 @@
       "event": "Termin",
       "social": "Social Media",
       "review": "Google-Bewertung",
-      "sepa": "SEPA-Zahlung"
+      "sepa": "SEPA-Zahlung",
+      "swiss-qr-bill": "Schweizer QR-Rechnung"
     },
     "url": {
       "label": "Website oder Link",
@@ -228,9 +229,16 @@
       "MISSING_PAYEE": "Geben Sie den Namen des Empfängers ein.",
       "INVALID_IBAN": "Diese IBAN ist ungültig. Prüfen Sie sie anhand Ihrer Bankdaten.",
       "INVALID_BIC": "Eine BIC hat 8 oder 11 Buchstaben und Ziffern, z. B. COBADEFF.",
-      "INVALID_AMOUNT": "Geben Sie einen Betrag in Euro ein, z. B. 25,00.",
+      "INVALID_AMOUNT": "Geben Sie einen Betrag ein, z. B. 25,00.",
       "INVALID_PLACE_ID": "Fügen Sie eine Place ID (beginnt mit ChIJ…) oder den Bewertungslink Ihres Google-Unternehmensprofils ein.",
-      "INVALID_HANDLE": "Geben Sie einen Benutzernamen ohne Leerzeichen oder einen Link zum Profil in diesem Netzwerk ein."
+      "INVALID_HANDLE": "Geben Sie einen Benutzernamen ohne Leerzeichen oder einen Link zum Profil in diesem Netzwerk ein.",
+      "NOT_SWISS_IBAN": "Eine QR-Rechnung akzeptiert nur IBANs aus der Schweiz (CH) und Liechtenstein (LI).",
+      "QR_IBAN_CHF_ONLY": "Eine QR-IBAN gilt nur für Schweizer Franken. Wählen Sie CHF oder nutzen Sie Ihre normale IBAN.",
+      "INVALID_QR_REFERENCE": "Geben Sie zur QR-IBAN die 27-stellige QR-Referenz Ihrer Bank oder Rechnungssoftware ein. Die letzte Ziffer wird geprüft.",
+      "INVALID_RF_REFERENCE": "Geben Sie eine Creditor Reference ein, die mit RF beginnt, oder lassen Sie das Feld leer. QR-Referenzen gehen nur mit einer QR-IBAN.",
+      "INCOMPLETE_ADDRESS": "Name, Postleitzahl und Ort sind alle erforderlich.",
+      "INVALID_COUNTRY": "Geben Sie das Land mit zwei Buchstaben an, z. B. CH, LI oder DE.",
+      "LATIN_ONLY": "Banken akzeptieren auf einer QR-Rechnung nur lateinische Buchstaben, ohne Emojis."
     },
     "preview": {
       "blank": "Das ist ein Beispiel. Füllen Sie das Formular aus, um Ihren Code zu erstellen.",
@@ -249,7 +257,8 @@
         "event": "QR-Code für den Termin {value}",
         "social": "QR-Code für das Profil {value}",
         "review": "QR-Code für eine Bewertung auf {value}",
-        "sepa": "QR-Code für eine SEPA-Überweisung an {value}"
+        "sepa": "QR-Code für eine SEPA-Überweisung an {value}",
+        "swiss-qr-bill": "Schweizer QR-Rechnung zur Zahlung an {value}"
       },
       "example": "Beispiel",
       "exampleAlt": "Beispiel-QR-Code"
@@ -425,7 +434,8 @@
         "enable": "Eine Textzeile unter dem Code anzeigen",
         "text": "Text",
         "hint": "Leer gelassen, zeigt er, was der Code öffnet, für alle, die ihn nicht scannen können."
-      }
+      },
+      "fixed": "Der Standard legt das Aussehen dieses Codes fest: schwarz auf weiß, 46 mm breit, mit dem Schweizer Kreuz in der Mitte. Logo, Farben und Rahmen sind deaktiviert, weil Banken sie ablehnen."
     },
     "scan": {
       "ok": "Geprüft: Der Code ist scannbar.",
@@ -503,6 +513,36 @@
       "amountHint": "Leer lassen, damit der Zahler ihn eingibt.",
       "reference": "Verwendungszweck (optional)",
       "referenceHint": "Eine RF-Gläubigerreferenz oder bis zu 140 Zeichen für den Kontoauszug des Zahlers."
+    },
+    "swissBill": {
+      "iban": "IBAN oder QR-IBAN",
+      "ibanHint": "Das Konto, das das Geld erhält: CH oder LI.",
+      "creditor": "Wer das Geld erhält",
+      "name": "Name oder Firma",
+      "building": "Hausnummer",
+      "countryHint": "Zwei Buchstaben: CH, LI, DE…",
+      "currency": "Währung",
+      "amount": "Betrag (optional)",
+      "amountHint": "Leer lassen, damit der Zahler ihn einträgt.",
+      "qrRef": "QR-Referenz",
+      "qrRefHint": "27 Ziffern, mit einer QR-IBAN erforderlich.",
+      "rfRef": "Creditor Reference (optional)",
+      "rfRefHint": "Sie beginnt mit RF. Leer lassen, wenn Sie keine verwenden.",
+      "message": "Zusätzliche Informationen (optional)",
+      "messageHint": "Bis zu 140 Zeichen für den Zahler, z. B. eine Rechnungsnummer.",
+      "debtor": "Wer zahlt (optional)",
+      "debtorHint": "Leer lassen: Die Rechnung erhält dann ein Feld zum Ausfüllen von Hand.",
+      "part": {
+        "open": "Zahlteil mit Empfangsschein (PDF)",
+        "title": "Zahlteil mit Empfangsschein",
+        "about": "Der untere Teil einer Schweizer Rechnung, 210 × 105 mm: links der Empfangsschein, rechts der Zahlteil mit dem 46 mm breiten Code.",
+        "lang": "Sprache der Rechnung",
+        "page": "Seite",
+        "a4": "A4-Blatt, Zahlteil unten",
+        "part": "Nur der Zahlteil, für Ihre Rechnung",
+        "tip": "Drucken Sie mit 100 % auf weißes Papier, perforiert, wenn am Postschalter bezahlt wird.",
+        "prev": "Vorschau des Zahlteils"
+      }
     },
     "share": {
       "share": "Teilen",
@@ -681,7 +721,8 @@
         "sms": "eine SMS",
         "geo": "einen Ort",
         "payment": "eine SEPA-Zahlung",
-        "text": "Text"
+        "text": "Text",
+        "swissBill": "eine Schweizer QR-Rechnung"
       },
       "durability": {
         "dynamic": {

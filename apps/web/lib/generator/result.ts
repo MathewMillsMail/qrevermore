@@ -9,7 +9,7 @@ import {
 
 export type GenerateResult =
   | { status: 'blank' }
-  | { status: 'error'; code: QrErrorCode }
+  | { status: 'error'; code: QrErrorCode; field?: string | undefined }
   | { status: 'ready'; content: QrContent; payload: string; matrix: QrMatrix };
 
 /** Turns content into the text of the code, or null while the code that does it is loading. */
@@ -33,7 +33,7 @@ export function generate(
       matrix: encodeMatrix(payload, { errorCorrection }),
     };
   } catch (error) {
-    if (isQrError(error)) return { status: 'error', code: error.code };
+    if (isQrError(error)) return { status: 'error', code: error.code, field: error.field };
     throw error;
   }
 }

@@ -1,38 +1,9 @@
 import { readFile } from 'node:fs/promises';
 
 import AxeBuilder from '@axe-core/playwright';
-import { type Download, type Page, expect, test } from '@playwright/test';
-import jsQR from 'jsqr';
+import { expect, test } from '@playwright/test';
 
-import { openCustomize, pickMoreType } from './helpers.ts';
-
-/** Draws a downloaded PNG in the page at its own aspect, then decodes it like a phone camera. */
-async function scan(page: Page, download: Download): Promise<string | undefined> {
-  const base64 = (await readFile(await download.path())).toString('base64');
-  const { pixels, width, height } = await page.evaluate(async (base64) => {
-    const image = new Image();
-    image.src = `data:image/png;base64,${base64}`;
-    await image.decode();
-    const width = 500;
-    const height = Math.round((500 * image.naturalHeight) / image.naturalWidth);
-    const canvas = document.createElement('canvas');
-    canvas.width = width;
-    canvas.height = height;
-    const context = canvas.getContext('2d') as CanvasRenderingContext2D;
-    context.fillStyle = '#fff';
-    context.fillRect(0, 0, width, height);
-    context.drawImage(image, 0, 0, width, height);
-    return { pixels: Array.from(context.getImageData(0, 0, width, height).data), width, height };
-  }, base64);
-  return jsQR(new Uint8ClampedArray(pixels), width, height)?.data;
-}
-
-async function downloadPng(page: Page) {
-  await expect(page.getByTestId('scan-badge')).toHaveText('Checked: it scans.');
-  const pending = page.waitForEvent('download');
-  await page.getByRole('button', { name: 'Download PNG' }).filter({ visible: true }).click();
-  return pending;
-}
+import { downloadPng, openCustomize, pickMoreType, scan } from './helpers.ts';
 
 test('an email code opens a prefilled message', async ({ page }) => {
   await page.goto('/');

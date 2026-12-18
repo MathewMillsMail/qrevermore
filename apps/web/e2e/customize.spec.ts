@@ -173,7 +173,7 @@ test('a gradient and two-part corners give a code that scans', async ({ page }) 
   const svg = async () =>
     decodeURIComponent((await page.getByTestId('qr-preview').getAttribute('src')) ?? '');
   await expect.poll(svg).toContain('<radialGradient');
-  expect(await svg()).toContain('fill="#b91c1c"');
+  await expect.poll(svg).toContain('fill="#b91c1c"');
   expect(await scan(page, await downloadPng(page))).toBe('https://qrevermore.com/menu');
 });
 

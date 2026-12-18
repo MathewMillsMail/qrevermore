@@ -277,3 +277,51 @@ describe('printable kits rendered by Ghostscript', () => {
     30_000,
   );
 });
+
+describe('Swiss QR-bill', () => {
+  it('prints the code 46 mm wide, in PDF and EPS', async () => {
+    const options = { emblem: 'swiss-cross', quietZone: 8 } as const;
+    // 46 mm plus the margins, in points.
+    const width = ((46 * 72) / 25.4) * ((matrix.size + 16) / matrix.size);
+    const pdf = Buffer.from(await renderPdf(matrix, options, env)).toString('latin1');
+    expect(Number(/MediaBox \[0 0 ([\d.]+)/.exec(pdf)?.[1])).toBeCloseTo(width, 3);
+    const eps = Buffer.from(await renderEps(matrix, options, env)).toString('latin1');
+    expect(Number(/HiResBoundingBox: 0 0 ([\d.]+)/.exec(eps)?.[1])).toBeCloseTo(width, 3);
+  });
+
+  it('writes regular and aligned Helvetica text', async () => {
+    const item = {
+      kind: 'text',
+      x: 50,
+      y: 10,
+      size: 10,
+      fill: '#000000',
+      font: 'helvetica',
+    } as const;
+    const scene = {
+      width: 100,
+      height: 20,
+      crisp: false,
+      items: [
+        { ...item, text: 'abc', weight: 400, align: 'start' },
+        { ...item, text: 'abc', weight: 700, align: 'end' },
+        { ...item, text: 'Łódź', weight: 400, align: 'start' },
+      ],
+    } satisfies Parameters<typeof renderScenePdf>[0];
+    const fonts: unknown[] = [];
+    const bytes = await renderScenePdf(scene, 100, 'Test', {
+      ...env,
+      deflate: async (data) => data,
+      rasterizeText: (text, pixels, font) => {
+        fonts.push([text, font.weight, font.family.startsWith('Helvetica')]);
+        return env.rasterizeText(text, pixels, font);
+      },
+    });
+    const pdf = Buffer.from(bytes).toString('latin1');
+    expect(pdf).toContain('/BaseFont /Helvetica /Encoding');
+    expect(pdf).toContain('/F2 10 Tf 1 0 0 -1 50 13.5 Tm (abc)');
+    // "abc" is 1.723 em wide in bold: it ends at x = 50.
+    expect(pdf).toContain('/F1 10 Tf 1 0 0 -1 32.77 13.5 Tm (abc)');
+    expect(fonts).toEqual([['Łódź', 400, true]]);
+  });
+});

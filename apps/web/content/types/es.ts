@@ -527,5 +527,45 @@ export const es: TypePagesContent = {
         },
       ],
     },
+    'swiss-qr-bill': {
+      title: 'QR-factura suiza gratis, sin cuenta',
+      description:
+        'Crea una QR-factura suiza sin cuenta: IBAN o QR-IBAN comprobado, sección de pago y recibo en PDF. Gratis, privado y hecho en tu dispositivo.',
+      h1: 'Generador de QR-factura suiza',
+      name: 'QR-factura suiza',
+      card: 'Pagar una factura suiza en francos o euros.',
+      intro:
+        'Una QR-factura suiza lleva un código QR con todo lo necesario para pagarla: la cuenta, el nombre y la dirección, el importe y la referencia. Quien paga lo escanea con su app bancaria suiza o paga en una oficina de correos. Esta página crea el código y la sección de pago con su recibo.',
+      how: {
+        title: '¿Cómo creo una QR-factura suiza?',
+        steps: [
+          'Escribe tu IBAN o QR-IBAN, tu nombre y tu dirección completa. La cuenta se comprueba mientras escribes.',
+          'Añade el importe, la referencia y quién paga, o déjalos vacíos para que los rellene quien paga.',
+          'Descarga la sección de pago y el recibo en PDF, o solo el código QR en su tamaño oficial.',
+        ],
+      },
+      tips: {
+        title: 'Consejos para las QR-facturas',
+        items: [
+          'Imprime al 100 %: el código debe medir exactamente 46 mm de ancho, sin ajustarlo a la página.',
+          'Escanea la factura con tu propia app bancaria antes de enviarla y revisa cada línea.',
+          'Usa papel blanco, perforado si la factura se puede pagar en una oficina de correos.',
+        ],
+      },
+      faq: [
+        {
+          q: '¿Qué diferencia hay entre un IBAN y un QR-IBAN?',
+          a: 'El QR-IBAN es un segundo número que da tu banco para facturas con una referencia QR de 27 cifras, solo en francos. Con tu IBAN normal, la referencia es opcional y empieza por RF.',
+        },
+        {
+          q: '¿Cumple las normas de noviembre de 2025?',
+          a: 'Sí. Solo se usan direcciones estructuradas: calle, número, código postal, localidad y país tienen su propio campo, como exigen ahora los bancos suizos. El diseño sigue la versión 2.4 de las directrices de SIX.',
+        },
+        {
+          q: '¿Puedo añadir mi logo o mis colores?',
+          a: 'No. La norma pide un código negro sobre blanco con la cruz suiza en el centro, así que aquí esas opciones están desactivadas. Tu logo puede ir en el resto de la factura.',
+        },
+      ],
+    },
   },
 };

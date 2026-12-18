@@ -527,5 +527,45 @@ export const en: TypePagesContent = {
         },
       ],
     },
+    'swiss-qr-bill': {
+      title: 'Free Swiss QR-bill generator (QR-invoice)',
+      description:
+        'Make a Swiss QR-bill without an account: IBAN or QR-IBAN checked, payment part with receipt as a PDF. Free, private, made on your device.',
+      h1: 'Swiss QR-bill generator',
+      name: 'Swiss QR-bill',
+      card: 'Pay a Swiss bill in francs or euros.',
+      intro:
+        'A Swiss QR-bill carries a QR code with everything needed to pay it: the account, the name and address, the amount and the reference. The payer scans it in a Swiss banking app, or pays at a post office counter. This page makes the code and the payment part with its receipt.',
+      how: {
+        title: 'How do I make a Swiss QR-bill?',
+        steps: [
+          'Enter your IBAN or QR-IBAN, your name and your full address. The account is checked as you type.',
+          'Add the amount, the reference and who pays, or leave them empty for the payer to fill in.',
+          'Download the payment part with receipt as a PDF, or the QR code alone at its official size.',
+        ],
+      },
+      tips: {
+        title: 'Tips for Swiss QR-bills',
+        items: [
+          'Print at 100 %: the code must be exactly 46 mm wide, without fitting it to the page.',
+          'Scan the bill with your own banking app before you send it, and check every line.',
+          'Use white paper, perforated if the bill may be paid at a post office counter.',
+        ],
+      },
+      faq: [
+        {
+          q: 'What is the difference between an IBAN and a QR-IBAN?',
+          a: 'A QR-IBAN is a second number your bank gives you for bills with a 27-digit QR reference, in francs only. With your normal IBAN, the reference is optional and starts with RF.',
+        },
+        {
+          q: 'Does it follow the rules of November 2025?',
+          a: 'Yes. Only structured addresses are used: street, number, postal code, town and country each have their own field, as Swiss banks now require. The layout follows version 2.4 of the SIX guidelines.',
+        },
+        {
+          q: 'Can I add my logo or my colors?',
+          a: 'No. The standard asks for a black code on white with the Swiss cross in the center, so these options are turned off here. Your logo can go on the rest of the invoice.',
+        },
+      ],
+    },
   },
 };

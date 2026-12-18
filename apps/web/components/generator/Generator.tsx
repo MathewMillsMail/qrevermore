@@ -15,7 +15,12 @@ import {
 } from 'react';
 
 import { track } from '@/lib/analytics.ts';
-import { errorCorrectionOf, svgOptionsOf } from '@/lib/generator/design.ts';
+import {
+  designFor,
+  errorCorrectionOf,
+  hasFixedDesign,
+  svgOptionsOf,
+} from '@/lib/generator/design.ts';
 import { ERROR_FIELD, generate, type GenerateResult } from '@/lib/generator/result.ts';
 import {
   contentOf,
@@ -75,6 +80,9 @@ const ReviewForm = dynamic(() => import('./forms/BusinessForms.tsx').then((m) =>
 const SepaForm = dynamic(() => import('./forms/BusinessForms.tsx').then((m) => m.SepaForm), {
   loading: placeholder('h-[476px]'),
 });
+const SwissBillForm = dynamic(() => import('./forms/SwissBillForm.tsx'), {
+  loading: placeholder('h-[1060px] sm:h-[860px]'),
+});
 const EventForm = dynamic(() => import('./forms/PlaceForms.tsx').then((m) => m.EventForm), {
   loading: placeholder('h-[558px] sm:h-[470px]'),
 });
@@ -86,6 +94,9 @@ const ShareActions = dynamic(() => import('./ShareActions.tsx').then((m) => m.Sh
 
 /** Printable kits: their layouts and PDF writer load with the button, after the page. */
 const PrintKit = dynamic(() => import('./PrintKit.tsx'), { ssr: false });
+
+/** The payment part and receipt of a Swiss QR-bill, in place of the kits. */
+const PaymentPart = dynamic(() => import('./PaymentPart.tsx'), { ssr: false });
 
 /** Shorter-link tip and simulated field test, loaded after the page. */
 const CodeHealth = dynamic(() => import('./CodeHealth.tsx'), { ssr: false });
@@ -138,26 +149,28 @@ export function Generator({ initialType = 'url' }: { initialType?: QrContentType
 
   const build = usePayloadBuilder(state.type);
   const debounced = useDebounced(state, PREVIEW_DELAY_MS);
+  const design = useMemo(
+    () => designFor(debounced.type, debounced.design),
+    [debounced.type, debounced.design],
+  );
   const result: GenerateResult = useMemo(
-    () =>
-      generate(
-        build,
-        contentOf(debounced),
-        isBlank(debounced),
-        errorCorrectionOf(debounced.design),
-      ),
-    [build, debounced],
+    () => generate(build, contentOf(debounced), isBlank(debounced), errorCorrectionOf(design)),
+    [build, debounced, design],
   );
   // Shown until something is typed, so the design options can be tried at once.
   const example = useMemo(
-    () => generate(build, EXAMPLE, false, errorCorrectionOf(debounced.design)) as ReadyResult,
-    [build, debounced.design],
+    () => generate(build, EXAMPLE, false, errorCorrectionOf(design)) as ReadyResult,
+    [build, design],
   );
   const svgOptions = useMemo(
-    () => svgOptionsOf(debounced.design, captionOf(result.status === 'blank' ? example : result)),
-    [debounced.design, result, example],
+    () =>
+      result.status === 'blank'
+        ? // The example is a link: it doesn't carry the emblem of a payment code.
+          { ...svgOptionsOf(design, captionOf(example)), emblem: null }
+        : svgOptionsOf(design, captionOf(result)),
+    [design, result, example],
   );
-  const scan = useScanCheck(result, debounced.design);
+  const scan = useScanCheck(result, design);
   // The design options are open on large screens and closed on small ones, until the visitor
   // decides. The CSS alone gives the first state, so nothing moves when the page gets interactive.
   const wide = useSyncExternalStore(
@@ -170,13 +183,9 @@ export function Generator({ initialType = 'url' }: { initialType?: QrContentType
   const label = describe(result);
   // Recreated on every render, so a click always sees what is typed right now.
   const latest = () => {
-    const fresh = generate(
-      build,
-      contentOf(state),
-      isBlank(state),
-      errorCorrectionOf(state.design),
-    );
-    return { result: fresh, label: describe(fresh), design: state.design };
+    const now = designFor(state.type, state.design);
+    const fresh = generate(build, contentOf(state), isBlank(state), errorCorrectionOf(now));
+    return { result: fresh, label: describe(fresh), design: now };
   };
 
   // The result runs a moment behind the form: an error that is already fixed must not show, as it
@@ -186,7 +195,7 @@ export function Generator({ initialType = 'url' }: { initialType?: QrContentType
     (field: string) =>
       settled &&
       result.status === 'error' &&
-      ERROR_FIELD[result.code] === field &&
+      (result.field ?? ERROR_FIELD[result.code]) === field &&
       visited.has(field)
         ? t(`generator.errors.${result.code}`)
         : undefined,
@@ -276,11 +285,18 @@ export function Generator({ initialType = 'url' }: { initialType?: QrContentType
   const health = (
     <CodeHealth
       result={result}
-      design={debounced.design}
+      design={design}
       url={state.type === 'url' ? state.url.url : null}
       onUrl={(url) => dispatch({ kind: 'update', type: 'url', patch: { url } })}
     />
   );
+
+  const print =
+    state.type === 'swiss-qr-bill' ? (
+      <PaymentPart result={result} />
+    ) : (
+      <PrintKit result={result} state={debounced} />
+    );
 
   return (
     <>
@@ -333,42 +349,59 @@ export function Generator({ initialType = 'url' }: { initialType?: QrContentType
           {state.type === 'sepa' && (
             <SepaForm values={state.sepa} onChange={update('sepa')} {...formProps} />
           )}
-          <section className="rounded-(--radius-card) border border-zinc-200 p-4 dark:border-zinc-800">
-            <h2>
-              <button
-                type="button"
-                aria-expanded={customizeOpen}
-                aria-controls="customize"
-                onClick={() => setCustomizeChoice(!customizeOpen)}
-                className="flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-(--radius-input) text-start font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-              >
-                <Palette
-                  className="size-5 text-accent dark:text-accent-on-dark"
-                  aria-hidden="true"
-                />
-                {t('generator.customize.title')}
-                <ChevronDown
-                  className={`ms-auto size-5 transition-transform motion-reduce:transition-none ${customizeOpen ? 'rotate-180' : ''}`}
-                  aria-hidden="true"
-                />
-              </button>
-            </h2>
-            <div
-              id="customize"
-              className={`pt-3 ${customizeChoice === null ? 'hidden lg:block' : customizeChoice ? '' : 'hidden'}`}
+          {state.type === 'swiss-qr-bill' && (
+            <SwissBillForm
+              values={state['swiss-qr-bill']}
+              onChange={update('swiss-qr-bill')}
+              {...formProps}
+            />
+          )}
+          {hasFixedDesign(state.type) ? (
+            <p
+              data-testid="fixed-design"
+              className="flex gap-3 rounded-(--radius-card) border border-zinc-200 p-4 text-sm text-zinc-600 dark:border-zinc-800 dark:text-zinc-400"
             >
-              {!customizeOpen && <CustomizePlaceholder />}
-              {customizeOpen && (
-                <CustomizePanel
-                  design={state.design}
-                  type={state.type}
-                  onChange={(patch) => dispatch({ kind: 'design', patch })}
-                  onPreset={(id) => dispatch({ kind: 'preset', id })}
-                  autoCaption={captionOf(result)}
-                />
-              )}
-            </div>
-          </section>
+              <Palette className="size-5 shrink-0" aria-hidden="true" />
+              {t('generator.customize.fixed')}
+            </p>
+          ) : (
+            <section className="rounded-(--radius-card) border border-zinc-200 p-4 dark:border-zinc-800">
+              <h2>
+                <button
+                  type="button"
+                  aria-expanded={customizeOpen}
+                  aria-controls="customize"
+                  onClick={() => setCustomizeChoice(!customizeOpen)}
+                  className="flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-(--radius-input) text-start font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                >
+                  <Palette
+                    className="size-5 text-accent dark:text-accent-on-dark"
+                    aria-hidden="true"
+                  />
+                  {t('generator.customize.title')}
+                  <ChevronDown
+                    className={`ms-auto size-5 transition-transform motion-reduce:transition-none ${customizeOpen ? 'rotate-180' : ''}`}
+                    aria-hidden="true"
+                  />
+                </button>
+              </h2>
+              <div
+                id="customize"
+                className={`pt-3 ${customizeChoice === null ? 'hidden lg:block' : customizeChoice ? '' : 'hidden'}`}
+              >
+                {!customizeOpen && <CustomizePlaceholder />}
+                {customizeOpen && (
+                  <CustomizePanel
+                    design={state.design}
+                    type={state.type}
+                    onChange={(patch) => dispatch({ kind: 'design', patch })}
+                    onPreset={(id) => dispatch({ kind: 'preset', id })}
+                    autoCaption={captionOf(result)}
+                  />
+                )}
+              </div>
+            </section>
+          )}
         </div>
         <div className="sticky top-0 z-10 order-first -mx-4 border-b border-zinc-200 bg-white px-4 py-3 lg:top-6 lg:order-none lg:mx-0 lg:border-0 lg:bg-transparent lg:p-0 dark:border-zinc-800 dark:bg-zinc-950 lg:dark:bg-transparent">
           <QrPreview result={result} label={label} options={svgOptions} sample={example.matrix} />
@@ -377,30 +410,20 @@ export function Generator({ initialType = 'url' }: { initialType?: QrContentType
           </div>
           <div className="mt-5 hidden flex-col gap-3 lg:flex">
             {health}
-            <DownloadBar
-              result={result}
-              latest={latestWithSave}
-              transparent={state.design.transparent}
-            />
+            <DownloadBar result={result} latest={latestWithSave} transparent={design.transparent} />
             <ShareActions result={result} latest={latest} link={link} />
-            <div className="flex justify-center">
-              <PrintKit result={result} state={debounced} />
-            </div>
+            <div className="flex justify-center">{print}</div>
           </div>
         </div>
         <div className="flex flex-col items-center gap-1 lg:hidden">
           <ShareActions result={result} latest={latest} link={link} />
-          <PrintKit result={result} state={debounced} />
+          {print}
           <div className="w-full">{health}</div>
         </div>
         {/* Mobile: the download bar sticks to the bottom while the generator is on screen, and
           stops at its end so it never covers the content below. */}
         <div className="sticky bottom-0 z-20 -mx-4 border-t border-zinc-200 bg-white/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden dark:border-zinc-800 dark:bg-zinc-950/95">
-          <DownloadBar
-            result={result}
-            latest={latestWithSave}
-            transparent={state.design.transparent}
-          />
+          <DownloadBar result={result} latest={latestWithSave} transparent={design.transparent} />
         </div>
       </section>
       <RecentCodes

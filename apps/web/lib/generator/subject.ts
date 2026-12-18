@@ -36,6 +36,8 @@ export function subject(content: QrContent, payload: string): string {
       return 'Google';
     case 'sepa':
       return content.name.trim();
+    case 'swiss-qr-bill':
+      return content.creditor.name.trim();
   }
 }
 

@@ -79,9 +79,19 @@ export function normalizeQrReference(input: string): string | null {
   return mod10(digits.slice(0, -1)) === Number(digits.at(-1)) ? digits.padStart(27, '0') : null;
 }
 
+/** Typographic signs phones type by themselves, as the plain ones the standard allows. */
+const plain = (text: string) =>
+  text
+    .replace(/[\u2018\u2019\u02bc]/g, "'")
+    .replace(/[\u201c\u201d\u201e]/g, '"')
+    .replace(/[\u2010-\u2015]/g, '-')
+    .replace(/\u2026/g, '...');
+
 /** One line of text, checked: its characters and its length. `field` is the one to point at. */
 function line(value: string | undefined, max: number, field: string): string {
-  const text = (value ?? '').normalize('NFC').trim().replace(/\s+/g, ' ');
+  const text = plain((value ?? '').normalize('NFC'))
+    .trim()
+    .replace(/\s+/g, ' ');
   if (!ALLOWED.test(text))
     throw new QrError('LATIN_ONLY', `Characters the standard does not allow: ${text}`, field);
   if (text.length > max)

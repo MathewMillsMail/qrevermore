@@ -215,6 +215,11 @@ describe('buildSwissBill', () => {
     ]);
   });
 
+  it('writes typographic signs with the characters the standard allows', () => {
+    const { message } = normalizeSwissBill({ ...VALID, message: '“Facture d’août” – œuvre n° 4…' });
+    expect(message).toBe(`"Facture d'août" - œuvre n° 4...`);
+  });
+
   it('leaves the debtor out when only its country is set', () => {
     expect(normalizeSwissBill({ ...VALID, debtor: address('', '', '', '', '') }).debtor).toBeNull();
   });
