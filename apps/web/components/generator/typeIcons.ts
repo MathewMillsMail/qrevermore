@@ -3,6 +3,8 @@ import {
   CalendarDays,
   Contact,
   Euro,
+  HandCoins,
+  IndianRupee,
   Link,
   type LucideIcon,
   Mail,
@@ -33,4 +35,6 @@ export const TYPE_ICONS: Record<QrContentType, LucideIcon> = {
   review: Star,
   sepa: Euro,
   'swiss-qr-bill': ReceiptText,
+  pix: HandCoins,
+  upi: IndianRupee,
 };

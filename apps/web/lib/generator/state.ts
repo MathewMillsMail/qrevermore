@@ -2,6 +2,7 @@ import type {
   LocationFormat,
   QrContent,
   QrContentType,
+  PixKeyType,
   SocialNetwork,
   SwissCurrency,
   VCardContent,
@@ -68,6 +69,16 @@ export interface GeneratorState {
     message: string;
   } & PartyFields<'creditor'> &
     PartyFields<'debtor'>;
+  pix: {
+    keyType: PixKeyType;
+    key: string;
+    name: string;
+    city: string;
+    amount: string;
+    description: string;
+    txid: string;
+  };
+  upi: { id: string; name: string; amount: string; note: string };
 }
 
 /** The address of one side of a Swiss QR-bill: `creditorName`, `creditorStreet`… */
@@ -136,6 +147,16 @@ export const INITIAL_STATE: GeneratorState = {
     debtorCity: '',
     debtorCountry: 'CH',
   },
+  pix: {
+    keyType: 'phone',
+    key: '',
+    name: '',
+    city: '',
+    amount: '',
+    description: '',
+    txid: '',
+  },
+  upi: { id: '', name: '', amount: '', note: '' },
 };
 
 export function generatorReducer(state: GeneratorState, action: GeneratorAction): GeneratorState {
@@ -181,6 +202,7 @@ export function isBlank(state: GeneratorState): boolean {
         'currency',
         'creditorCountry',
         'debtorCountry',
+        'keyType',
       ].includes(key),
   );
   return values.every(([, value]) => typeof value !== 'string' || !value.trim());
@@ -233,6 +255,10 @@ export function contentOf(state: GeneratorState): QrContent {
       return { type: 'review', ...state.review };
     case 'sepa':
       return { type: 'sepa', ...state.sepa };
+    case 'pix':
+      return { type: 'pix', ...state.pix };
+    case 'upi':
+      return { type: 'upi', ...state.upi };
     case 'swiss-qr-bill': {
       const v = state['swiss-qr-bill'];
       const party = (role: 'creditor' | 'debtor') => ({

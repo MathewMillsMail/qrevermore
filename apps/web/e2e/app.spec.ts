@@ -8,7 +8,10 @@ async function codeOf(page: Page, link: string) {
   await page.goto('/');
   await page.getByRole('textbox', { name: 'Website or link' }).fill(link);
   const pending = page.waitForEvent('download');
-  await page.getByRole('button', { name: 'Download PNG' }).filter({ visible: true }).click();
+  // By keyboard: a click right after the automatic scroll can miss on a busy machine.
+  const button = page.getByRole('button', { name: 'Download PNG' }).filter({ visible: true });
+  await expect(button).toBeEnabled();
+  await button.press('Enter');
   return (await readFile(await (await pending).path())).toString('base64');
 }
 
@@ -82,7 +85,9 @@ test.describe('shares from other apps', () => {
         const name = (await caches.keys()).find((key) => key.startsWith('qrevermore-pages-'));
         const kept = name ? await (await caches.open(name)).keys() : [];
         const paths = kept.map((request) => new URL(request.url).pathname);
-        if (navigator.serviceWorker.controller && paths.includes('/fr/qr-code-reader')) return;
+        // The page itself may not be controlled, when it was loading as the worker took over: the
+        // worker still answers its next navigation, which is what a share is.
+        if (paths.includes('/fr') && paths.includes('/fr/qr-code-reader')) return;
         await new Promise((resolve) => setTimeout(resolve, 100));
       }
       throw new Error('The tool pages were not kept.');

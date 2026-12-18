@@ -149,7 +149,9 @@
       "social": "Social media",
       "review": "Google review",
       "sepa": "SEPA payment",
-      "swiss-qr-bill": "Swiss QR-bill"
+      "swiss-qr-bill": "Swiss QR-bill",
+      "pix": "Pix (Brazil)",
+      "upi": "UPI (India)"
     },
     "url": {
       "label": "Website or link",
@@ -238,7 +240,11 @@
       "INVALID_RF_REFERENCE": "Enter a creditor reference that starts with RF, or leave it empty. QR references only work with a QR-IBAN.",
       "INCOMPLETE_ADDRESS": "The name, postal code and town are all required.",
       "INVALID_COUNTRY": "Enter the country as two letters, like CH, LI or DE.",
-      "LATIN_ONLY": "Banks only accept Latin letters on a QR-bill, without emoji."
+      "LATIN_ONLY": "Only Latin letters work here, without emoji.",
+      "INVALID_PIX_KEY": "This Pix key isn’t valid. Check every character, or choose another kind of key.",
+      "MISSING_CITY": "Enter the city of the receiver.",
+      "INVALID_TXID": "Use up to 25 letters and digits, without spaces or accents.",
+      "INVALID_UPI_ID": "Enter a UPI ID, like name@bank."
     },
     "preview": {
       "blank": "This is an example. Fill in the form to make yours.",
@@ -258,7 +264,9 @@
         "social": "QR code for the profile {value}",
         "review": "QR code to review your place on {value}",
         "sepa": "QR code to pay {value} by SEPA transfer",
-        "swiss-qr-bill": "Swiss QR-bill to pay {value}"
+        "swiss-qr-bill": "Swiss QR-bill to pay {value}",
+        "pix": "QR code to pay {value} by Pix",
+        "upi": "QR code to pay {value} by UPI"
       },
       "example": "Example",
       "exampleAlt": "Example QR code"
@@ -544,6 +552,34 @@
         "prev": "Preview of the payment part"
       }
     },
+    "pix": {
+      "keyType": "Kind of Pix key",
+      "keyTypes": {
+        "phone": "Mobile phone",
+        "email": "Email",
+        "document": "CPF or CNPJ",
+        "random": "Random key"
+      },
+      "key": "Pix key",
+      "keyHint": "Anyone who scans the code can read this key.",
+      "name": "Receiver’s name",
+      "nameHint": "Up to 25 characters. The payer’s bank shows the name registered with the key.",
+      "city": "City",
+      "amount": "Amount in reais (optional)",
+      "amountHint": "Leave it empty to let the payer type it.",
+      "description": "Description (optional)",
+      "descriptionHint": "Up to {count} characters with this key. Accents are removed.",
+      "txid": "Transaction ID (optional)",
+      "txidHint": "Letters and digits, to find the payment in your statement."
+    },
+    "upi": {
+      "id": "UPI ID",
+      "idHint": "It looks like name@bank. Find it in your UPI app’s profile.",
+      "name": "Payee name",
+      "amount": "Amount in rupees (optional)",
+      "amountHint": "Leave it empty to let the payer type it.",
+      "note": "Note (optional)"
+    },
     "share": {
       "share": "Share",
       "shared": "Shared",
@@ -722,7 +758,9 @@
         "geo": "a location",
         "payment": "a SEPA payment",
         "text": "text",
-        "swissBill": "a Swiss QR-bill"
+        "swissBill": "a Swiss QR-bill",
+        "pix": "a Pix payment",
+        "upi": "a UPI payment"
       },
       "durability": {
         "dynamic": {
