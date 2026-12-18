@@ -79,6 +79,13 @@ export interface GeneratorState {
     txid: string;
   };
   upi: { id: string; name: string; amount: string; note: string };
+  'gs1-digital-link': {
+    gtin: string;
+    lot: string;
+    serial: string;
+    expiry: string;
+    domain: string;
+  };
 }
 
 /** The address of one side of a Swiss QR-bill: `creditorName`, `creditorStreet`… */
@@ -157,6 +164,7 @@ export const INITIAL_STATE: GeneratorState = {
     txid: '',
   },
   upi: { id: '', name: '', amount: '', note: '' },
+  'gs1-digital-link': { gtin: '', lot: '', serial: '', expiry: '', domain: '' },
 };
 
 export function generatorReducer(state: GeneratorState, action: GeneratorAction): GeneratorState {
@@ -259,6 +267,8 @@ export function contentOf(state: GeneratorState): QrContent {
       return { type: 'pix', ...state.pix };
     case 'upi':
       return { type: 'upi', ...state.upi };
+    case 'gs1-digital-link':
+      return { type: 'gs1-digital-link', ...state['gs1-digital-link'] };
     case 'swiss-qr-bill': {
       const v = state['swiss-qr-bill'];
       const party = (role: 'creditor' | 'debtor') => ({

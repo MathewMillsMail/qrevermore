@@ -647,5 +647,45 @@ export const es: TypePagesContent = {
         },
       ],
     },
+    'gs1-digital-link': {
+      title: 'Código QR GS1 Digital Link gratis',
+      description:
+        'Convierte tu GTIN en un código QR GS1 Digital Link, con lote, número de serie y caducidad. Dígito de control comprobado, gratis y privado.',
+      h1: 'Generador de GS1 Digital Link',
+      name: 'Código QR GS1 Digital Link',
+      card: 'Un solo código de producto para móviles y cajas.',
+      intro:
+        'Un GS1 Digital Link es una dirección web que contiene el GTIN de tu producto, el número bajo su código de barras. Un móvil la abre como un enlace, y una caja que lee códigos QR encuentra en ella el número del producto. Esta página escribe la dirección como pide la norma GS1, y el código nunca pasa por nosotros.',
+      how: {
+        title: '¿Cómo creo un código GS1 Digital Link?',
+        steps: [
+          'Escribe el GTIN de tu producto: 8, 12, 13 o 14 cifras. Se comprueba su dígito de control.',
+          'Añade el lote, el número de serie o la fecha de caducidad si los imprimes, y tu propio dominio si ya está listo.',
+          'Descarga el código en SVG, PDF o EPS para tu envase, y escanea una prueba impresa antes de la tirada completa.',
+        ],
+      },
+      tips: {
+        title: 'Consejos para los códigos de producto',
+        items: [
+          'Conserva también el código de barras habitual en el envase, salvo que todas las tiendas que venden tu producto confirmen que escanean códigos QR.',
+          'Usa módulos oscuros sobre un fondo claro liso y deja vacío el margen alrededor del código.',
+          '¿Tienes muchos productos? La herramienta en masa acepta un archivo CSV con una columna gtin.',
+        ],
+      },
+      faq: [
+        {
+          q: '¿Dónde consigo un GTIN?',
+          a: 'En la organización GS1 de tu país, que da a cada empresa su propia serie de números. Un número inventado puede pertenecer al producto de otra empresa, así que nunca generamos uno.',
+        },
+        {
+          q: '¿Qué se abre al escanear el código?',
+          a: 'Con id.gs1.org, la página que GS1 muestra para ese producto, o los enlaces que tu empresa ha registrado en GS1. Con tu propio dominio, tu sitio debe responder en esa dirección: prepárala antes de imprimir.',
+        },
+        {
+          q: '¿Es lo mismo que un código QR dinámico?',
+          a: 'No. El código contiene una dirección simple con el número del producto, en el dominio de GS1 o en el tuyo. No hay intermediarios ni suscripción, y quien tiene el dominio decide qué se muestra.',
+        },
+      ],
+    },
   },
 };

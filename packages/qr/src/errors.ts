@@ -29,7 +29,10 @@ export type QrErrorCode =
   | 'INVALID_PIX_KEY'
   | 'MISSING_CITY'
   | 'INVALID_TXID'
-  | 'INVALID_UPI_ID';
+  | 'INVALID_UPI_ID'
+  | 'INVALID_GTIN'
+  | 'INVALID_GS1_VALUE'
+  | 'INVALID_EXPIRY';
 
 export class QrError extends Error {
   readonly code: QrErrorCode;

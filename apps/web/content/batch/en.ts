@@ -23,6 +23,7 @@ export const en: BatchPage = {
       'With a header row, the columns can be in any order: “url” (or “link”, “content”, “text”) for what the code holds, “name” for the file name and “caption” for a line of text printed under the code.',
       'Commas, semicolons and tabs all work, and accents are kept. A row that isn’t a valid link becomes a text code; up to 500 rows are made at once.',
       'Optional “utm_source”, “utm_medium” and “utm_campaign” columns add campaign tags to each link, so you can tell the codes apart in your own analytics.',
+      'For products, a “gtin” column makes GS1 Digital Link codes, with optional “lot”, “serial”, “expiry” (2027-03-31) and “domain” columns. Format the GTINs as text in your spreadsheet, or it may drop the zeros at the start.',
     ],
   },
   faq: [

@@ -647,5 +647,45 @@ export const de: TypePagesContent = {
         },
       ],
     },
+    'gs1-digital-link': {
+      title: 'GS1 Digital Link QR-Code kostenlos',
+      description:
+        'Aus Ihrer GTIN einen GS1-Digital-Link-QR-Code machen, mit Charge, Seriennummer und Verfallsdatum. Prüfziffer geprüft, gratis, auf Ihrem Gerät.',
+      h1: 'GS1 Digital Link erstellen',
+      name: 'GS1-Digital-Link-QR-Code',
+      card: 'Ein Produktcode für Handys und Kassen.',
+      intro:
+        'Ein GS1 Digital Link ist eine Webadresse, die die GTIN Ihres Produkts enthält, also die Nummer unter dem Strichcode. Ein Handy öffnet sie als Link, und eine Kasse, die QR-Codes liest, findet darin die Produktnummer. Diese Seite schreibt die Adresse so, wie der GS1-Standard es verlangt, und der Code läuft nie über uns.',
+      how: {
+        title: 'Wie erstelle ich einen GS1-Digital-Link-Code?',
+        steps: [
+          'Geben Sie die GTIN Ihres Produkts ein: 8, 12, 13 oder 14 Ziffern. Die Prüfziffer wird geprüft.',
+          'Ergänzen Sie Charge, Seriennummer oder Verfallsdatum, wenn Sie sie drucken, und Ihre eigene Domain, wenn sie bereit ist.',
+          'Laden Sie den Code als SVG, PDF oder EPS für Ihre Verpackung herunter und scannen Sie einen Probedruck vor der Auflage.',
+        ],
+      },
+      tips: {
+        title: 'Tipps für Produktcodes',
+        items: [
+          'Behalten Sie auch den üblichen Strichcode auf der Packung, außer alle Läden bestätigen, dass sie QR-Codes scannen.',
+          'Verwenden Sie dunkle Module auf einfarbig hellem Grund und lassen Sie den Rand um den Code frei.',
+          'Viele Produkte? Das Massen-Tool nimmt eine CSV-Datei mit einer Spalte gtin an.',
+        ],
+      },
+      faq: [
+        {
+          q: 'Woher bekomme ich eine GTIN?',
+          a: 'Von der GS1-Organisation Ihres Landes, die jedem Unternehmen einen eigenen Nummernbereich gibt. Eine erfundene Nummer kann zum Produkt eines anderen Unternehmens gehören, deshalb erzeugen wir nie eine.',
+        },
+        {
+          q: 'Was öffnet sich beim Scannen?',
+          a: 'Mit id.gs1.org die Seite, die GS1 für dieses Produkt zeigt, oder die Links, die Ihr Unternehmen bei GS1 hinterlegt hat. Mit Ihrer eigenen Domain muss Ihre Website unter dieser Adresse antworten: Richten Sie sie vor dem Druck ein.',
+        },
+        {
+          q: 'Ist das dasselbe wie ein dynamischer QR-Code?',
+          a: 'Nein. Der Code enthält eine einfache Adresse mit der Produktnummer, auf der Domain von GS1 oder auf Ihrer. Es gibt keinen Vermittler und kein Abo, und wer die Domain besitzt, bestimmt, was angezeigt wird.',
+        },
+      ],
+    },
   },
 };

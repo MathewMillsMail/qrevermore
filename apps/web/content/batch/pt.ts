@@ -23,6 +23,7 @@ export const pt: BatchPage = {
       'Com uma linha de cabeçalho, as colunas podem estar em qualquer ordem: “url” (ou “link”, “conteúdo”, “text”) para o que o código contém, “nome” para o nome do arquivo e “legenda” para uma linha de texto impressa sob o código.',
       'Vírgulas, ponto e vírgula e tabulações funcionam, e os acentos são mantidos. Uma linha que não é um link válido vira um código de texto; até 500 linhas são criadas de uma vez.',
       'As colunas opcionais “utm_source”, “utm_medium” e “utm_campaign” adicionam etiquetas de campanha a cada link, para você distinguir os códigos nas suas próprias estatísticas.',
+      'Para produtos, uma coluna “gtin” cria códigos GS1 Digital Link, com as colunas opcionais “lot”, “serial”, “expiry” (2027-03-31) e “domain”. Formate os GTINs como texto na sua planilha, ou ela pode apagar os zeros do início.',
     ],
   },
   faq: [

@@ -118,6 +118,13 @@ const CONTENTS: Record<string, QrContent> = {
     amount: '12,50',
   },
   upi: { type: 'upi', id: 'asha@okbank', name: 'आशा Stores', amount: '250', note: 'Chai' },
+  gs1: {
+    type: 'gs1-digital-link',
+    gtin: '9520123456788',
+    lot: 'ABC/1',
+    serial: '12345',
+    expiry: '2027-03-31',
+  },
   review: { type: 'review', placeId: 'ChIJN1t_tDeuEmsRUsoyG83frY4' },
   social: { type: 'social', network: 'tiktok', handle: '@marie.dupont' },
 };

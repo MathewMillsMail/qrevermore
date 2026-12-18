@@ -11,7 +11,7 @@ export interface BatchPage {
   /** Short name for links and breadcrumbs. */
   name: string;
   how: { title: string; steps: [string, string, string] };
-  csv: { title: string; paragraphs: [string, string, string, string] };
+  csv: { title: string; paragraphs: [string, string, string, string, string] };
   faq: [Qa, Qa, Qa, Qa];
   /** Breadcrumb root: the home page. */
   home: string;
