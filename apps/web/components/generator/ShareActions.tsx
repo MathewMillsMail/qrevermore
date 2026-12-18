@@ -1,12 +1,17 @@
 import { qrFileName, renderSvg, svgToPng } from '@qrevermore/qr';
 import { Check, ClipboardCopy, Link2, Share2 } from 'lucide-react';
+import dynamic from 'next/dynamic';
 import { useTranslations } from 'next-intl';
 import { type ReactNode, useEffect, useState } from 'react';
 
 import { type Design, svgOptionsOf } from '@/lib/generator/design.ts';
+import { canWriteNfc } from '@/lib/generator/nfc.ts';
 import type { GenerateResult } from '@/lib/generator/result.ts';
 import { captionOf } from '@/lib/generator/subject.ts';
 import { copyPng, sharePng, useShareSupport } from '@/lib/generator/share.ts';
+
+/** Chrome on Android only: loaded where it can work. */
+const NfcWrite = dynamic(() => import('./NfcWrite.tsx'), { ssr: false });
 
 type Action = 'copy' | 'share' | 'link';
 
@@ -125,6 +130,7 @@ export function ShareActions({ result, latest, link }: ShareActionsProps) {
           t('generator.share.linkNote')
         ) : null}
       </p>
+      {canWriteNfc() && <NfcWrite result={result} latest={latest} />}
     </div>
   );
 }

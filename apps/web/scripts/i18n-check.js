@@ -16,6 +16,7 @@ const sourceDirs = ['app', 'components', 'lib', 'i18n'];
 // `generator.*`: one per content type, form field, Wi-Fi security or engine error code
 // (components/generator); `home.faq.q|a<n>`: the home FAQ.
 const DYNAMIC_PREFIXES = [
+  'generator.nfc.errors.',
   'generator.pix.keyTypes.',
   'generator.types.',
   'generator.typeGroups.',

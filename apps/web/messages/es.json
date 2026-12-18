@@ -606,6 +606,21 @@
       "linkNote": "El enlace guarda el contenido y el estilo, sin el logo ni la contraseña wifi.",
       "error": "Aquí no ha funcionado. Descarga la imagen."
     },
+    "nfc": {
+      "write": "Escribir en una etiqueta NFC",
+      "again": "Escribir otra etiqueta",
+      "replace": "Reemplazar el contenido",
+      "cancel": "Cancelar",
+      "waiting": "Acerca la etiqueta a la parte trasera del móvil y no la muevas.",
+      "written": "Escrita. Cualquiera puede cambiar aún esta etiqueta: para bloquearla, usa una app de NFC.",
+      "errors": {
+        "taken": "Esta etiqueta ya tiene contenido: no se ha cambiado nada.",
+        "denied": "Se ha rechazado el acceso al NFC. Permítelo para este sitio en el navegador y vuelve a intentarlo.",
+        "off": "El NFC está apagado o no está disponible. Actívalo en los ajustes del móvil.",
+        "lost": "La etiqueta no se ha escrito. No la muevas o prueba una con más memoria.",
+        "failed": "La etiqueta no se ha escrito. Vuelve a intentarlo o usa otra."
+      }
+    },
     "history": {
       "title": "Tus códigos recientes",
       "hint": "Tus 10 últimas descargas, guardadas solo en este dispositivo.",

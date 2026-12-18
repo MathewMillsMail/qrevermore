@@ -606,6 +606,21 @@
       "linkNote": "Le lien garde le contenu et le style, sans le logo ni le mot de passe Wi-Fi.",
       "error": "Ça n’a pas marché ici. Téléchargez plutôt l’image."
     },
+    "nfc": {
+      "write": "Écrire sur un tag NFC",
+      "again": "Écrire un autre tag",
+      "replace": "Remplacer le contenu du tag",
+      "cancel": "Annuler",
+      "waiting": "Posez le tag contre le dos du téléphone et ne bougez plus.",
+      "written": "C’est écrit. Tout le monde peut encore modifier ce tag : pour le verrouiller, utilisez une app NFC.",
+      "errors": {
+        "taken": "Ce tag a déjà un contenu : rien n’a été modifié.",
+        "denied": "L’accès au NFC a été refusé. Autorisez-le pour ce site dans votre navigateur, puis réessayez.",
+        "off": "Le NFC est désactivé ou indisponible. Activez-le dans les réglages du téléphone.",
+        "lost": "Le tag n’a pas été écrit. Ne le bougez pas, ou essayez un tag avec plus de mémoire.",
+        "failed": "Le tag n’a pas été écrit. Réessayez ou prenez un autre tag."
+      }
+    },
     "history": {
       "title": "Vos codes récents",
       "hint": "Vos 10 derniers téléchargements, gardés sur cet appareil uniquement.",
