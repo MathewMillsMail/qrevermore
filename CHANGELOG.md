@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-18
+
 ### Added
 
 - Home page: a gallery of 6 example designs that load in the generator, a trust strip, and a
@@ -49,6 +51,13 @@ All notable changes to this project are documented here. The format follows
 
 - The PNG download button no longer moves just as it becomes usable, which could swallow a quick
   click on a computer.
+
+## [1.3.1] - 2026-12-10
+
+### Fixed
+
+- The language menu and the "back to English" link point at the English page itself instead of
+  a `/en/...` address that only redirects (#66).
 
 ## [1.3.0] - 2026-12-06
 
@@ -151,7 +160,9 @@ static codes that never expire.
 - Stricter content security policy (no WebAssembly, workers or media) and a documented review
   (`docs/security.md`).
 
-[Unreleased]: https://github.com/ibrahim-ih/qrevermore/compare/v1.3.0...develop
+[Unreleased]: https://github.com/ibrahim-ih/qrevermore/compare/v1.4.0...develop
+[1.4.0]: https://github.com/ibrahim-ih/qrevermore/compare/v1.3.1...v1.4.0
+[1.3.1]: https://github.com/ibrahim-ih/qrevermore/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/ibrahim-ih/qrevermore/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/ibrahim-ih/qrevermore/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/ibrahim-ih/qrevermore/compare/v1.0.0...v1.1.0
