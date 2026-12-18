@@ -30,6 +30,10 @@ All notable changes to this project are documented here. The format follows
   zone and the call to action along the ring, in PNG, SVG, PDF and EPS.
 - Print kit "Sticker sheet": round or square stickers of 3, 4 or 5 cm on A4 or US Letter, with cut
   lines and an optional 2 mm bleed.
+- Questions page (`/faq`, six languages): 30 short answers in six groups, each with its own link and
+  the page that goes further. Listed in the sitemap and in `llms.txt`.
+- Six guides, in six languages: do QR codes expire, tracking scans for free, a code for a PDF, the
+  Swiss QR-bill, GS1 Digital Link, and QR code or NFC tag.
 - "Write to an NFC tag" (Chrome on Android): puts the content of a link, text, contact or message
   code on a tag, on the device. A tag that already has content is only replaced when asked.
 

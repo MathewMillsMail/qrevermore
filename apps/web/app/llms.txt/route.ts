@@ -1,5 +1,6 @@
 import { CONTENT_TYPES } from '@qrevermore/qr';
 
+import { FAQ_PATH, faqGroups, faqUi } from '@/content/faq/index.ts';
 import { GUIDE_SLUGS, guides } from '@/content/guides/index.ts';
 import { typePage } from '@/content/types/index.ts';
 import { DEFAULT_LOCALE } from '@/i18n/config.ts';
@@ -41,6 +42,12 @@ export function GET() {
       const guide = guides(DEFAULT_LOCALE).guides[slug];
       return link(guide.h1, `/guides/${slug}`, guide.intro);
     }),
+    '',
+    '## Questions and answers',
+    link(faqUi(DEFAULT_LOCALE).h1, FAQ_PATH, 'all of them on one page'),
+    ...faqGroups(DEFAULT_LOCALE).flatMap((group) =>
+      group.items.map(({ id, q, a }) => link(q, `${FAQ_PATH}#${id}`, a)),
+    ),
     '',
     'Every page also exists in French (/fr), Spanish (/es), German (/de), Portuguese (/pt) and Arabic (/ar).',
     '',
