@@ -155,3 +155,39 @@ test('the home page links to the other tools, and the new guides answer first', 
     page.getByRole('main').getByRole('link', { name: 'How do I add a logo to a QR code?' }),
   ).toBeVisible();
 });
+
+test('the questions page answers, links further, and opens at a question', async ({
+  page,
+  request,
+}) => {
+  await page.goto('/');
+  await page.getByRole('main').getByRole('link', { name: 'Questions about QR codes' }).click();
+  await expect(page).toHaveURL(/\/faq$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Questions about QR codes');
+  await expect(page.getByRole('main').getByRole('heading', { level: 3 })).toHaveCount(30);
+
+  // Every link of the page opens, anchors included.
+  const hrefs = await page
+    .getByRole('main')
+    .getByRole('link')
+    .evaluateAll((links) => links.map((link) => link.getAttribute('href') ?? ''));
+  for (const href of new Set(hrefs)) {
+    if (href.startsWith('#')) await expect(page.locator(href)).toHaveCount(1);
+    else expect((await request.get(href)).status(), href).toBe(200);
+  }
+
+  await page.goto('/fr/faq#pdf');
+  await expect(
+    page.getByRole('heading', { name: 'Un QR code peut-il ouvrir un PDF ?' }),
+  ).toBeInViewport();
+  await page
+    .locator('#pdf')
+    .getByRole('link', { name: /Comment créer un QR code pour un PDF/ })
+    .click();
+  await expect(page).toHaveURL(/\/fr\/guides\/pdf-qr-code$/);
+
+  const html = await (await request.get('/de/faq')).text();
+  expect(html).toContain('"@type":"FAQPage"');
+  expect(html.match(/"@type":"Question"/g)).toHaveLength(30);
+  expect(await (await request.get('/llms.txt')).text()).toContain('/faq#expire');
+});

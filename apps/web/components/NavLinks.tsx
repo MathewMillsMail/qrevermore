@@ -10,7 +10,7 @@ const NAV = [
   { key: 'batch', href: '/batch' },
   { key: 'reader', href: '/qr-code-reader' },
   { key: 'guides', href: '/guides' },
-  { key: 'faq', href: '/#faq' },
+  { key: 'faq', href: '/faq' },
 ] as const;
 
 export function NavLinks({

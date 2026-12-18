@@ -7,7 +7,7 @@ const NAV = [
   ['Bulk', /\/batch$/],
   ['Reader', /\/qr-code-reader$/],
   ['Guides', /\/guides$/],
-  ['FAQ', /\/#faq$/],
+  ['FAQ', /\/faq$/],
   ['Generator', /\/$/],
 ] as const;
 

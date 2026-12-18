@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
 
 import { JsonLd } from '@/components/JsonLd.tsx';
+import { PageLink } from '@/components/seo/PageLink.tsx';
 import { Section } from '@/components/seo/Prose.tsx';
 import { TypeLinks } from '@/components/seo/TypeLinks.tsx';
 import { GUIDE_SLUGS, type GuideSlug, guides, GUIDES_UPDATED } from '@/content/guides/index.ts';
@@ -94,6 +95,7 @@ export default async function GuidePage({ params }: PageProps<'/[locale]/guides/
               ))}
             </ul>
           )}
+          {section.href && <PageLink locale={locale} href={section.href} />}
         </Section>
       ))}
       <Link

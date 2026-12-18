@@ -291,5 +291,254 @@ export const en: GuidesContent = {
         label: 'Add a logo to a QR code',
       },
     },
+    'do-qr-codes-expire': {
+      title: 'Do QR codes expire? How to check yours',
+      description:
+        'A static QR code never expires. A trial or dynamic code can stop when the subscription ends. How to tell them apart before you print.',
+      h1: 'Do QR codes expire?',
+      intro:
+        'A QR code has no expiry date: it is only a pattern that holds text. What can stop is the service behind some codes. If yours goes through a company’s short link, it works only while that account is active.',
+      sections: [
+        {
+          title: 'Which codes can stop working?',
+          paragraphs: [
+            'Dynamic codes, the default in many “free” generators. The pattern holds a short address owned by the service, which then sends people to your page. When the trial ends, the service can switch that address off or show its own page instead.',
+            'A static code holds your address directly. Nothing sits in between, so nothing can be switched off.',
+          ],
+        },
+        {
+          title: 'How can I check a code I already have?',
+          paragraphs: [
+            'Scan it and read the address before you open it. If it is your own site, the code is static. If it is an address you don’t recognize, it goes through a service.',
+            'Our reader does this for you: give it a photo or a screenshot, and it names the service if it knows it.',
+          ],
+          href: '/qr-code-reader',
+        },
+        {
+          title: 'What else can make a static code fail?',
+          paragraphs: ['The code lasts as long as what it points to.'],
+          list: [
+            'The page was moved or deleted: keep the address, or redirect the old one.',
+            'The domain name was not renewed.',
+            'The Wi-Fi password or the phone number changed.',
+            'The print faded, was scratched or got covered.',
+          ],
+        },
+        {
+          title: 'What if my printed code has already stopped?',
+          paragraphs: [
+            'If the account still exists, log in and note where the code was pointing. Then make a static code for that same address and replace the printed copies, or put a sticker over them. A pattern that is already printed can’t be changed.',
+          ],
+          href: '/guides/qr-code-not-working',
+        },
+      ],
+      cta: { type: 'url', label: 'Make a code that never expires' },
+    },
+    'track-qr-code-scans': {
+      title: 'How to track QR code scans for free',
+      description:
+        'Count the visits a QR code brings with UTM tags and your own analytics: no subscription, no redirect, and the code never expires.',
+      h1: 'How to track QR code scans for free',
+      intro:
+        'Add UTM tags to the link before you make the code. Each scan then shows up in your own analytics as a visit from that poster, flyer or table, with no tracking service in between.',
+      sections: [
+        {
+          title: 'What are UTM tags?',
+          paragraphs: [
+            'Short labels at the end of a link that analytics tools such as Google Analytics, Matomo or Plausible read on arrival. They don’t change the page that opens.',
+          ],
+          list: [
+            'utm_source: where the code is, for example “poster”.',
+            'utm_medium: the kind of channel. Use “qr” everywhere.',
+            'utm_campaign: what it is for, for example “summer-menu”.',
+          ],
+        },
+        {
+          title: 'How do I add them to my code?',
+          paragraphs: [
+            'Type your link in the generator, open “Track scans in your analytics” and choose where the code will be. The tags are added for you. Download the code and scan it once to check that the page opens.',
+            'For several places, make one code per place and change only the source: you will see which one works best.',
+          ],
+          href: '/url',
+        },
+        {
+          title: 'Where do I see the result?',
+          paragraphs: [
+            'In Google Analytics, open Reports, Acquisition, Traffic acquisition, and look at “Session source / medium”. Your code appears as “poster / qr”, for example. It can take a day to show.',
+          ],
+        },
+        {
+          title: 'What are the limits?',
+          paragraphs: [
+            'You count visits, not scans: someone who closes the page before it loads, blocks analytics or refuses cookies is not counted. It only works for pages where you have analytics installed, so not for a social media profile or a Wi-Fi code.',
+            'Tags make the link longer and the code denser. Keep them short, and print a little bigger.',
+          ],
+        },
+      ],
+      cta: { type: 'url', label: 'Make a code with tags' },
+    },
+    'pdf-qr-code': {
+      title: 'How to make a QR code for a PDF',
+      description:
+        'Put the PDF online, copy its link and make a static QR code. How to do it with Google Drive, Dropbox or GitHub, and update the file later.',
+      h1: 'How to make a QR code for a PDF that never expires',
+      intro:
+        'A PDF doesn’t fit inside a QR code, so the code holds a link to it. Put the file somewhere you control, copy its public link, and make a static code for that link.',
+      sections: [
+        {
+          title: 'Where should I put the PDF?',
+          paragraphs: [
+            'Your own website is best: the address is yours and nobody can take it away. Without a site, a cloud drive does the job.',
+          ],
+          list: [
+            'Google Drive: share the file with “Anyone with the link”, as a viewer, then copy the link.',
+            'Dropbox: create a share link, and check that no expiry date is set.',
+            'GitHub: add the file to a public repository with GitHub Pages turned on. The file must be under 100 MB.',
+          ],
+        },
+        {
+          title: 'How do I make the code?',
+          paragraphs: [
+            'Paste the link in the generator and download the code. Then open the link in a private window, where you are not signed in: if it asks for an account, the file is not shared publicly yet.',
+          ],
+          href: '/url',
+        },
+        {
+          title: 'Can I update the PDF after printing?',
+          paragraphs: [
+            'Yes, if the link stays the same. In Google Drive on a computer, use “Manage versions” and upload the new PDF: don’t delete the old file, because a new file gets a new link. On your own site, replace the file under the same name. With Dropbox, replace the file and test the link again.',
+          ],
+        },
+        {
+          title: 'What can still break the link?',
+          paragraphs: [
+            'Deleting or unsharing the file, or losing the account. Google can delete an account that nobody has used for two years. And a PDF is hard to read on a phone: for a menu or a price list, a simple web page is often better.',
+          ],
+          href: '/guides/restaurant-menu-qr-code',
+        },
+      ],
+      cta: { type: 'url', label: 'Make a code for my PDF' },
+    },
+    'swiss-qr-bill': {
+      title: 'How to make a Swiss QR-bill',
+      description:
+        'What a Swiss QR-bill needs: IBAN or QR-IBAN, structured address, reference, perforated paper. Make the payment part for free in your browser.',
+      h1: 'How to make a Swiss QR-bill',
+      intro:
+        'You need a Swiss or Liechtenstein IBAN, your full address and, if you like, an amount and a reference. The generator lays out the receipt and the payment part, ready to go at the bottom of your invoice.',
+      sections: [
+        {
+          title: 'What information do I need?',
+          paragraphs: [
+            'The address must be structured: street, house number, postal code, town and country in separate fields. Banks no longer accept the old address lines.',
+          ],
+          list: [
+            'Your IBAN (CH or LI), your name and your address.',
+            'The currency: Swiss francs or euros.',
+            'The amount, or nothing if the payer decides.',
+            'The payer’s address, optional.',
+          ],
+        },
+        {
+          title: 'Which reference should I use?',
+          paragraphs: [
+            'With a QR-IBAN, you must give a 27-digit QR reference. With a normal IBAN, you can use a creditor reference that starts with RF, or none at all and write a message such as the invoice number. The reference is what lets accounting software match the payment.',
+          ],
+        },
+        {
+          title: 'How do I put it on my invoice?',
+          paragraphs: [
+            'The receipt and the payment part take the full width of an A4 page and the bottom 105 mm. If you post the invoice, that part must be on perforated paper, so that it can be torn off. If you send a PDF, no perforation is needed. Print at 100 %, never “fit to page”.',
+          ],
+        },
+        {
+          title: 'How do I check it before sending?',
+          paragraphs: [
+            'Open your own banking app and scan the bill as if you were paying it, without confirming. The name, the IBAN, the amount and the reference must all be right.',
+          ],
+        },
+      ],
+      cta: { type: 'swiss-qr-bill', label: 'Make a Swiss QR-bill' },
+    },
+    'gs1-digital-link': {
+      title: 'GS1 Digital Link: QR codes on products',
+      description:
+        'A GS1 Digital Link puts the product number in a web address: one QR code for the checkout and for shoppers. How it works and what you need.',
+      h1: 'QR codes on products: what is GS1 Digital Link?',
+      intro:
+        'It is a web address that contains the product’s number. The same QR code can open a page on a shopper’s phone and, at a checkout that supports it, identify the product like a barcode.',
+      sections: [
+        {
+          title: 'What does the code contain?',
+          paragraphs: [
+            'An address such as https://id.gs1.org/01/09506000134352. The “01” announces the GTIN, the number under your barcode, written with 14 digits. You can add the batch, the serial number and the expiry date.',
+          ],
+        },
+        {
+          title: 'Does it replace the barcode?',
+          paragraphs: [
+            'Not yet. The retail industry’s goal, known as Sunrise 2027, is for checkouts to be able to read 2D codes by the end of 2027. Nobody has to remove the classic barcode, and many shops still need it, so print both for now.',
+          ],
+        },
+        {
+          title: 'What do I need to start?',
+          paragraphs: [
+            'A GTIN that belongs to your company, issued by the GS1 organization of your country. Then choose the domain: id.gs1.org, or your own site if it can answer at these addresses.',
+            'For many products, put the GTINs in a CSV file and make all the codes in one go.',
+          ],
+          href: '/batch',
+        },
+        {
+          title: 'How should I print it?',
+          paragraphs: [
+            'Dark on light, with its white margin, on a flat part of the pack. Leave some space between the QR code and the barcode so that the scanner doesn’t hesitate. Ask your retailers about their own rules on size and position before a large print run.',
+          ],
+          href: '/guides/print-size',
+        },
+      ],
+      cta: { type: 'gs1-digital-link', label: 'Make a product code' },
+    },
+    'qr-code-or-nfc-tag': {
+      title: 'QR code or NFC tag: which one to choose?',
+      description:
+        'QR codes are free and work on every phone. NFC tags open with a tap but must be bought. Which one for a table, a counter or a sticker?',
+      h1: 'QR code or NFC tag: which one should I use?',
+      intro:
+        'Choose a QR code if you want something free that every phone can read. Add an NFC tag where people are close enough to touch it, such as a table or a counter. Both can open the same link.',
+      sections: [
+        {
+          title: 'What is the difference?',
+          paragraphs: [
+            'A QR code is printed and read by the camera. An NFC tag is a small chip in a sticker or a card, read by holding the phone against it.',
+          ],
+          list: [
+            'Price: a QR code is free; a tag is a small purchase for each place.',
+            'Distance: a QR code can be read across a room; a tag, within a few centimeters.',
+            'Phones: every camera reads QR codes; NFC depends on the model.',
+            'Changes: a tag can be rewritten; a printed code can’t.',
+          ],
+        },
+        {
+          title: 'Which phones read NFC tags?',
+          paragraphs: [
+            'On iPhone, the XS, the XR and later models read a tag without opening an app, as long as the screen is on. Most recent Android phones do too, when NFC is turned on and the phone is unlocked. Cheaper models sometimes have no NFC at all, so always print a QR code next to the tag.',
+          ],
+        },
+        {
+          title: 'Which one for a table or a sticker?',
+          paragraphs: [
+            'On a restaurant table, use both: the code for everyone, the tag for speed. On a poster, a shop window or a pack, use a QR code, since nobody will touch it. On metal, ordinary tags don’t work: ask for “on-metal” ones.',
+          ],
+        },
+        {
+          title: 'How do I write a tag?',
+          paragraphs: [
+            'With Chrome on an Android phone, make your code here and tap “Write to an NFC tag”. On iPhone, use an NFC app and write the same link. Then lock the tag if it stays in public, or anyone with a phone could replace its content.',
+          ],
+          href: '/url',
+        },
+      ],
+      cta: { type: 'url', label: 'Make the QR code' },
+    },
   },
 };

@@ -12,6 +12,7 @@ import { Faq } from '@/components/seo/Faq.tsx';
 import { TypeLinks } from '@/components/seo/TypeLinks.tsx';
 import { GuideLinks } from '@/components/seo/GuideLinks.tsx';
 import { Link } from '@/i18n/navigation.ts';
+import { FAQ_PATH, faqUi } from '@/content/faq/index.ts';
 import { typePages } from '@/content/types/index.ts';
 import type { Locale } from '@/i18n/config.ts';
 import { alternatesFor } from '@/lib/alternates.ts';
@@ -117,7 +118,11 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
           </ul>
         </section>
         <div className="grid gap-14 lg:grid-cols-2 lg:gap-10">
-          <Faq title={t('home.faq.title')} items={faq} />
+          <Faq
+            title={t('home.faq.title')}
+            items={faq}
+            more={{ href: FAQ_PATH, label: faqUi(locale as Locale).h1 }}
+          />
           <GuideLinks locale={locale as Locale} />
         </div>
         <CloudNotice />

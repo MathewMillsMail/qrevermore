@@ -11,6 +11,8 @@ const pages = [
   '/contact',
   '/qr-code-reader',
   '/ar/qr-code-reader',
+  '/faq',
+  '/ar/faq',
   '/guides',
   '/guides/wifi-security',
   '/ar/guides/colors',

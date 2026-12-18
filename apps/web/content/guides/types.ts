@@ -1,5 +1,7 @@
 import type { QrContentType } from '@qrevermore/qr';
 
+import type { PagePath } from '@/components/seo/PageLink.tsx';
+
 export const GUIDE_SLUGS = [
   'print-size',
   'colors',
@@ -8,6 +10,12 @@ export const GUIDE_SLUGS = [
   'qr-code-not-working',
   'restaurant-menu-qr-code',
   'qr-code-with-logo',
+  'do-qr-codes-expire',
+  'track-qr-code-scans',
+  'pdf-qr-code',
+  'swiss-qr-bill',
+  'gs1-digital-link',
+  'qr-code-or-nfc-tag',
 ] as const;
 export type GuideSlug = (typeof GUIDE_SLUGS)[number];
 
@@ -16,6 +24,8 @@ export interface GuideSection {
   title: string;
   paragraphs: string[];
   list?: string[];
+  /** The page to go to for this section, linked by its name. */
+  href?: PagePath;
 }
 
 /** One guide (`/guides/print-size`…) in one language. */
