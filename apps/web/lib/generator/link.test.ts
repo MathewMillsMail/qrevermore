@@ -36,6 +36,17 @@ describe('design links', () => {
     });
   });
 
+  it('keeps a round frame, and no other shape', () => {
+    const link = (shape: string) =>
+      decodeDesign(
+        `${LINK_PREFIX}${Buffer.from(
+          JSON.stringify({ v: 1, t: 'url', f: {}, d: { frame: { text: 'Menu', shape } } }),
+        ).toString('base64url')}`,
+      )?.design.frame;
+    expect(link('round')).toEqual({ text: 'Menu', color: null, shape: 'round' });
+    expect(link('star')).toEqual({ text: 'Menu', color: null });
+  });
+
   it('keeps a social network only when it is one we know', () => {
     const social = (network: string) =>
       `${LINK_PREFIX}${Buffer.from(

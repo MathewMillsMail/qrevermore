@@ -1,12 +1,12 @@
-import { roundedRect, type Scene, type SceneItem } from './svg.ts';
+import { circle, circleReversed, roundedRect, type Scene, type SceneItem } from './svg.ts';
 
 /**
- * Printable kits: a page laid out around a code (Wi-Fi card, table tent, business card, sheet of
- * codes). Pages are scenes in millimeters, so the SVG preview and the vector PDF come from the
+ * Printable kits: a page laid out around a code (Wi-Fi card, table tent, business card, sheets of
+ * codes and of stickers). Pages are scenes in millimeters, so the SVG preview and the vector PDF come from the
  * same drawing (`sceneToSvg`, `renderScenePdf`).
  */
 
-export const KITS = ['wifi-card', 'table-tent', 'business-card', 'sheet'] as const;
+export const KITS = ['wifi-card', 'table-tent', 'business-card', 'sheet', 'stickers'] as const;
 export type Kit = (typeof KITS)[number];
 
 /** Page sizes in millimeters (width, height). */
@@ -15,7 +15,22 @@ export const KIT_PAGES: Record<Kit, { width: number; height: number }> = {
   'table-tent': { width: 297, height: 210 }, // A4 landscape, folded in two
   'business-card': { width: 85, height: 55 },
   sheet: { width: 210, height: 297 }, // A4
+  stickers: { width: 210, height: 297 }, // or US Letter, see STICKER_PAPERS
 };
+
+/** Paper of the sticker sheet, in millimeters. */
+export const STICKER_PAPERS = {
+  a4: { width: 210, height: 297 },
+  letter: { width: 215.9, height: 279.4 },
+} as const;
+export type StickerPaper = keyof typeof STICKER_PAPERS;
+
+/** Widths of a sticker, in millimeters. */
+export const STICKER_SIZES = [30, 40, 50] as const;
+export type StickerSize = (typeof STICKER_SIZES)[number];
+
+/** How far the color runs past the cut with the bleed on, in millimeters. */
+export const STICKER_BLEED = 2;
 
 /** Code widths offered on the sheet, in millimeters. */
 export const SHEET_SIZES = [25, 30, 40, 50, 60, 80] as const;
@@ -227,16 +242,91 @@ export function codeSheet(code: Scene, size: number): Scene {
   return page('sheet', items, code.crisp);
 }
 
+export interface StickerOptions {
+  size: StickerSize;
+  shape: 'round' | 'square';
+  paper: StickerPaper;
+  /** The color runs past the cut, so a cut slightly off leaves no white edge. */
+  bleed: boolean;
+  /** Color at the edge of the sticker: the ring of a round one, the background of a square one. */
+  edge: string;
+}
+
+/** Blank edge most printers can't print on, in millimeters. */
+const STICKER_MARGIN = 8;
+
+/** Places of the stickers on the page: their top-left corners, centered as a whole. */
+export function stickerGrid({ size, paper, bleed }: StickerOptions) {
+  const { width, height } = STICKER_PAPERS[paper];
+  const gap = bleed ? 2 * STICKER_BLEED + 2 : 4;
+  const edge = STICKER_MARGIN + (bleed ? STICKER_BLEED : 0);
+  const count = (length: number) => Math.floor((length - 2 * edge + gap) / (size + gap));
+  const [cols, rows] = [count(width), count(height)];
+  const x0 = (width - cols * size - (cols - 1) * gap) / 2;
+  const y0 = (height - rows * size - (rows - 1) * gap) / 2;
+  return Array.from({ length: cols * rows }, (_, i) => ({
+    x: x0 + (i % cols) * (size + gap),
+    y: y0 + Math.floor(i / cols) * (size + gap),
+  }));
+}
+
 /**
- * Print size guidance for a code `widthMm` wide: the size of one module, how far away it scans
- * (about ten times its width) and the PNG pixels that print it sharp at 300 DPI.
+ * A page of the same sticker, each with its cut line. Round stickers take a code drawn with a round
+ * frame, which fills them; square ones show the whole drawing on their background.
  */
-export function printGuide(widthMm: number, modules: number) {
+export function stickerSheet(code: Scene, options: StickerOptions): Scene {
+  const { size, shape, paper, bleed, edge } = options;
+  if (!STICKER_SIZES.includes(size))
+    throw new RangeError(`Stickers are ${STICKER_SIZES.join(', ')} mm wide.`);
+  const page = STICKER_PAPERS[paper];
+  const extra = bleed ? STICKER_BLEED : 0;
+  const half = size / 2;
+  const line = 0.1;
+  const width = size * Math.min(1, code.width / code.height);
+  const placed = place(code, (size - width) / 2, 0, width);
+  const sticker: SceneItem[] =
+    shape === 'round'
+      ? [
+          { kind: 'path', d: circle(half, half, half + extra), fill: edge },
+          placed.item,
+          {
+            kind: 'path',
+            d: circle(half, half, half + line) + circleReversed(half, half, half - line),
+            fill: GUIDE,
+          },
+        ]
+      : [
+          box(-extra, -extra, size + 2 * extra, size + 2 * extra, edge),
+          placed.item,
+          outline(size, size, -line, 2 * line, 0, GUIDE),
+        ];
+  return {
+    ...page,
+    items: [
+      { kind: 'rect', ...page, fill: '#ffffff' },
+      ...stickerGrid(options).map(({ x, y }): SceneItem => ({
+        kind: 'group',
+        dx: x,
+        dy: y,
+        items: sticker,
+      })),
+    ],
+    crisp: false,
+  };
+}
+
+/**
+ * Print size guidance for a drawing `widthMm` and `modules` wide: the size of one module, how far
+ * away it scans (about ten times the width of the code with its quiet zone, `codeModules`, which is
+ * less than the drawing's inside a frame) and the PNG pixels that print it sharp at 300 DPI.
+ */
+export function printGuide(widthMm: number, modules: number, codeModules = modules) {
   const module = widthMm / modules;
+  const codeMm = module * Math.min(modules, codeModules);
   return {
     moduleMm: Math.round(module * 100) / 100,
     /** Typical phone camera reach, in meters. */
-    distanceM: Math.round((widthMm / 100) * 10) / 10,
+    distanceM: Math.round((codeMm / 100) * 10) / 10,
     pixels300: Math.ceil((widthMm / 25.4) * 300),
     /** Under 0.4 mm a module blurs on most printers and phones. */
     tooSmall: module < 0.4,

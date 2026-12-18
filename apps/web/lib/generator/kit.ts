@@ -4,6 +4,9 @@ import {
   codeSheet,
   type Kit,
   type SheetSize,
+  type StickerPaper,
+  type StickerSize,
+  stickerSheet,
   tableTent,
   wifiCard,
 } from '@qrevermore/qr/kits';
@@ -18,6 +21,7 @@ export function kitsFor(type: QrContentType): Kit[] {
     ...(type === 'vcard' ? (['business-card'] as const) : []),
     'table-tent',
     'sheet',
+    'stickers',
   ];
 }
 
@@ -30,6 +34,11 @@ export interface KitSettings {
   showPassword: boolean;
   /** Sheet: width of each code in millimeters. */
   sheetSize: SheetSize;
+  /** Sticker sheet: width of each sticker in millimeters, its shape, the paper and the bleed. */
+  stickerSize: StickerSize;
+  stickerShape: 'round' | 'square';
+  paper: StickerPaper;
+  bleed: boolean;
 }
 
 /** Fixed words of the kits, translated by the caller. */
@@ -48,6 +57,8 @@ export function kitCodeWidth(scene: Scene, settings: KitSettings): number {
   switch (settings.kit) {
     case 'sheet':
       return settings.sheetSize;
+    case 'stickers':
+      return settings.stickerSize * Math.min(1, scene.width / scene.height);
     case 'wifi-card':
       return Math.min(62, (62 * scene.width) / scene.height);
     case 'table-tent':
@@ -65,7 +76,13 @@ export function kitScene(
   settings: KitSettings,
   words: KitWords,
 ): { page: Scene; code: Scene } {
-  const code = drawQr(matrix, svgOptionsOf(state.design, caption));
+  const { design } = state;
+  const round = settings.kit === 'stickers' && settings.stickerShape === 'round';
+  // A round sticker is the round frame, with the design's call to action when it has one.
+  const shown: Design = round
+    ? { ...design, frame: { text: '', color: null, ...design.frame, shape: 'round' } }
+    : design;
+  const code = drawQr(matrix, svgOptionsOf(shown, caption));
   const accent = accentOf(state.design);
   switch (settings.kit) {
     case 'wifi-card':
@@ -118,5 +135,20 @@ export function kitScene(
       };
     case 'sheet':
       return { code, page: codeSheet(code, settings.sheetSize) };
+    case 'stickers': {
+      const ring = design.frame?.color ?? design.foreground;
+      const background = design.transparent ? '#ffffff' : design.background;
+      const framed = design.frame !== null && design.frame.shape !== 'round';
+      return {
+        code,
+        page: stickerSheet(code, {
+          size: settings.stickerSize,
+          shape: settings.stickerShape,
+          paper: settings.paper,
+          bleed: settings.bleed,
+          edge: round || framed ? ring : background,
+        }),
+      };
+    }
   }
 }

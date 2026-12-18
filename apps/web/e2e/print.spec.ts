@@ -3,6 +3,8 @@ import { readFile } from 'node:fs/promises';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
+import { downloadPng, openCustomize, scan } from './helpers.ts';
+
 test('a Wi-Fi card is previewed and downloads as a PDF', async ({ page }) => {
   await page.goto('/wifi');
   await page.locator('[data-generator][data-interactive]').waitFor();
@@ -31,6 +33,42 @@ test('a Wi-Fi card is previewed and downloads as a PDF', async ({ page }) => {
   expect(pdf.toString('latin1')).toMatch(/\/MediaBox \[0 0 297\.6\d* 419\.5\d*\]/);
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();
+});
+
+test('a round code is checked, and prints as a sheet of stickers', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('textbox', { name: 'Website or link' }).fill('qrevermore.com/menu');
+  await openCustomize(page);
+  await page.getByRole('tab', { name: 'Frame' }).click();
+  await page.getByRole('checkbox', { name: 'Add a frame with a call to action' }).check();
+  await page.getByRole('radio', { name: 'Round' }).check();
+  const code = page.getByTestId('qr-preview');
+  await expect
+    .poll(async () => decodeURIComponent((await code.getAttribute('src')) ?? ''))
+    .toContain('>Scan me</textPath>');
+  await expect(page.getByTestId('scan-badge')).toHaveText('Checked: it scans.');
+  expect(await scan(page, await downloadPng(page))).toBe('https://qrevermore.com/menu');
+
+  await page.getByRole('button', { name: 'Print kit' }).filter({ visible: true }).click();
+  const dialog = page.getByRole('dialog', { name: 'Print kit' });
+  await dialog.getByRole('radio', { name: 'Sticker sheet' }).check();
+  await expect(dialog.getByRole('radio', { name: 'Round' })).toBeChecked();
+  const stickers = async () =>
+    decodeURIComponent((await dialog.getByTestId('kit-preview').getAttribute('src')) ?? '').match(
+      /<textPath/g,
+    )?.length ?? 0;
+  await expect.poll(stickers).toBe(15);
+  await dialog.getByRole('combobox', { name: 'Sticker size' }).selectOption('30');
+  await expect.poll(stickers).toBeGreaterThan(30);
+  await dialog.getByRole('combobox', { name: 'Paper' }).selectOption('letter');
+  await dialog.getByRole('checkbox', { name: /^Bleed/ }).check();
+  expect((await new AxeBuilder({ page }).include('dialog[open]').analyze()).violations).toEqual([]);
+  const pending = page.waitForEvent('download');
+  await dialog.getByRole('button', { name: 'Download PDF' }).click();
+  const download = await pending;
+  expect(download.suggestedFilename()).toBe('qrevermore-stickers.pdf');
+  const pdf = await readFile(await download.path());
+  expect(pdf.toString('latin1')).toContain('/MediaBox [0 0 612 792]');
 });
 
 test('a link gets a table tent and an A4 sheet with size guidance', async ({ page }) => {

@@ -103,6 +103,9 @@ export function decodeDesign(
       ? {
           text: (d.frame as { text: string }).text,
           color: color((d.frame as { color?: unknown }).color) ?? null,
+          ...((d.frame as { shape?: unknown }).shape === 'round'
+            ? { shape: 'round' as const }
+            : {}),
         }
       : d.frame === null
         ? null

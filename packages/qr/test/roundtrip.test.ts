@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import {
   createQrSvg,
   DOT_STYLES,
+  drawQr,
   EYE_STYLES,
   type ErrorCorrection,
   MAX_LOGO_SIZE,
@@ -144,6 +145,29 @@ describe.each(Object.entries(STYLES))('round trip, %s style', (_, style) => {
   it.each(Object.entries(CONTENTS))('%s scans back to its payload', (_, content) => {
     const { payload, svg } = createQrSvg(content, style);
     expect(scan(svg, 512)).toBe(payload);
+  });
+});
+
+describe('round frame', () => {
+  it.each(Object.entries(CONTENTS))('%s scans back to its payload', (_, content) => {
+    const frame = { text: 'Scan me', shape: 'round' } as const;
+    const { payload, matrix, svg } = createQrSvg(content, { frame });
+    const { width } = drawQr(matrix, { frame });
+    for (const scale of [3, 4, 8]) expect(scan(svg, width * scale), `× ${scale}`).toBe(payload);
+    expect(scan(svg, 1024)).toBe(payload);
+  });
+
+  it.each(DOT_STYLES)('scans with %s dots and every eye', (dotStyle) => {
+    for (const eyeStyle of EYE_STYLES) {
+      const { payload, svg } = createQrSvg(CONTENTS.url as QrContent, {
+        dotStyle,
+        eyeStyle,
+        quietZone: 2,
+        frame: { text: '', shape: 'round' },
+        caption: 'qrevermore.com',
+      });
+      expect(scan(svg, 1024), eyeStyle).toBe(payload);
+    }
   });
 });
 

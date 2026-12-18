@@ -110,6 +110,17 @@ describe('checkScan', () => {
     });
   });
 
+  it('checks a round frame as a whole, and finds it readable', async () => {
+    const round = design({ frame: { text: 'Scan me', color: null, shape: 'round' } });
+    const seen: string[] = [];
+    const report = await checkScan(matrix, PAYLOAD, round, (svg) => {
+      seen.push(svg);
+      return decode(svg);
+    });
+    expect(report.issue).toBeNull();
+    expect(seen[0]).toContain('textPath');
+  });
+
   it('flags dots that are too light, and the fix makes the code scan', async () => {
     const bad = design({ foreground: '#d4d4d8', eyeColor: '#d4d4d8' });
     const report = await checkScan(matrix, PAYLOAD, bad, decode);

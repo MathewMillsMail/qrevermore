@@ -404,6 +404,9 @@
       "frame": {
         "title": "Cadre",
         "enable": "Ajouter un cadre avec un appel à l’action",
+        "shape": "Forme",
+        "card": "Rectangle",
+        "round": "Rond",
         "suggestions": "Appel à l’action",
         "custom": "Votre propre texte",
         "text": "Texte du cadre",
@@ -653,13 +656,27 @@
         "wifi-card": "Carte Wi-Fi",
         "table-tent": "Chevalet de table",
         "business-card": "Carte de visite",
-        "sheet": "Planche A4"
+        "sheet": "Planche A4",
+        "stickers": "Planche d’autocollants"
       },
       "about": {
         "wifi-card": "Une carte A6 pour le frigo ou l’accueil, avec le nom du réseau et le mot de passe sous le code.",
         "table-tent": "Une feuille A4 à l’italienne : pliez-la au milieu et elle tient debout sur une table, lisible des deux côtés.",
         "business-card": "Une carte de 85 × 55 mm avec votre nom et vos coordonnées à côté du code, prête pour l’imprimeur.",
-        "sheet": "Une page A4 remplie du même code, avec des pointillés pour découper."
+        "sheet": "Une page A4 remplie du même code, avec des pointillés pour découper.",
+        "stickers": "Le même autocollant répété sur une page, chacun avec sa ligne de coupe. Un rond place le code dans un disque, avec votre appel à l’action sur l’anneau."
+      },
+      "stickers": {
+        "shape": "Forme de l’autocollant",
+        "round": "Rond",
+        "square": "Carré",
+        "size": "Taille de l’autocollant",
+        "paper": "Papier",
+        "papers": {
+          "a4": "A4",
+          "letter": "US Letter"
+        },
+        "bleed": "Fond perdu : la couleur dépasse la ligne de coupe de 2 mm"
       }
     },
     "health": {

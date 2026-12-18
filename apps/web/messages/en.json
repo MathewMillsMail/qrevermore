@@ -404,6 +404,9 @@
       "frame": {
         "title": "Frame",
         "enable": "Add a frame with a call to action",
+        "shape": "Shape",
+        "card": "Rectangle",
+        "round": "Round",
         "suggestions": "Call to action",
         "custom": "Your own text",
         "text": "Frame text",
@@ -653,13 +656,27 @@
         "wifi-card": "Wi-Fi card",
         "table-tent": "Table tent",
         "business-card": "Business card",
-        "sheet": "A4 sheet"
+        "sheet": "A4 sheet",
+        "stickers": "Sticker sheet"
       },
       "about": {
         "wifi-card": "An A6 card for the fridge or the front desk, with the network name and password under the code.",
         "table-tent": "An A4 sheet in landscape: fold it in the middle and it stands on a table, readable from both sides.",
         "business-card": "An 85 × 55 mm card with your name and details next to the code, ready for a printer.",
-        "sheet": "An A4 page filled with the same code, with dashed lines to cut along."
+        "sheet": "An A4 page filled with the same code, with dashed lines to cut along.",
+        "stickers": "The same sticker repeated on a page, each with its cut line. A round one puts the code in a disc, with your call to action on the ring."
+      },
+      "stickers": {
+        "shape": "Sticker shape",
+        "round": "Round",
+        "square": "Square",
+        "size": "Sticker size",
+        "paper": "Paper",
+        "papers": {
+          "a4": "A4",
+          "letter": "US Letter"
+        },
+        "bleed": "Bleed: the color runs 2 mm past the cut line"
       }
     },
     "health": {

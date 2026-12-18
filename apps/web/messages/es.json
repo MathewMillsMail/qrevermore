@@ -404,6 +404,9 @@
       "frame": {
         "title": "Marco",
         "enable": "Añadir un marco con una llamada a la acción",
+        "shape": "Forma",
+        "card": "Rectángulo",
+        "round": "Redondo",
         "suggestions": "Llamada a la acción",
         "custom": "Tu propio texto",
         "text": "Texto del marco",
@@ -653,13 +656,27 @@
         "wifi-card": "Tarjeta Wi-Fi",
         "table-tent": "Tarjeta de mesa",
         "business-card": "Tarjeta de visita",
-        "sheet": "Hoja A4"
+        "sheet": "Hoja A4",
+        "stickers": "Hoja de pegatinas"
       },
       "about": {
         "wifi-card": "Una tarjeta A6 para la nevera o la recepción, con el nombre de la red y la contraseña bajo el código.",
         "table-tent": "Una hoja A4 apaisada: dóblala por la mitad y se sostiene sobre la mesa, legible por ambos lados.",
         "business-card": "Una tarjeta de 85 × 55 mm con tu nombre y tus datos junto al código, lista para la imprenta.",
-        "sheet": "Una página A4 llena del mismo código, con líneas discontinuas para recortar."
+        "sheet": "Una página A4 llena del mismo código, con líneas discontinuas para recortar.",
+        "stickers": "La misma pegatina repetida en una página, cada una con su línea de corte. Una redonda pone el código en un disco, con tu llamada a la acción en el anillo."
+      },
+      "stickers": {
+        "shape": "Forma de la pegatina",
+        "round": "Redonda",
+        "square": "Cuadrada",
+        "size": "Tamaño de la pegatina",
+        "paper": "Papel",
+        "papers": {
+          "a4": "A4",
+          "letter": "Carta (US Letter)"
+        },
+        "bleed": "Sangrado: el color pasa 2 mm de la línea de corte"
       }
     },
     "health": {

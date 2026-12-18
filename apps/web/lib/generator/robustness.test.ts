@@ -38,6 +38,25 @@ describe('testRobustness', () => {
     expect(score(report)).toBe(4);
   });
 
+  it('runs on the whole disc of a round frame', async () => {
+    const widths: number[] = [];
+    const report = await testRobustness(
+      encodeMatrix(PAYLOAD),
+      PAYLOAD,
+      { frame: { text: 'Scan me', shape: 'round' } },
+      {
+        ...env,
+        rasterize: (svg, width) => {
+          expect(svg).toContain('textPath');
+          widths.push(width);
+          return env.rasterize(svg, width);
+        },
+      },
+    );
+    expect(score(report)).toBe(4);
+    expect(Math.max(...widths)).toBeGreaterThan(800);
+  });
+
   it('fails the trials a pale code with no margin fails', async () => {
     const report = await testRobustness(
       encodeMatrix(PAYLOAD, { errorCorrection: 'L' }),

@@ -31,6 +31,7 @@ const DYNAMIC_PREFIXES = [
   'home.compare.',
   'contact.topics.',
   'generator.print.kits.',
+  'generator.print.stickers.papers.',
   'generator.health.verdict.',
   'generator.health.trials.',
   'generator.print.about.',
