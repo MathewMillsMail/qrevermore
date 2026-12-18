@@ -1,5 +1,6 @@
 import {
   contrastRatio,
+  drawQr,
   MIN_LOGO_SIZE,
   parseHex,
   type QrMatrix,
@@ -36,6 +37,9 @@ export interface ScanReport {
 
 /** Pixel size the code is drawn at for decoding. */
 const CHECK_SIZE = 400;
+
+/** Pixels per module for a round frame: the code is only a part of the picture. */
+const ROUND_SCALE = 5;
 
 /** Minimum contrast between dots and background that the check considers safe. */
 const SAFE_CONTRAST = 4.5;
@@ -138,14 +142,15 @@ export async function checkScan(
   /** What an empty caption shows (`captionOf`). */
   caption = '',
 ): Promise<ScanReport> {
-  const passes = async (d: Design) =>
-    colorIssue(d) === null &&
-    (await decode(renderSvg(matrix, { ...svgOptionsOf(d, caption), size: CHECK_SIZE }))) ===
-      payload;
+  const reads = async (d: Design) => {
+    const options = svgOptionsOf(d, caption);
+    const size =
+      options.frame?.shape === 'round' ? drawQr(matrix, options).width * ROUND_SCALE : CHECK_SIZE;
+    return (await decode(renderSvg(matrix, { ...options, size }))) === payload;
+  };
+  const passes = async (d: Design) => colorIssue(d) === null && (await reads(d));
 
-  const readable =
-    (await decode(renderSvg(matrix, { ...svgOptionsOf(design, caption), size: CHECK_SIZE }))) ===
-    payload;
+  const readable = await reads(design);
   const issue: ScanIssue | null = readable ? colorIssue(design) : 'unreadable';
   if (issue === null) return { issue: null, fix: null };
 

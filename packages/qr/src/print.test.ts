@@ -217,6 +217,10 @@ describe.each([
         eyeStyle: 'circle',
       } as PrintOptions,
     ],
+    [
+      'a round frame, with texts of both kinds on its ring',
+      { frame: { text: 'Notre café', shape: 'round' }, caption: 'قائمة الطعام' } as PrintOptions,
+    ],
     ['a transparent background', { background: null, frame: { text: 'Scan me' } } as PrintOptions],
   ])(
     'scans with %s',
@@ -240,6 +244,45 @@ describe('helveticaWidth', () => {
     expect(helveticaWidth('café', true)).toBeCloseTo(2.001);
     expect(helveticaWidth('Scan me')).toBeCloseTo(3.946);
     expect(helveticaWidth('Łódź')).toBeCloseTo(helveticaWidth('Lódz'), 1);
+  });
+});
+
+describe('text along a round frame', () => {
+  const scene = {
+    width: 100,
+    height: 100,
+    crisp: false,
+    items: [{ kind: 'arc', cx: 50, cy: 50, r: 40, size: 10, text: 'a', fill: '#000000' }],
+  } satisfies Parameters<typeof renderScenePdf>[0];
+  const raw = { ...env, deflate: async (data: Uint8Array) => data };
+  const pdf = async (item: object) =>
+    Buffer.from(
+      await renderScenePdf(
+        { ...scene, items: [{ ...scene.items[0], ...item }] } as never,
+        100,
+        '',
+        raw,
+      ),
+    ).toString('latin1');
+
+  it('stands upright at the bottom and at the top', async () => {
+    // One letter, 5.56 wide, centered: no rotation, its baseline on the circle.
+    expect(await pdf({})).toContain('1 0 0 -1 47.22 90 Tm (a)');
+    expect(await pdf({ top: true })).toContain('1 0 0 -1 47.22 10 Tm (a)');
+  });
+
+  it('turns each letter with the circle', async () => {
+    const letters = [...(await pdf({ text: 'ab' })).matchAll(/(\S+) (\S+) \S+ \S+ \S+ \S+ Tm/g)];
+    expect(letters).toHaveLength(2);
+    // At the bottom, the line goes down to the middle (y grows), then up.
+    expect(Number(letters[0]?.[2])).toBeGreaterThan(0);
+    expect(Number(letters[1]?.[2])).toBeLessThan(0);
+  });
+
+  it('bends the scripts the printers have no font for as an image', async () => {
+    const bent = await pdf({ text: 'قائمة' });
+    expect(bent).toContain('/ImageMask true');
+    expect(bent).not.toContain(' Tm ');
   });
 });
 

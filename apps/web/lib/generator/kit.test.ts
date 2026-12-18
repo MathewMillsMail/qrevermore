@@ -16,15 +16,36 @@ const settings: KitSettings = {
   subline: '',
   showPassword: true,
   sheetSize: 40,
+  stickerSize: 50,
+  stickerShape: 'round',
+  paper: 'a4',
+  bleed: false,
 };
 const matrix = encodeMatrix('WIFI:T:WPA;S:Home;P:secret;;');
 const texts = (svg: string) => [...svg.matchAll(/<text [^>]*>([^<]*)<\/text>/g)].map((m) => m[1]);
 
 describe('print kits', () => {
+  it('draws round stickers with the call to action on the ring, whatever the frame', () => {
+    const framed = {
+      ...INITIAL_STATE,
+      design: { ...INITIAL_STATE.design, frame: { text: 'Menu', color: '#7c2d12' } },
+    };
+    const round = { ...settings, kit: 'stickers' as const };
+    const { page, code } = kitScene(framed, matrix, '', round, words);
+    expect(code.width).toBe(code.height);
+    expect(sceneToSvg(page)).toContain('>Menu</textPath>');
+    expect(kitCodeWidth(code, round)).toBe(50);
+
+    const square = { ...round, stickerShape: 'square' as const, stickerSize: 30 as const };
+    const plain = kitScene(INITIAL_STATE, matrix, '', square, words);
+    expect(sceneToSvg(plain.page)).not.toContain('textPath');
+    expect(kitCodeWidth(plain.code, square)).toBe(30);
+  });
+
   it('offers the Wi-Fi card and business card only for their types', () => {
-    expect(kitsFor('wifi')).toEqual(['wifi-card', 'table-tent', 'sheet']);
-    expect(kitsFor('vcard')).toEqual(['business-card', 'table-tent', 'sheet']);
-    expect(kitsFor('url')).toEqual(['table-tent', 'sheet']);
+    expect(kitsFor('wifi')).toEqual(['wifi-card', 'table-tent', 'sheet', 'stickers']);
+    expect(kitsFor('vcard')).toEqual(['business-card', 'table-tent', 'sheet', 'stickers']);
+    expect(kitsFor('url')).toEqual(['table-tent', 'sheet', 'stickers']);
   });
 
   it('prints the network and, when asked, the password', () => {

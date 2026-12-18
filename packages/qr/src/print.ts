@@ -5,6 +5,7 @@ import {
   clampQuietZone,
   drawQr,
   fontFamilyOf,
+  FRAME_FONT,
   type Paint,
   type Scene,
   type SceneItem,
@@ -182,6 +183,68 @@ async function rasterText(
   };
 }
 
+/**
+ * The text of other scripts bent along its circle, pixel by pixel: placing their letters one by one
+ * would break the joined ones.
+ */
+async function rasterArc(
+  item: Extract<SceneItem, { kind: 'arc' }>,
+  env: PrintEnv,
+): Promise<PlacedText | null> {
+  const image = await env.rasterizeText(item.text, TEXT_PIXELS, {
+    family: FRAME_FONT,
+    weight: 700,
+  });
+  const side = item.top ? -1 : 1;
+  const unit = item.size / TEXT_PIXELS;
+  // The circle through the middle of the letters, and what the bent line covers of it.
+  const middle = item.r - side * BASELINE * item.size;
+  const outer = middle + item.size;
+  const angle = Math.min(Math.PI, (image.width * unit) / 2 / middle);
+  const halfWidth = outer * Math.sin(Math.min(angle, Math.PI / 2));
+  const near = Math.cos(angle) * (angle > Math.PI / 2 ? outer : middle - item.size);
+  // Half the pixels of a straight line each way: still far finer than what is printed.
+  const step = unit * 2;
+  const width = Math.ceil((2 * halfWidth) / step);
+  const height = Math.ceil((outer - near) / step);
+  const rgba = new Uint8Array(width * height * 4);
+  for (let y = 0; y < height; y++) {
+    // Distance from the center towards the text: down at the bottom, up at the top.
+    const away = item.top ? outer - (y + 0.5) * step : near + (y + 0.5) * step;
+    for (let x = 0; x < width; x++) {
+      const across = (x + 0.5) * step - halfWidth;
+      const sx = Math.floor(image.width / 2 + (Math.atan2(across, away) * middle) / unit);
+      const sy = Math.floor(image.height / 2 + (side * (Math.hypot(across, away) - middle)) / unit);
+      if (sx < 0 || sy < 0 || sx >= image.width || sy >= image.height) continue;
+      rgba[(y * width + x) * 4 + 3] = image.rgba[(sy * image.width + sx) * 4 + 3] as number;
+    }
+  }
+  return {
+    bits: stencil({ width, height, rgba }),
+    width,
+    height,
+    x: item.cx - halfWidth,
+    y: item.top ? item.cy - outer : item.cy + near,
+    w: width * step,
+    h: height * step,
+  };
+}
+
+/** Each letter of a line along a circle, with the matrix that places it (y pointing down). */
+function arcLetters(item: Extract<SceneItem, { kind: 'arc' }>) {
+  const side = item.top ? -1 : 1;
+  let at = (-helveticaWidth(item.text, true) * item.size) / 2;
+  return [...item.text].map((letter) => {
+    const advance = helveticaWidth(letter, true) * item.size;
+    const angle = (at + advance / 2) / item.r;
+    at += advance;
+    const [cos, sin] = [Math.cos(angle), Math.sin(angle)];
+    const x = item.cx + item.r * sin - (cos * advance) / 2;
+    const y = item.cy + side * (item.r * cos + (sin * advance) / 2);
+    return { letter, matrix: [cos, -side * sin, -side * sin, -cos, x, y].map(f).join(' ') };
+  });
+}
+
 /** Prepares what both writers need: the scene, the logo pixels and the text images. */
 async function prepare(scene: Scene, pageWidth: number | undefined, env: PrintEnv) {
   const images = new Map<string, RasterImage>();
@@ -193,6 +256,8 @@ async function prepare(scene: Scene, pageWidth: number | undefined, env: PrintEn
         images.set(item.src, await env.decodeImage(item.src));
       if (item.kind === 'text' && !LATIN1.test(item.text))
         texts.set(item, await rasterText(item, env));
+      if (item.kind === 'arc' && !LATIN1.test(item.text))
+        texts.set(item, await rasterArc(item, env));
     }
   };
   await visit(scene.items);
@@ -344,8 +409,17 @@ export async function renderScenePdf(
             `q ${f(item.width)} 0 0 ${f(-item.height)} ${f(item.x)} ${f(item.y + item.height)} cm /${imageNames.get(item.src)} Do Q`,
           );
           break;
+        case 'arc':
         case 'text': {
-          if (LATIN1.test(item.text)) {
+          if (item.kind === 'arc' && LATIN1.test(item.text)) {
+            fonts.add('F1');
+            const letters = arcLetters(item).map(
+              ({ letter, matrix }) => `${matrix} Tm ${pdfString(letter)} Tj`,
+            );
+            ops.push(`BT ${rgbText(item.fill)} rg /F1 ${f(item.size)} Tf ${letters.join('\n')} ET`);
+            break;
+          }
+          if (item.kind === 'text' && LATIN1.test(item.text)) {
             const bold = item.weight !== 400;
             fonts.add(bold ? 'F1' : 'F2');
             const advance = helveticaWidth(item.text, bold) * item.size;
@@ -564,8 +638,20 @@ export async function renderEps(
           );
           break;
         }
+        case 'arc':
         case 'text': {
-          if (LATIN1.test(item.text)) {
+          if (item.kind === 'arc' && LATIN1.test(item.text)) {
+            usesFont = true;
+            ops.push(
+              `/QRFont findfont ${f(item.size)} scalefont setfont ${rgbText(item.fill)} setrgbcolor`,
+              ...arcLetters(item).map(
+                ({ letter, matrix }) =>
+                  `gsave [${matrix}] concat 0 0 moveto ${psString(letter)} show grestore`,
+              ),
+            );
+            break;
+          }
+          if (item.kind === 'text' && LATIN1.test(item.text)) {
             usesFont = true;
             ops.push(
               [

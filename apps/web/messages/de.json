@@ -404,6 +404,9 @@
       "frame": {
         "title": "Rahmen",
         "enable": "Rahmen mit Handlungsaufforderung hinzufügen",
+        "shape": "Form",
+        "card": "Rechteck",
+        "round": "Rund",
         "suggestions": "Handlungsaufforderung",
         "custom": "Eigener Text",
         "text": "Rahmentext",
@@ -653,13 +656,27 @@
         "wifi-card": "WLAN-Karte",
         "table-tent": "Tischaufsteller",
         "business-card": "Visitenkarte",
-        "sheet": "A4-Bogen"
+        "sheet": "A4-Bogen",
+        "stickers": "Stickerbogen"
       },
       "about": {
         "wifi-card": "Eine A6-Karte für den Kühlschrank oder die Rezeption, mit Netzwerkname und Passwort unter dem Code.",
         "table-tent": "Ein A4-Blatt im Querformat: in der Mitte falten, und es steht auf dem Tisch, von beiden Seiten lesbar.",
         "business-card": "Eine Karte mit 85 × 55 mm, mit Ihrem Namen und Ihren Daten neben dem Code, bereit für die Druckerei.",
-        "sheet": "Eine A4-Seite voller gleicher Codes, mit gestrichelten Schnittlinien."
+        "sheet": "Eine A4-Seite voller gleicher Codes, mit gestrichelten Schnittlinien.",
+        "stickers": "Derselbe Sticker mehrmals auf einer Seite, jeder mit Schnittlinie. Ein runder zeigt den Code in einem Kreis, mit Ihrer Aufforderung auf dem Ring."
+      },
+      "stickers": {
+        "shape": "Form des Stickers",
+        "round": "Rund",
+        "square": "Quadratisch",
+        "size": "Größe des Stickers",
+        "paper": "Papier",
+        "papers": {
+          "a4": "A4",
+          "letter": "US Letter"
+        },
+        "bleed": "Beschnitt: Die Farbe reicht 2 mm über die Schnittlinie"
       }
     },
     "health": {

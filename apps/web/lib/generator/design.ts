@@ -51,8 +51,11 @@ export interface Design {
   /** Shape of the eyes' center. */
   eyeInnerStyle: EyeStyle;
   logo: DesignLogo | null;
-  /** Frame with a call to action under the code; its color follows the dots when null. */
-  frame: { text: string; color: string | null } | null;
+  /**
+   * Frame with a call to action, under the code or along the ring of a round one; its color follows
+   * the dots when null.
+   */
+  frame: { text: string; color: string | null; shape?: 'round' } | null;
   /** Text under the code; an empty text shows what the code holds (the link, the network…). */
   caption: { text: string } | null;
   /** `auto`: M, or H as soon as there is a logo (it hides part of the code). */
@@ -193,7 +196,11 @@ export function svgOptionsOf(design: Design, autoCaption = ''): SvgOptions {
       ? { src: design.logo.src, size: design.logo.size, plate: design.logo.plate }
       : null,
     frame: design.frame
-      ? { text: design.frame.text, ...(design.frame.color ? { color: design.frame.color } : {}) }
+      ? {
+          text: design.frame.text,
+          ...(design.frame.color ? { color: design.frame.color } : {}),
+          ...(design.frame.shape ? { shape: design.frame.shape } : {}),
+        }
       : null,
     caption: design.caption ? design.caption.text.trim() || autoCaption : null,
   };

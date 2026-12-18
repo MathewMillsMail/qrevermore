@@ -1,11 +1,14 @@
 import { sceneToSvg } from '@qrevermore/qr';
 import {
-  KIT_PAGES,
   type Kit,
   mmToPt,
   printGuide,
   SHEET_SIZES,
   type SheetSize,
+  STICKER_PAPERS,
+  STICKER_SIZES,
+  type StickerPaper,
+  type StickerSize,
 } from '@qrevermore/qr/kits';
 import { AlertTriangle } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -30,7 +33,7 @@ interface PrintKitProps {
 
 /**
  * "Print kit" button and its dialog: the current code laid out on a Wi-Fi card, a table tent, a
- * business card or an A4 sheet, previewed and downloaded as a vector PDF made on the device.
+ * business card, an A4 sheet or a sheet of stickers, previewed and downloaded as a vector PDF made on the device.
  */
 export default function PrintKit({ result, state }: PrintKitProps) {
   const t = useTranslations();
@@ -43,6 +46,10 @@ export default function PrintKit({ result, state }: PrintKitProps) {
     subline: '',
     showPassword: true,
     sheetSize: 40,
+    stickerSize: 50,
+    stickerShape: 'round',
+    paper: 'a4',
+    bleed: false,
   }));
   // The type changed while the dialog was closed: fall back to a kit it offers.
   const kit = kits.includes(settings.kit) ? settings.kit : (kits[0] as Kit);
@@ -63,14 +70,16 @@ export default function PrintKit({ result, state }: PrintKitProps) {
     [result, state, kit, settings, t],
   );
   const width = scenes ? kitCodeWidth(scenes.code, current) : 0;
-  const guide = scenes ? printGuide(width, scenes.code.width) : null;
+  const guide = scenes
+    ? printGuide(width, scenes.code.width, (scenes.code.code?.size ?? Infinity) + 8)
+    : null;
 
   async function download() {
     if (!scenes) return;
     const { renderScenePdf } = await import('@qrevermore/qr/print');
     const bytes = await renderScenePdf(
       scenes.page,
-      mmToPt(KIT_PAGES[kit].width),
+      mmToPt(scenes.page.width),
       t(`generator.print.kits.${kit}`),
     );
     saveFile(new Blob([bytes as BlobPart], { type: 'application/pdf' }), `qrevermore-${kit}.pdf`);
@@ -145,6 +154,65 @@ export default function PrintKit({ result, state }: PrintKitProps) {
             </select>
           )}
         </Field>
+      )}
+      {kit === 'stickers' && (
+        <>
+          <ChoiceGroup<'round' | 'square'>
+            legend={t('generator.print.stickers.shape')}
+            name={`${uid}-sticker`}
+            value={settings.stickerShape}
+            onChange={(stickerShape) => set({ stickerShape })}
+            options={[
+              { value: 'round', label: t('generator.print.stickers.round') },
+              { value: 'square', label: t('generator.print.stickers.square') },
+            ]}
+          />
+          <div className="grid grid-cols-2 gap-3">
+            <Field label={t('generator.print.stickers.size')}>
+              {({ id }) => (
+                <select
+                  id={id}
+                  value={settings.stickerSize}
+                  onChange={(event) =>
+                    set({ stickerSize: Number(event.target.value) as StickerSize })
+                  }
+                  className={inputClass}
+                >
+                  {STICKER_SIZES.map((size) => (
+                    <option key={size} value={size}>
+                      {t('generator.print.sheetSizeValue', { cm: size / 10 })}
+                    </option>
+                  ))}
+                </select>
+              )}
+            </Field>
+            <Field label={t('generator.print.stickers.paper')}>
+              {({ id }) => (
+                <select
+                  id={id}
+                  value={settings.paper}
+                  onChange={(event) => set({ paper: event.target.value as StickerPaper })}
+                  className={inputClass}
+                >
+                  {(Object.keys(STICKER_PAPERS) as StickerPaper[]).map((paper) => (
+                    <option key={paper} value={paper}>
+                      {t(`generator.print.stickers.papers.${paper}`)}
+                    </option>
+                  ))}
+                </select>
+              )}
+            </Field>
+          </div>
+          <label className="inline-flex min-h-11 cursor-pointer items-center gap-3 self-start text-sm font-medium">
+            <input
+              type="checkbox"
+              checked={settings.bleed}
+              onChange={(event) => set({ bleed: event.target.checked })}
+              className="size-5 shrink-0 accent-accent"
+            />
+            {t('generator.print.stickers.bleed')}
+          </label>
+        </>
       )}
       {guide && (
         <div

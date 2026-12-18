@@ -26,6 +26,10 @@ All notable changes to this project are documented here. The format follows
   The reader recognizes both.
 - GS1 Digital Link product codes (`/gs1-digital-link`, six languages): GTIN with its check digit,
   batch, serial number, expiry date and an optional own domain; in the bulk tool, a `gtin` column.
+- Round codes: a frame shape that puts the code in a disc, with decorative modules around its quiet
+  zone and the call to action along the ring, in PNG, SVG, PDF and EPS.
+- Print kit "Sticker sheet": round or square stickers of 3, 4 or 5 cm on A4 or US Letter, with cut
+  lines and an optional 2 mm bleed.
 - "Write to an NFC tag" (Chrome on Android): puts the content of a link, text, contact or message
   code on a tag, on the device. A tag that already has content is only replaced when asked.
 

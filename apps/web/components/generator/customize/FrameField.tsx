@@ -1,9 +1,11 @@
 import { MAX_FRAME_TEXT, type QrContentType } from '@qrevermore/qr';
 import { useTranslations } from 'next-intl';
+import { useId } from 'react';
 
 import type { Design, DesignPatch } from '@/lib/generator/design.ts';
 
 import { Field, inputClass, TextField } from '../forms/Field.tsx';
+import { ChoiceGroup } from './ChoiceGroup.tsx';
 import { ColorField } from './ColorField.tsx';
 
 const CTAS = [
@@ -45,6 +47,7 @@ interface FrameFieldProps {
 /** A frame around the code with a short call to action, picked from suggestions or typed. */
 export function FrameField({ design, type, onChange }: FrameFieldProps) {
   const t = useTranslations();
+  const uid = useId();
   const frame = design.frame;
   const cta = (id: Cta) => t(`generator.customize.frame.cta.${id}`);
   const current = CTAS.find((id) => frame?.text === cta(id)) ?? 'custom';
@@ -68,6 +71,24 @@ export function FrameField({ design, type, onChange }: FrameFieldProps) {
       </label>
       {frame && (
         <>
+          <ChoiceGroup<'card' | 'round'>
+            legend={t('generator.customize.frame.shape')}
+            name={`${uid}-shape`}
+            value={frame.shape ?? 'card'}
+            onChange={(shape) =>
+              onChange({
+                frame: {
+                  text: frame.text,
+                  color: frame.color,
+                  ...(shape === 'round' ? { shape } : {}),
+                },
+              })
+            }
+            options={[
+              { value: 'card', label: t('generator.customize.frame.card') },
+              { value: 'round', label: t('generator.customize.frame.round') },
+            ]}
+          />
           <Field label={t('generator.customize.frame.suggestions')}>
             {({ id }) => (
               <select

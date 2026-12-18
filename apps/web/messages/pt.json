@@ -404,6 +404,9 @@
       "frame": {
         "title": "Moldura",
         "enable": "Adicionar uma moldura com uma chamada para ação",
+        "shape": "Forma",
+        "card": "Retângulo",
+        "round": "Redondo",
         "suggestions": "Chamada para ação",
         "custom": "Seu próprio texto",
         "text": "Texto da moldura",
@@ -653,13 +656,27 @@
         "wifi-card": "Cartão Wi-Fi",
         "table-tent": "Display de mesa",
         "business-card": "Cartão de visita",
-        "sheet": "Folha A4"
+        "sheet": "Folha A4",
+        "stickers": "Folha de adesivos"
       },
       "about": {
         "wifi-card": "Um cartão A6 para a geladeira ou a recepção, com o nome da rede e a senha sob o código.",
         "table-tent": "Uma folha A4 na horizontal: dobre ao meio e ela fica de pé na mesa, legível dos dois lados.",
         "business-card": "Um cartão de 85 × 55 mm com seu nome e seus dados ao lado do código, pronto para a gráfica.",
-        "sheet": "Uma página A4 cheia do mesmo código, com linhas tracejadas para recortar."
+        "sheet": "Uma página A4 cheia do mesmo código, com linhas tracejadas para recortar.",
+        "stickers": "O mesmo adesivo repetido em uma página, cada um com a sua linha de corte. Um redondo põe o código em um disco, com a sua chamada no anel."
+      },
+      "stickers": {
+        "shape": "Forma do adesivo",
+        "round": "Redondo",
+        "square": "Quadrado",
+        "size": "Tamanho do adesivo",
+        "paper": "Papel",
+        "papers": {
+          "a4": "A4",
+          "letter": "Carta (US Letter)"
+        },
+        "bleed": "Sangria: a cor passa 2 mm da linha de corte"
       }
     },
     "health": {

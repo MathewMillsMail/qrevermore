@@ -1,5 +1,6 @@
 import { QrError } from './errors.ts';
 import { finderOrigins, isFinderModule, type QrMatrix } from './encode.ts';
+import { isFiller, roundLayout } from './round.ts';
 
 export const DEFAULT_FOREGROUND = '#111827';
 export const DEFAULT_BACKGROUND = '#ffffff';
@@ -87,6 +88,11 @@ export interface SvgOptions {
 }
 
 export interface FrameOptions {
+  /**
+   * `round`: the code in a disc, with decorative modules around its quiet zone and the texts along
+   * the ring. Otherwise a card with the call to action under the code.
+   */
+  shape?: 'round';
   /** Call to action, up to 40 characters; an empty text draws the frame without a band. */
   text: string;
   /** Frame color; the dots' color when not set. */
@@ -132,6 +138,20 @@ export type SceneItem =
       /** Helvetica or a font with the same widths, for forms that require it. */
       font?: 'helvetica';
     }
+  /**
+   * One bold line along a circle, centered on its bottom, or on its top with `top`: (cx, cy) and r
+   * are those of the circle the letters stand on.
+   */
+  | {
+      kind: 'arc';
+      cx: number;
+      cy: number;
+      r: number;
+      top?: boolean;
+      size: number;
+      text: string;
+      fill: string;
+    }
   /** Items moved by (dx, dy), scaled by `scale` (1) and turned upside down when `flip`. */
   | { kind: 'group'; dx: number; dy: number; scale?: number; flip?: boolean; items: SceneItem[] };
 
@@ -141,6 +161,8 @@ export interface Scene {
   items: SceneItem[];
   /** True when every edge is straight: renderers may turn off anti-aliasing. */
   crisp: boolean;
+  /** Where the code itself is, quiet zone left out: its first module and its width. */
+  code?: { x: number; y: number; size: number };
 }
 
 const HEX_COLOR = /^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
@@ -198,11 +220,11 @@ function rect4(x: number, y: number, w: number, h: number, [tl, tr, br, bl]: num
   );
 }
 
-const circle = (cx: number, cy: number, r: number): string =>
+export const circle = (cx: number, cy: number, r: number): string =>
   `M${n(cx - r)} ${n(cy)}a${n(r)} ${n(r)} 0 1 0 ${n(2 * r)} 0a${n(r)} ${n(r)} 0 1 0 ${n(-2 * r)} 0z`;
 
 /** A circle drawn the other way round, to cut a hole with the nonzero fill rule. */
-const circleReversed = (cx: number, cy: number, r: number): string =>
+export const circleReversed = (cx: number, cy: number, r: number): string =>
   `M${n(cx - r)} ${n(cy)}a${n(r)} ${n(r)} 0 1 1 ${n(2 * r)} 0a${n(r)} ${n(r)} 0 1 1 ${n(-2 * r)} 0z`;
 
 /** A rounded rectangle; `reverse` draws it counter-clockwise (to cut a hole with nonzero fill). */
@@ -337,32 +359,36 @@ export function drawQr(matrix: QrMatrix, options: SvgOptions = {}): Scene {
     y + 1 > logo.y - margin &&
     y < logo.y + logo.side + margin;
 
+  const text = (options.frame?.text ?? '').trim().slice(0, MAX_FRAME_TEXT);
+  const caption = (options.caption ?? '').replace(/\s+/g, ' ').trim().slice(0, MAX_CAPTION);
+  const round =
+    options.frame?.shape === 'round' ? roundLayout(size, quiet, Boolean(text || caption)) : null;
+
   const dark = (x: number, y: number) =>
-    x >= 0 &&
-    y >= 0 &&
-    x < size &&
-    y < size &&
-    Boolean(modules[y]?.[x]) &&
-    !isFinderModule(size, x, y) &&
-    !covered(x, y);
+    x >= 0 && y >= 0 && x < size && y < size
+      ? Boolean(modules[y]?.[x]) && !isFinderModule(size, x, y) && !covered(x, y)
+      : round !== null && isFiller(x, y, size, round);
 
   let data = '';
-  for (let y = 0; y < size; y++) {
+  // The decorative modules of a round frame are drawn with those of the code, around it.
+  const first = round ? -Math.ceil(round.inner - size / 2) : 0;
+  const last = size - first;
+  for (let y = first; y < last; y++) {
     if (dotStyle === 'square') {
       // Horizontal runs: one rectangle for consecutive modules.
-      let x = 0;
-      while (x < size) {
+      let x = first;
+      while (x < last) {
         if (!dark(x, y)) {
           x++;
           continue;
         }
         const start = x;
-        while (x < size && dark(x, y)) x++;
+        while (x < last && dark(x, y)) x++;
         data += `M${start + quiet} ${y + quiet}h${x - start}v1h-${x - start}z`;
       }
       continue;
     }
-    for (let x = 0; x < size; x++) {
+    for (let x = first; x < last; x++) {
       if (!dark(x, y)) continue;
       const px = x + quiet;
       const py = y + quiet;
@@ -483,9 +509,32 @@ export function drawQr(matrix: QrMatrix, options: SvgOptions = {}): Scene {
 
   const crisp = dotStyle === 'square' && eyeStyle === 'square' && eyeInnerStyle === 'square';
 
+  if (round && options.frame) {
+    const { inner, ring, width } = round;
+    const c = width / 2;
+    const card = background ?? '#ffffff';
+    const items: SceneItem[] = [
+      { kind: 'path', d: circle(c, c, c), fill: color(options.frame.color ?? foreground) },
+      { kind: 'path', d: circle(c, c, inner), fill: card },
+      { kind: 'group', dx: c - total / 2, dy: c - total / 2, items: code },
+    ];
+    // The call to action along the bottom, the caption along the top, each on less than half.
+    const line = (value: string, max: number, top: boolean) => {
+      if (!value) return;
+      const length = Math.PI * 0.85 * (inner + ring / 2);
+      const size = Math.min(ring * max, length / ([...value].length * 0.62));
+      // Letters stand on the outer side at the bottom and on the inner side at the top.
+      const r = inner + ring / 2 + (top ? -0.35 : 0.35) * size;
+      items.push({ kind: 'arc', cx: c, cy: c, r, top, size, text: value, fill: card });
+    };
+    line(text, 0.58, false);
+    line(caption, 0.4, true);
+    const at = c - size / 2;
+    return { width, height: width, items, crisp: false, code: { x: at, y: at, size } };
+  }
+
   // The caption sits under the code, in the lower part of the quiet zone and a band below it:
   // about three modules stay blank between the code and the text.
-  const caption = (options.caption ?? '').replace(/\s+/g, ' ').trim().slice(0, MAX_CAPTION);
   const captionBand = caption ? Math.max(3, total * 0.1) : 0;
   const codeHeight = total + captionBand;
   if (caption) {
@@ -503,10 +552,15 @@ export function drawQr(matrix: QrMatrix, options: SvgOptions = {}): Scene {
     const items: SceneItem[] = background
       ? [{ kind: 'rect', width: total, height: codeHeight, fill: background }, ...code]
       : code;
-    return { width: total, height: codeHeight, items, crisp };
+    return {
+      width: total,
+      height: codeHeight,
+      items,
+      crisp,
+      code: { x: quiet, y: quiet, size },
+    };
   }
 
-  const text = options.frame.text.trim().slice(0, MAX_FRAME_TEXT);
   const frameColor = color(options.frame.color ?? foreground);
   const border = 1.5;
   const band = text ? Math.max(5, total * 0.2) : 0;
@@ -531,7 +585,8 @@ export function drawQr(matrix: QrMatrix, options: SvgOptions = {}): Scene {
       fill: card,
     });
   }
-  return { width, height, items, crisp };
+  const at = quiet + border;
+  return { width, height, items, crisp, code: { x: at, y: at, size } };
 }
 
 /** The SVG transform of a group: its translation, then its scale and half turn. */
@@ -567,6 +622,14 @@ function svgItems(items: SceneItem[], defs: string[]): string {
           return `<image href="${item.src}" x="${n(item.x)}" y="${n(item.y)}" width="${n(item.width)}" height="${n(item.height)}" preserveAspectRatio="xMidYMid meet"/>`;
         case 'text':
           return `<text x="${n(item.x)}" y="${n(item.y)}" fill="${item.fill}" font-family="${fontFamilyOf(item)}" font-size="${n(item.size)}" font-weight="${item.weight ?? 700}" text-anchor="${item.align ?? 'middle'}" dominant-baseline="central">${escapeXml(item.text)}</text>`;
+        case 'arc': {
+          const id = `qr-arc-${defs.length + 1}`;
+          const { cx, cy, r } = item;
+          defs.push(
+            `<path id="${id}" d="M${n(cx - r)} ${n(cy)}a${n(r)} ${n(r)} 0 0 ${item.top ? 1 : 0} ${n(2 * r)} 0"/>`,
+          );
+          return `<text fill="${item.fill}" font-family="${FRAME_FONT}" font-size="${n(item.size)}" font-weight="700" text-anchor="middle"><textPath href="#${id}" startOffset="50%">${escapeXml(item.text)}</textPath></text>`;
+        }
         case 'group':
           return `<g transform="${groupTransform(item)}">${svgItems(item.items, defs)}</g>`;
       }

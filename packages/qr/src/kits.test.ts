@@ -8,6 +8,10 @@ import {
   mmToPt,
   printGuide,
   sheetGrid,
+  type StickerOptions,
+  stickerGrid,
+  stickerSheet,
+  STICKER_PAPERS,
   tableTent,
   wifiCard,
 } from './kits.ts';
@@ -15,6 +19,57 @@ import { drawQr, sceneToSvg } from './svg.ts';
 
 const code = drawQr(encodeMatrix('WIFI:T:WPA;S:Home;P:secret;;'), { foreground: '#064e3b' });
 const texts = (svg: string) => [...svg.matchAll(/<text [^>]*>([^<]*)<\/text>/g)].map((m) => m[1]);
+
+it('counts the scanning distance from the code, not from its round frame', () => {
+  expect(printGuide(50, 63, 37)).toMatchObject({ distanceM: 0.3, moduleMm: 0.79 });
+  expect(printGuide(50, 33).distanceM).toBe(0.5);
+});
+
+describe('sticker sheet', () => {
+  const options: StickerOptions = {
+    size: 50,
+    shape: 'round',
+    paper: 'a4',
+    bleed: false,
+    edge: '#7c2d12',
+  };
+
+  it('fits whole stickers inside the printable area of both papers, bleed included', () => {
+    for (const paper of ['a4', 'letter'] as const)
+      for (const size of [30, 40, 50] as const)
+        for (const bleed of [false, true]) {
+          const { width, height } = STICKER_PAPERS[paper];
+          const places = stickerGrid({ ...options, paper, size, bleed });
+          const extra = bleed ? 2 : 0;
+          expect(places.length).toBeGreaterThanOrEqual(12);
+          for (const { x, y } of places) {
+            expect(Math.min(x, y) - extra).toBeGreaterThanOrEqual(8 - 1e-6);
+            expect(x + size + extra).toBeLessThanOrEqual(width - 8 + 1e-6);
+            expect(y + size + extra).toBeLessThanOrEqual(height - 8 + 1e-6);
+          }
+          // Neighbors never bleed into each other.
+          expect((places[1]?.x ?? 0) - (places[0]?.x ?? 0)).toBeGreaterThan(size + 2 * extra);
+        }
+  });
+
+  it('runs the edge color past the cut line only with a bleed', () => {
+    const edge = (bleed: boolean) => {
+      const scene = stickerSheet(code, { ...options, bleed });
+      const sticker = scene.items[1];
+      const disc = sticker?.kind === 'group' ? sticker.items[0] : null;
+      return disc?.kind === 'path' ? disc.d : '';
+    };
+    expect(edge(false)).toMatch(/^M0 25a25 25/);
+    expect(edge(true)).toMatch(/^M-2 25a27 27/);
+  });
+
+  it('repeats the sticker on a page of the chosen paper and refuses other sizes', () => {
+    const scene = stickerSheet(code, { ...options, shape: 'square', paper: 'letter' });
+    expect([scene.width, scene.height]).toEqual([215.9, 279.4]);
+    expect(scene.items).toHaveLength(1 + stickerGrid({ ...options, paper: 'letter' }).length);
+    expect(() => stickerSheet(code, { ...options, size: 20 as 30 })).toThrow(RangeError);
+  });
+});
 
 describe('kits', () => {
   it('lays out a Wi-Fi card with its title and the non-empty lines', () => {
