@@ -33,6 +33,11 @@ All notable changes to this project are documented here. The format follows
   options are tabs, open by default on large screens.
 - Home page: steps, tools and QR code types are cards instead of bullet lists.
 
+### Fixed
+
+- The PNG download button no longer moves just as it becomes usable, which could swallow a quick
+  click on a computer.
+
 ## [1.3.0] - 2026-12-06
 
 ### Added

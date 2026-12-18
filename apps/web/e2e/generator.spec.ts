@@ -177,3 +177,21 @@ test('tracking parameters can be removed, and the robustness test runs', async (
     timeout: 30_000,
   });
 });
+
+test('the download button does not move once it can be used', async ({ page }) => {
+  // The robustness test loads late, as on a slow connection.
+  await page.route('**/_next/static/chunks/*.js', async (route) => {
+    const response = await route.fetch();
+    if ((await response.text()).includes('code-health'))
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+    await route.fulfill({ response });
+  });
+  await page.goto('/');
+  await page.getByRole('textbox', { name: 'Website or link' }).fill('example.com/menu');
+  const button = page.getByRole('button', { name: 'Download PNG' }).filter({ visible: true });
+  await expect(button).toBeEnabled();
+  await expect(page.getByTestId('code-health')).toHaveCount(0);
+  const before = await button.boundingBox();
+  await expect(page.getByTestId('code-health').filter({ visible: true })).toBeVisible();
+  expect((await button.boundingBox())?.y).toBe(before?.y);
+});
