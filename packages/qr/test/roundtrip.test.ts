@@ -109,6 +109,15 @@ const CONTENTS: Record<string, QrContent> = {
     reference: '21 00000 00003 13947 14300 09017',
     message: 'Facture d’août n° 42',
   },
+  pix: {
+    type: 'pix',
+    keyType: 'email',
+    key: 'padaria@example.com',
+    name: 'Padaria São João',
+    city: 'São Paulo',
+    amount: '12,50',
+  },
+  upi: { type: 'upi', id: 'asha@okbank', name: 'आशा Stores', amount: '250', note: 'Chai' },
   review: { type: 'review', placeId: 'ChIJN1t_tDeuEmsRUsoyG83frY4' },
   social: { type: 'social', network: 'tiktok', handle: '@marie.dupont' },
 };

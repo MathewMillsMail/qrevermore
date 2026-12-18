@@ -25,7 +25,11 @@ export type QrErrorCode =
   | 'INVALID_RF_REFERENCE'
   | 'INCOMPLETE_ADDRESS'
   | 'INVALID_COUNTRY'
-  | 'LATIN_ONLY';
+  | 'LATIN_ONLY'
+  | 'INVALID_PIX_KEY'
+  | 'MISSING_CITY'
+  | 'INVALID_TXID'
+  | 'INVALID_UPI_ID';
 
 export class QrError extends Error {
   readonly code: QrErrorCode;

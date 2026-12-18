@@ -80,7 +80,7 @@ export function normalizeQrReference(input: string): string | null {
 }
 
 /** Typographic signs phones type by themselves, as the plain ones the standard allows. */
-const plain = (text: string) =>
+export const plain = (text: string) =>
   text
     .replace(/[\u2018\u2019\u02bc]/g, "'")
     .replace(/[\u201c\u201d\u201e]/g, '"')
