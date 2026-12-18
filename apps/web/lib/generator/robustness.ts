@@ -1,4 +1,4 @@
-import { encodeMatrix, type QrMatrix, renderSvg, type SvgOptions } from '@qrevermore/qr';
+import { drawQr, encodeMatrix, type QrMatrix, sceneToSvg, type SvgOptions } from '@qrevermore/qr';
 
 /**
  * A simulated field test: the code is read again after what happens to printed codes. Each
@@ -86,7 +86,8 @@ export function damage(
 }
 
 /**
- * Runs the trials on the code alone (no frame or caption: they don't change how it reads).
+ * Runs the trials on the code alone (no frame or caption: they don't change how it reads), or on the
+ * whole disc for a round frame, whose decorative modules surround the code.
  * `small` draws it at 2 pixels per module, as from far away; `blur` softens it by half a module;
  * `dim` lowers the contrast; `damage` covers a fifth of its width near the bottom.
  */
@@ -96,15 +97,19 @@ export async function testRobustness(
   options: SvgOptions,
   env: RobustnessEnv,
 ): Promise<RobustnessReport> {
-  const svg = renderSvg(matrix, { ...options, frame: null, caption: null, size: undefined });
-  const quiet = options.quietZone ?? 4;
-  const modules = matrix.size + 2 * quiet;
+  const round = options.frame?.shape === 'round' ? options.frame : null;
+  const scene = drawQr(matrix, { ...options, frame: round, caption: null });
+  const svg = sceneToSvg(scene);
+  const modules = scene.width;
   const reads = (raster: Raster) => env.decode(raster) === payload;
 
-  const full = await env.rasterize(svg, SIZE);
-  const unit = SIZE / modules;
+  // As many pixels per module with a round frame as without.
+  const plain = drawQr(matrix, { ...options, frame: null, caption: null }).width;
+  const width = round ? Math.round((SIZE * modules) / plain) : SIZE;
+  const full = await env.rasterize(svg, width);
+  const unit = width / modules;
   const side = matrix.size * unit;
-  const start = quiet * unit;
+  const start = (scene.code?.x ?? 0) * unit;
   return {
     small: reads(await env.rasterize(svg, modules * 2)),
     blur: reads(blur(full, Math.max(1, Math.round(unit * 0.5)))),

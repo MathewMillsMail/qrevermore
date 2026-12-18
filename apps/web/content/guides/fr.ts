@@ -293,5 +293,254 @@ export const fr: GuidesContent = {
         label: 'Ajouter un logo à un QR code',
       },
     },
+    'do-qr-codes-expire': {
+      title: 'Un QR code expire-t-il ? Vérifiez le vôtre',
+      description:
+        'Un QR code statique n’expire jamais. Un code d’essai ou dynamique peut s’arrêter avec l’abonnement. Comment les distinguer avant d’imprimer.',
+      h1: 'Les QR codes expirent-ils ?',
+      intro:
+        'Un QR code n’a pas de date d’expiration : c’est un simple motif qui contient du texte. Ce qui peut s’arrêter, c’est le service derrière certains codes. Si le vôtre passe par le lien court d’une entreprise, il ne marche que tant que le compte est actif.',
+      sections: [
+        {
+          title: 'Quels codes peuvent s’arrêter ?',
+          paragraphs: [
+            'Les codes dynamiques, proposés par défaut par beaucoup de générateurs « gratuits ». Le motif contient une adresse courte qui appartient au service, et qui renvoie ensuite vers votre page. À la fin de l’essai, le service peut couper cette adresse ou afficher sa propre page.',
+            'Un code statique contient directement votre adresse. Il n’y a rien entre les deux, donc rien à couper.',
+          ],
+        },
+        {
+          title: 'Comment vérifier un code que j’ai déjà ?',
+          paragraphs: [
+            'Scannez-le et lisez l’adresse avant de l’ouvrir. Si c’est votre propre site, le code est statique. Si vous ne reconnaissez pas l’adresse, il passe par un service.',
+            'Notre lecteur le fait pour vous : donnez-lui une photo ou une capture d’écran, il nomme le service s’il le connaît.',
+          ],
+          href: '/qr-code-reader',
+        },
+        {
+          title: 'Qu’est-ce qui peut encore bloquer un code statique ?',
+          paragraphs: ['Le code dure aussi longtemps que ce vers quoi il pointe.'],
+          list: [
+            'La page a été déplacée ou supprimée : gardez l’adresse, ou redirigez l’ancienne.',
+            'Le nom de domaine n’a pas été renouvelé.',
+            'Le mot de passe Wi-Fi ou le numéro de téléphone a changé.',
+            'L’impression est effacée, rayée ou cachée.',
+          ],
+        },
+        {
+          title: 'Et si mon code imprimé ne marche déjà plus ?',
+          paragraphs: [
+            'Si le compte existe encore, connectez-vous et notez l’adresse vers laquelle le code renvoyait. Créez ensuite un code statique pour cette même adresse et remplacez les exemplaires, ou collez un autocollant par-dessus. Un motif déjà imprimé ne peut pas être modifié.',
+          ],
+          href: '/guides/qr-code-not-working',
+        },
+      ],
+      cta: { type: 'url', label: 'Créer un code qui n’expire jamais' },
+    },
+    'track-qr-code-scans': {
+      title: 'Suivre les scans d’un QR code gratuitement',
+      description:
+        'Comptez les visites venues d’un QR code avec des balises UTM et vos propres statistiques : sans abonnement, sans redirection, sans expiration.',
+      h1: 'Comment suivre les scans d’un QR code gratuitement ?',
+      intro:
+        'Ajoutez des balises UTM au lien avant de créer le code. Chaque scan apparaît alors dans vos propres statistiques comme une visite venue de cette affiche, de ce flyer ou de cette table, sans service de suivi entre les deux.',
+      sections: [
+        {
+          title: 'C’est quoi, des balises UTM ?',
+          paragraphs: [
+            'De courtes étiquettes à la fin d’un lien, que Google Analytics, Matomo ou Plausible lisent à l’arrivée. Elles ne changent pas la page qui s’ouvre.',
+          ],
+          list: [
+            'utm_source : l’endroit où se trouve le code, par exemple « affiche ».',
+            'utm_medium : le type de canal. Mettez « qr » partout.',
+            'utm_campaign : l’opération, par exemple « menu-ete ».',
+          ],
+        },
+        {
+          title: 'Comment les ajouter à mon code ?',
+          paragraphs: [
+            'Saisissez votre lien dans le générateur, ouvrez « Suivre les scans dans vos statistiques » et choisissez où sera le code. Les balises s’ajoutent toutes seules. Téléchargez le code et scannez-le une fois pour vérifier que la page s’ouvre.',
+            'Pour plusieurs endroits, créez un code par endroit en changeant seulement la source : vous verrez lequel marche le mieux.',
+          ],
+          href: '/url',
+        },
+        {
+          title: 'Où voir le résultat ?',
+          paragraphs: [
+            'Dans Google Analytics, ouvrez Rapports, Acquisition, Acquisition de trafic, et regardez « Source/Support de la session ». Votre code y apparaît par exemple sous la forme « affiche / qr ». Cela peut prendre une journée.',
+          ],
+        },
+        {
+          title: 'Quelles sont les limites ?',
+          paragraphs: [
+            'Vous comptez des visites, pas des scans : une personne qui ferme la page trop vite, bloque les statistiques ou refuse les cookies n’est pas comptée. Cela ne marche que pour les pages où vos statistiques sont installées, donc pas pour un profil de réseau social ni un code Wi-Fi.',
+            'Les balises allongent le lien et rendent le code plus dense. Gardez-les courtes et imprimez un peu plus grand.',
+          ],
+        },
+      ],
+      cta: { type: 'url', label: 'Créer un code avec balises' },
+    },
+    'pdf-qr-code': {
+      title: 'Comment créer un QR code pour un PDF',
+      description:
+        'Mettez le PDF en ligne, copiez son lien et créez un QR code statique. Avec Google Drive, Dropbox ou GitHub, et comment le mettre à jour ensuite.',
+      h1: 'Comment créer un QR code pour un PDF qui n’expire jamais ?',
+      intro:
+        'Un PDF ne tient pas dans un QR code : le code contient donc un lien vers lui. Mettez le fichier à un endroit que vous contrôlez, copiez son lien public et créez un code statique pour ce lien.',
+      sections: [
+        {
+          title: 'Où mettre le PDF ?',
+          paragraphs: [
+            'Votre propre site est le meilleur choix : l’adresse est à vous et personne ne peut la couper. Sans site, un espace de stockage en ligne suffit.',
+          ],
+          list: [
+            'Google Drive : partagez le fichier avec « Tous les utilisateurs disposant du lien », en lecture, puis copiez le lien.',
+            'Dropbox : créez un lien de partage et vérifiez qu’aucune date d’expiration n’est fixée.',
+            'GitHub : ajoutez le fichier à un dépôt public avec GitHub Pages activé. Le fichier doit faire moins de 100 Mo.',
+          ],
+        },
+        {
+          title: 'Comment créer le code ?',
+          paragraphs: [
+            'Collez le lien dans le générateur et téléchargez le code. Ouvrez ensuite le lien dans une fenêtre privée, où vous n’êtes pas connecté : s’il demande un compte, le fichier n’est pas encore public.',
+          ],
+          href: '/url',
+        },
+        {
+          title: 'Puis-je mettre le PDF à jour après l’impression ?',
+          paragraphs: [
+            'Oui, si le lien reste le même. Dans Google Drive sur ordinateur, passez par « Gérer les versions » et importez le nouveau PDF : ne supprimez pas l’ancien fichier, car un nouveau fichier reçoit un nouveau lien. Sur votre site, remplacez le fichier en gardant son nom. Avec Dropbox, remplacez le fichier puis testez à nouveau le lien.',
+          ],
+        },
+        {
+          title: 'Qu’est-ce qui peut encore casser le lien ?',
+          paragraphs: [
+            'Supprimer le fichier, arrêter le partage ou perdre le compte. Google peut supprimer un compte que personne n’a utilisé depuis deux ans. Et un PDF se lit mal sur un téléphone : pour un menu ou des tarifs, une simple page web convient souvent mieux.',
+          ],
+          href: '/guides/restaurant-menu-qr-code',
+        },
+      ],
+      cta: { type: 'url', label: 'Créer un code pour mon PDF' },
+    },
+    'swiss-qr-bill': {
+      title: 'Comment créer une QR-facture suisse',
+      description:
+        'Ce qu’il faut pour une QR-facture suisse : IBAN ou QR-IBAN, adresse structurée, référence, papier perforé. Créez-la gratuitement ici.',
+      h1: 'Comment créer une QR-facture suisse ?',
+      intro:
+        'Il vous faut un IBAN suisse ou du Liechtenstein, votre adresse complète et, si vous le souhaitez, un montant et une référence. Le générateur met en page le récépissé et la section paiement, prêts à placer en bas de votre facture.',
+      sections: [
+        {
+          title: 'Quelles informations faut-il ?',
+          paragraphs: [
+            'L’adresse doit être structurée : rue, numéro, code postal, localité et pays dans des champs séparés. Les banques n’acceptent plus les anciennes lignes d’adresse.',
+          ],
+          list: [
+            'Votre IBAN (CH ou LI), votre nom et votre adresse.',
+            'La monnaie : francs suisses ou euros.',
+            'Le montant, ou rien si le payeur décide.',
+            'L’adresse du payeur, facultative.',
+          ],
+        },
+        {
+          title: 'Quelle référence utiliser ?',
+          paragraphs: [
+            'Avec un QR-IBAN, la référence QR de 27 chiffres est obligatoire. Avec un IBAN normal, vous pouvez utiliser une référence de créancier qui commence par RF, ou aucune, et écrire un message comme le numéro de facture. C’est la référence qui permet au logiciel comptable de retrouver le paiement.',
+          ],
+        },
+        {
+          title: 'Comment la placer sur ma facture ?',
+          paragraphs: [
+            'Le récépissé et la section paiement occupent toute la largeur d’une page A4 et les 105 mm du bas. Si vous envoyez la facture par la poste, cette partie doit être sur du papier perforé pour être détachée. Si vous envoyez un PDF, la perforation est inutile. Imprimez à 100 %, jamais en « ajuster à la page ».',
+          ],
+        },
+        {
+          title: 'Comment vérifier avant l’envoi ?',
+          paragraphs: [
+            'Ouvrez votre propre application bancaire et scannez la facture comme pour la payer, sans confirmer. Le nom, l’IBAN, le montant et la référence doivent tous être justes.',
+          ],
+        },
+      ],
+      cta: { type: 'swiss-qr-bill', label: 'Créer une QR-facture' },
+    },
+    'gs1-digital-link': {
+      title: 'GS1 Digital Link : le QR code des produits',
+      description:
+        'GS1 Digital Link met le numéro du produit dans une adresse web : un seul QR code pour la caisse et pour les clients. Principe et prérequis.',
+      h1: 'QR code sur un produit : c’est quoi, GS1 Digital Link ?',
+      intro:
+        'C’est une adresse web qui contient le numéro du produit. Le même QR code peut ouvrir une page sur le téléphone d’un client et, à une caisse compatible, identifier le produit comme un code-barres.',
+      sections: [
+        {
+          title: 'Que contient le code ?',
+          paragraphs: [
+            'Une adresse comme https://id.gs1.org/01/09506000134352. Le « 01 » annonce le GTIN, le numéro sous votre code-barres, écrit sur 14 chiffres. Vous pouvez ajouter le lot, le numéro de série et la date de péremption.',
+          ],
+        },
+        {
+          title: 'Remplace-t-il le code-barres ?',
+          paragraphs: [
+            'Pas encore. L’objectif du commerce, appelé Sunrise 2027, est que les caisses sachent lire les codes 2D d’ici fin 2027. Personne n’est obligé de retirer le code-barres classique, et beaucoup de magasins en ont encore besoin : imprimez les deux pour l’instant.',
+          ],
+        },
+        {
+          title: 'Que faut-il pour commencer ?',
+          paragraphs: [
+            'Un GTIN qui appartient à votre entreprise, délivré par l’organisation GS1 de votre pays. Choisissez ensuite le domaine : id.gs1.org, ou votre propre site s’il sait répondre à ces adresses.',
+            'Pour beaucoup de produits, mettez les GTIN dans un fichier CSV et créez tous les codes en une fois.',
+          ],
+          href: '/batch',
+        },
+        {
+          title: 'Comment l’imprimer ?',
+          paragraphs: [
+            'Foncé sur clair, avec sa marge blanche, sur une partie plane de l’emballage. Laissez de l’espace entre le QR code et le code-barres pour que le lecteur n’hésite pas. Avant un grand tirage, demandez à vos distributeurs leurs règles de taille et de position.',
+          ],
+          href: '/guides/print-size',
+        },
+      ],
+      cta: { type: 'gs1-digital-link', label: 'Créer un code produit' },
+    },
+    'qr-code-or-nfc-tag': {
+      title: 'QR code ou tag NFC : lequel choisir ?',
+      description:
+        'Le QR code est gratuit et marche sur tous les téléphones. Le tag NFC s’ouvre d’un geste mais s’achète. Lequel pour une table ou un autocollant ?',
+      h1: 'QR code ou tag NFC : lequel utiliser ?',
+      intro:
+        'Choisissez un QR code pour une solution gratuite que tous les téléphones savent lire. Ajoutez un tag NFC là où l’on est assez près pour le toucher, comme une table ou un comptoir. Les deux peuvent ouvrir le même lien.',
+      sections: [
+        {
+          title: 'Quelle est la différence ?',
+          paragraphs: [
+            'Un QR code s’imprime et se lit avec l’appareil photo. Un tag NFC est une petite puce dans un autocollant ou une carte, lue en approchant le téléphone.',
+          ],
+          list: [
+            'Prix : le QR code est gratuit ; un tag est un petit achat pour chaque endroit.',
+            'Distance : un QR code se lit d’un bout à l’autre d’une pièce ; un tag, à quelques centimètres.',
+            'Téléphones : tous les appareils photo lisent les QR codes ; le NFC dépend du modèle.',
+            'Modification : un tag se réécrit ; un code imprimé, non.',
+          ],
+        },
+        {
+          title: 'Quels téléphones lisent les tags NFC ?',
+          paragraphs: [
+            'Côté iPhone, les XS, XR et modèles suivants lisent un tag sans ouvrir d’application, tant que l’écran est allumé. La plupart des Android récents aussi, si le NFC est activé et le téléphone déverrouillé. Certains modèles d’entrée de gamme n’ont pas de NFC : imprimez toujours un QR code à côté du tag.',
+          ],
+        },
+        {
+          title: 'Lequel pour une table ou un autocollant ?',
+          paragraphs: [
+            'Sur une table de restaurant, mettez les deux : le code pour tout le monde, le tag pour la rapidité. Sur une affiche, une vitrine ou un emballage, choisissez le QR code, car personne n’ira le toucher. Sur du métal, les tags ordinaires ne marchent pas : demandez des tags « on-metal ».',
+          ],
+        },
+        {
+          title: 'Comment écrire un tag ?',
+          paragraphs: [
+            'Avec Chrome sur un téléphone Android, créez votre code ici et touchez « Écrire sur un tag NFC ». Sur iPhone, utilisez une application NFC et écrivez le même lien. Verrouillez ensuite le tag s’il reste dans un lieu public, sinon n’importe qui pourrait remplacer son contenu.',
+          ],
+          href: '/url',
+        },
+      ],
+      cta: { type: 'url', label: 'Créer le QR code' },
+    },
   },
 };

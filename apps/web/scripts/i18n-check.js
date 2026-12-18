@@ -16,14 +16,22 @@ const sourceDirs = ['app', 'components', 'lib', 'i18n'];
 // `generator.*`: one per content type, form field, Wi-Fi security or engine error code
 // (components/generator); `home.faq.q|a<n>`: the home FAQ.
 const DYNAMIC_PREFIXES = [
+  'generator.nfc.errors.',
+  'generator.pix.keyTypes.',
   'generator.types.',
+  'generator.typeGroups.',
+  'generator.utm.presets.',
   'generator.vcard.',
   'generator.wifi.security',
   'generator.customize.presets.',
   'generator.customize.templates.',
   'home.tools.',
+  'header.links.',
+  'home.trust.',
+  'home.compare.',
   'contact.topics.',
   'generator.print.kits.',
+  'generator.print.stickers.papers.',
   'generator.health.verdict.',
   'generator.health.trials.',
   'generator.print.about.',

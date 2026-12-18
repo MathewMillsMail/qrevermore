@@ -2,7 +2,9 @@ import type {
   LocationFormat,
   QrContent,
   QrContentType,
+  PixKeyType,
   SocialNetwork,
+  SwissCurrency,
   VCardContent,
   WifiContent,
   WifiSecurity,
@@ -16,6 +18,7 @@ import {
   type DesignPatch,
   updateDesign,
 } from './design.ts';
+import { addUtm, NO_UTM, type UtmTags } from './utm.ts';
 
 /**
  * What the user typed, kept per type: switching from Wi-Fi to URL and back keeps both forms.
@@ -24,7 +27,7 @@ import {
 export interface GeneratorState {
   type: QrContentType;
   design: Design;
-  url: { url: string };
+  url: { url: string } & UtmTags;
   text: { text: string };
   wifi: { ssid: string; password: string; security: WifiSecurity; hidden: boolean };
   vcard: {
@@ -58,7 +61,38 @@ export interface GeneratorState {
   social: { network: SocialNetwork; handle: string };
   review: { placeId: string };
   sepa: { name: string; iban: string; bic: string; amount: string; reference: string };
+  'swiss-qr-bill': {
+    iban: string;
+    currency: SwissCurrency;
+    amount: string;
+    reference: string;
+    message: string;
+  } & PartyFields<'creditor'> &
+    PartyFields<'debtor'>;
+  pix: {
+    keyType: PixKeyType;
+    key: string;
+    name: string;
+    city: string;
+    amount: string;
+    description: string;
+    txid: string;
+  };
+  upi: { id: string; name: string; amount: string; note: string };
+  'gs1-digital-link': {
+    gtin: string;
+    lot: string;
+    serial: string;
+    expiry: string;
+    domain: string;
+  };
 }
+
+/** The address of one side of a Swiss QR-bill: `creditorName`, `creditorStreet`… */
+export type PartyFields<Role extends string> = Record<
+  `${Role}${'Name' | 'Street' | 'Building' | 'PostalCode' | 'City' | 'Country'}`,
+  string
+>;
 
 export type FormValues<T extends QrContentType> = GeneratorState[T];
 
@@ -74,7 +108,7 @@ export type GeneratorAction =
 export const INITIAL_STATE: GeneratorState = {
   type: 'url',
   design: DEFAULT_DESIGN,
-  url: { url: '' },
+  url: { url: '', ...NO_UTM },
   text: { text: '' },
   wifi: { ssid: '', password: '', security: 'WPA', hidden: false },
   vcard: {
@@ -101,6 +135,36 @@ export const INITIAL_STATE: GeneratorState = {
   social: { network: 'instagram', handle: '' },
   review: { placeId: '' },
   sepa: { name: '', iban: '', bic: '', amount: '', reference: '' },
+  'swiss-qr-bill': {
+    iban: '',
+    currency: 'CHF',
+    amount: '',
+    reference: '',
+    message: '',
+    creditorName: '',
+    creditorStreet: '',
+    creditorBuilding: '',
+    creditorPostalCode: '',
+    creditorCity: '',
+    creditorCountry: 'CH',
+    debtorName: '',
+    debtorStreet: '',
+    debtorBuilding: '',
+    debtorPostalCode: '',
+    debtorCity: '',
+    debtorCountry: 'CH',
+  },
+  pix: {
+    keyType: 'phone',
+    key: '',
+    name: '',
+    city: '',
+    amount: '',
+    description: '',
+    txid: '',
+  },
+  upi: { id: '', name: '', amount: '', note: '' },
+  'gs1-digital-link': { gtin: '', lot: '', serial: '', expiry: '', domain: '' },
 };
 
 export function generatorReducer(state: GeneratorState, action: GeneratorAction): GeneratorState {
@@ -133,8 +197,21 @@ export function restoreState(saved: GeneratorState): GeneratorState {
 
 /** True while the current form has nothing typed in it: no code, no error to show yet. */
 export function isBlank(state: GeneratorState): boolean {
+  // Campaign tags alone are not a link.
+  if (state.type === 'url') return !state.url.url.trim();
   const values = Object.entries(state[state.type]).filter(
-    ([key]) => !['security', 'hidden', 'format', 'allDay', 'network'].includes(key),
+    ([key]) =>
+      ![
+        'security',
+        'hidden',
+        'format',
+        'allDay',
+        'network',
+        'currency',
+        'creditorCountry',
+        'debtorCountry',
+        'keyType',
+      ].includes(key),
   );
   return values.every(([, value]) => typeof value !== 'string' || !value.trim());
 }
@@ -143,7 +220,7 @@ export function isBlank(state: GeneratorState): boolean {
 export function contentOf(state: GeneratorState): QrContent {
   switch (state.type) {
     case 'url':
-      return { type: 'url', url: state.url.url };
+      return { type: 'url', url: addUtm(state.url.url, state.url) };
     case 'text':
       return { type: 'text', text: state.text.text };
     case 'wifi': {
@@ -186,5 +263,23 @@ export function contentOf(state: GeneratorState): QrContent {
       return { type: 'review', ...state.review };
     case 'sepa':
       return { type: 'sepa', ...state.sepa };
+    case 'pix':
+      return { type: 'pix', ...state.pix };
+    case 'upi':
+      return { type: 'upi', ...state.upi };
+    case 'gs1-digital-link':
+      return { type: 'gs1-digital-link', ...state['gs1-digital-link'] };
+    case 'swiss-qr-bill': {
+      const v = state['swiss-qr-bill'];
+      const party = (role: 'creditor' | 'debtor') => ({
+        name: v[`${role}Name`],
+        street: v[`${role}Street`],
+        building: v[`${role}Building`],
+        postalCode: v[`${role}PostalCode`],
+        city: v[`${role}City`],
+        country: v[`${role}Country`],
+      });
+      return { type: 'swiss-qr-bill', ...v, creditor: party('creditor'), debtor: party('debtor') };
+    }
   }
 }

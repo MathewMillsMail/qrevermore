@@ -1,5 +1,4 @@
 import {
-  buildPayload,
   type ErrorCorrection,
   encodeMatrix,
   isQrError,
@@ -10,18 +9,23 @@ import {
 
 export type GenerateResult =
   | { status: 'blank' }
-  | { status: 'error'; code: QrErrorCode }
+  | { status: 'error'; code: QrErrorCode; field?: string | undefined }
   | { status: 'ready'; content: QrContent; payload: string; matrix: QrMatrix };
+
+/** Turns content into the text of the code, or null while the code that does it is loading. */
+export type PayloadBuilder = (content: QrContent) => string | null;
 
 /** Builds the code for the preview and the downloads; engine errors become codes for the UI. */
 export function generate(
+  build: PayloadBuilder,
   content: QrContent,
   blank: boolean,
   errorCorrection: ErrorCorrection = 'M',
 ): GenerateResult {
   if (blank) return { status: 'blank' };
   try {
-    const payload = buildPayload(content);
+    const payload = build(content);
+    if (payload === null) return { status: 'blank' };
     return {
       status: 'ready',
       content,
@@ -29,7 +33,7 @@ export function generate(
       matrix: encodeMatrix(payload, { errorCorrection }),
     };
   } catch (error) {
-    if (isQrError(error)) return { status: 'error', code: error.code };
+    if (isQrError(error)) return { status: 'error', code: error.code, field: error.field };
     throw error;
   }
 }

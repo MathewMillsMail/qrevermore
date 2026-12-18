@@ -17,7 +17,7 @@ const wifi: GeneratorState = {
     caption: { text: 'Wi-Fi: Home' },
     dotStyle: 'diamond',
     eyeStyle: 'leaf',
-    pngSize: 2048,
+    pngSize: 1500,
   },
 };
 
@@ -32,8 +32,19 @@ describe('design links', () => {
       eyeStyle: 'leaf',
       frame: { text: 'Scan for Wi-Fi', color: null },
       caption: { text: 'Wi-Fi: Home' },
-      pngSize: 2048,
+      pngSize: 1500,
     });
+  });
+
+  it('keeps a round frame, and no other shape', () => {
+    const link = (shape: string) =>
+      decodeDesign(
+        `${LINK_PREFIX}${Buffer.from(
+          JSON.stringify({ v: 1, t: 'url', f: {}, d: { frame: { text: 'Menu', shape } } }),
+        ).toString('base64url')}`,
+      )?.design.frame;
+    expect(link('round')).toEqual({ text: 'Menu', color: null, shape: 'round' });
+    expect(link('star')).toEqual({ text: 'Menu', color: null });
   });
 
   it('keeps a social network only when it is one we know', () => {
@@ -56,7 +67,7 @@ describe('design links', () => {
   });
 
   it('keeps the preset name when the style still matches it', () => {
-    const state = { ...INITIAL_STATE, url: { url: 'example.com' } };
+    const state = { ...INITIAL_STATE, url: { ...INITIAL_STATE.url, url: 'example.com' } };
     expect(decodeDesign(encodeDesign(state))?.design.preset).toBe('soft');
   });
 
@@ -69,11 +80,11 @@ describe('design links', () => {
         v: 1,
         t: 'url',
         f: { url: 42, extra: 'x' },
-        d: { foreground: 'red', dotStyle: 'hearts', quietZone: 99, pngSize: 3000 },
+        d: { foreground: 'red', dotStyle: 'hearts', quietZone: 99, pngSize: 5000 },
       }),
     );
     const restored = decodeDesign(`${LINK_PREFIX}${bad}`);
-    expect(restored?.url).toEqual({ url: '' });
+    expect(restored?.url).toEqual(INITIAL_STATE.url);
     expect(restored?.design).toMatchObject({
       foreground: DEFAULT_DESIGN.foreground,
       dotStyle: DEFAULT_DESIGN.dotStyle,
@@ -87,7 +98,7 @@ describe('design links', () => {
   it('round-trips the gradient and both parts of the eyes', () => {
     const state: GeneratorState = {
       ...INITIAL_STATE,
-      url: { url: 'example.com' },
+      url: { ...INITIAL_STATE.url, url: 'example.com' },
       design: {
         ...DEFAULT_DESIGN,
         preset: null,

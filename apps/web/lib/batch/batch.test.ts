@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { NO_UTM } from '../generator/utm.ts';
 import { contentOf, MAX_ROWS, planBatch, slug } from './batch.ts';
 import { detectSeparator, parseCsv } from './csv.ts';
 import { crc32, zip } from './zip.ts';
@@ -53,6 +54,42 @@ describe('planBatch', () => {
     expect(plan.rows).toHaveLength(MAX_ROWS);
     expect(plan.skipped).toBe(3);
     expect(plan.rows[0]?.name).toBe('code-0');
+  });
+
+  it('tags links from the utm columns, then from the tags of the whole batch', () => {
+    const tags = { ...NO_UTM, utmSource: 'table-tent', utmCampaign: 'summer' };
+    const payloads = (csv: string, all = NO_UTM) =>
+      planBatch(csv, all).rows.map((r) => (r.result.status === 'ready' ? r.result.payload : null));
+    const csv = 'url,UTM_Source,utm_campaign\na.com/1,flyer,spring\na.com/2,,\nHello,flyer,x\n';
+    expect(payloads(csv)).toEqual([
+      'https://a.com/1?utm_source=flyer&utm_medium=qr&utm_campaign=spring',
+      'https://a.com/2',
+      'Hello',
+    ]);
+    expect(payloads(csv, tags)).toEqual([
+      'https://a.com/1?utm_source=flyer&utm_medium=qr&utm_campaign=spring',
+      'https://a.com/2?utm_source=table-tent&utm_medium=qr&utm_campaign=summer',
+      'Hello',
+    ]);
+    // File names and captions come from the link itself, not from its tags.
+    expect(planBatch('a.com/1', tags).rows[0]?.name).toBe('a-com-1');
+  });
+
+  it('makes product codes from a gtin column', () => {
+    const plan = planBatch(
+      'name,GTIN,lot,expiry,url\nJam,9520123456788,A1,2027-03-31,\n,9520123456789,,,\nSite,,,,a.com\nNone,,,,\n',
+    );
+    expect(plan.header).toBe(true);
+    expect(plan.rows.map((r) => r.name)).toEqual(['jam', '9520123456789', 'site', 'none']);
+    expect(plan.rows[0]?.result).toMatchObject({
+      status: 'ready',
+      payload: 'https://id.gs1.org/01/09520123456788/10/A1?17=270331',
+    });
+    expect(plan.rows[1]?.result).toMatchObject({ status: 'error', code: 'INVALID_GTIN' });
+    expect(plan.rows[2]?.result).toMatchObject({ status: 'ready', payload: 'https://a.com' });
+    expect(plan.rows[3]?.result).toMatchObject({ status: 'blank' });
+    // A column of numbers without a header stays what it is: text.
+    expect(planBatch('9520123456788').rows[0]?.result).toMatchObject({ payload: '9520123456788' });
   });
 
   it('turns links into link codes and the rest into text', () => {

@@ -2,11 +2,12 @@
 
 import {
   encodeMatrix,
-  PNG_SIZES,
-  type PngSize,
+  fileExtension,
   PRESETS,
+  type RasterFormat,
   renderSvg,
-  svgToPng,
+  svgToImage,
+  UnsupportedImageError,
 } from '@qrevermore/qr';
 import { AlertTriangle, FileUp, Loader2, PackageOpen } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -25,11 +26,16 @@ import {
 import { saveFile } from '@/lib/generator/download.ts';
 import { loadStyles } from '@/lib/generator/styles.ts';
 import { captionOf } from '@/lib/generator/subject.ts';
+import { NO_UTM, type UtmTags } from '@/lib/generator/utm.ts';
 
+import { ImageSizeField } from '../generator/ImageSizeField.tsx';
 import { ChoiceGroup } from '../generator/customize/ChoiceGroup.tsx';
 import { Field, inputClass } from '../generator/forms/Field.tsx';
+import { UtmSection } from '../generator/forms/UtmSection.tsx';
 
-type Format = 'png' | 'svg' | 'pdf';
+type Format = RasterFormat | 'svg' | 'pdf';
+
+const isRaster = (format: Format): format is RasterFormat => format !== 'svg' && format !== 'pdf';
 
 const EXAMPLE = `name,url,caption
 Table 1,https://qrevermore.com/?table=1,Table 1
@@ -58,14 +64,16 @@ export function BatchTool() {
   const [text, setText] = useState('');
   const [style, setStyle] = useState<string>(PRESETS[0]?.id ?? 'soft');
   const [format, setFormat] = useState<Format>('png');
-  const [pngSize, setPngSize] = useState<PngSize>(1024);
+  const [pngSize, setPngSize] = useState(1024);
   const [caption, setCaption] = useState(false);
   const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);
+  const [error, setError] = useState<string | null>(null);
   const [fileError, setFileError] = useState<string | null>(null);
   // Saved styles live in this browser: read them once the page runs there.
   const saved = useSyncExternalStore(noSubscribe, loadStylesOnce, () => EMPTY);
 
-  const plan = useMemo(() => planBatch(text), [text]);
+  const [utm, setUtm] = useState<UtmTags>(NO_UTM);
+  const plan = useMemo(() => planBatch(text, utm), [text, utm]);
   const ready = useMemo(() => plan.rows.filter((row) => row.result.status === 'ready'), [plan]);
   const errors = plan.rows.filter((row) => row.result.status === 'error');
 
@@ -113,10 +121,10 @@ export function BatchTool() {
     const rows = ready;
     if (!rows.length) return;
     setProgress({ done: 0, total: rows.length });
+    setError(null);
     const look: Design = caption
       ? { ...design, caption: design.caption ?? { text: '' } }
       : { ...design, caption: null };
-    const print = format === 'pdf' ? await import('@qrevermore/qr/print') : null;
     const encoder = new TextEncoder();
     const entries: ZipEntry[] = [];
     try {
@@ -132,13 +140,15 @@ export function BatchTool() {
         let data: Uint8Array;
         if (format === 'svg') {
           data = encoder.encode(renderSvg(matrix, options));
-        } else if (print) {
+        } else if (format === 'pdf') {
+          const print = await import('@qrevermore/qr/print');
           data = await print.renderPdf(matrix, options);
         } else {
-          const blob = await svgToPng(renderSvg(matrix, { ...options, size: pngSize }), pngSize);
+          const svg = renderSvg(matrix, { ...options, size: pngSize });
+          const blob = await svgToImage(svg, pngSize, format);
           data = new Uint8Array(await blob.arrayBuffer());
         }
-        entries.push({ name: `${row.name}.${format}`, data });
+        entries.push({ name: `${row.name}.${fileExtension(format)}`, data });
         if (index % 5 === 4) {
           setProgress({ done: index + 1, total: rows.length });
           await pause();
@@ -149,6 +159,12 @@ export function BatchTool() {
         `qrevermore-batch-${entries.length}.zip`,
       );
       track({ name: 'batch_downloaded', props: { count: entries.length, format } });
+    } catch (cause) {
+      setError(
+        cause instanceof UnsupportedImageError
+          ? t('generator.download.unsupported')
+          : t('generator.download.error'),
+      );
     } finally {
       setProgress(null);
     }
@@ -202,6 +218,8 @@ export function BatchTool() {
         )}
       </div>
 
+      <UtmSection values={utm} onChange={(patch) => setUtm((tags) => ({ ...tags, ...patch }))} />
+
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label={t('batch.tool.style')}>
           {({ id: selectId }) => (
@@ -230,33 +248,16 @@ export function BatchTool() {
             </select>
           )}
         </Field>
-        {format === 'png' && (
-          <Field label={t('generator.customize.advanced.pngSize')}>
-            {({ id: selectId }) => (
-              <select
-                id={selectId}
-                value={pngSize}
-                onChange={(event) => setPngSize(Number(event.target.value) as PngSize)}
-                className={inputClass}
-              >
-                {PNG_SIZES.map((size) => (
-                  <option key={size} value={size}>
-                    {t('generator.customize.advanced.pngSizeValue', { size })}
-                  </option>
-                ))}
-              </select>
-            )}
-          </Field>
-        )}
+        {isRaster(format) && <ImageSizeField value={pngSize} onChange={setPngSize} />}
       </div>
       <ChoiceGroup<Format>
         legend={t('batch.tool.format')}
         name={`${id}-format`}
         value={format}
         onChange={setFormat}
-        options={(['png', 'svg', 'pdf'] as const).map((value) => ({
+        options={(['png', 'jpeg', 'webp', 'svg', 'pdf'] as const).map((value) => ({
           value,
-          label: value.toUpperCase(),
+          label: value === 'webp' ? 'WebP' : value.toUpperCase(),
         }))}
       />
       <label className="inline-flex min-h-11 cursor-pointer items-center gap-3 self-start text-sm font-medium">
@@ -335,6 +336,14 @@ export function BatchTool() {
             ? t('batch.tool.progress', { done: progress.done, total: progress.total })
             : t('batch.tool.download', { count: ready.length })}
         </button>
+        {error && (
+          <p
+            role="alert"
+            className="text-center text-sm font-medium text-red-700 dark:text-red-300"
+          >
+            {error}
+          </p>
+        )}
         <p className="text-center text-xs text-zinc-600 dark:text-zinc-400">
           {t('batch.tool.local')}
         </p>

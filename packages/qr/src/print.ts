@@ -1,7 +1,10 @@
 import type { QrMatrix } from './encode.ts';
+import { helveticaWidth } from './helvetica.ts';
 import { parsePath, type Segment } from './path.ts';
 import {
+  clampQuietZone,
   drawQr,
+  fontFamilyOf,
   FRAME_FONT,
   type Paint,
   type Scene,
@@ -16,6 +19,12 @@ export interface RasterImage {
   rgba: Uint8Array | Uint8ClampedArray;
 }
 
+/** The font of a text drawn as an image: the page's own (bold) unless it must be Helvetica. */
+export interface TextFont {
+  family: string;
+  weight: 400 | 700;
+}
+
 /**
  * What the print writers need from the platform. The default works in the browser (canvas and
  * CompressionStream, nothing leaves the device); tests pass their own.
@@ -24,10 +33,10 @@ export interface PrintEnv {
   /** Decodes a logo data URL into pixels. */
   decodeImage: (src: string) => Promise<RasterImage>;
   /**
-   * Draws one line of bold text `pixels` high (opaque where the text is), for scripts the
-   * printers' built-in font lacks (Arabic, emoji…).
+   * Draws one line of text `pixels` high (opaque where the text is), centered with half an em on
+   * each side, for scripts the printers' built-in font lacks (Arabic, emoji…).
    */
-  rasterizeText: (text: string, pixels: number) => Promise<RasterImage>;
+  rasterizeText: (text: string, pixels: number, font: TextFont) => Promise<RasterImage>;
   /** zlib compression (PDF and PostScript FlateDecode). */
   deflate: (data: Uint8Array) => Promise<Uint8Array>;
 }
@@ -45,38 +54,6 @@ const TEXT_PIXELS = 240;
 
 /** Characters the printers' built-in Helvetica can show (Latin-1). */
 const LATIN1 = /^[\u0020-\u007e\u00a0-\u00ff]*$/;
-
-/**
- * Advance widths of Helvetica-Bold (Adobe's AFM, 1/1000 em) for U+0020–U+007E and U+00A0–U+00FF:
- * the PDF centers frame text itself, the same way on every device.
- */
-const HELVETICA_BOLD_ASCII = [
-  278, 333, 474, 556, 556, 889, 722, 238, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556,
-  556, 556, 556, 556, 556, 556, 556, 333, 333, 584, 584, 584, 611, 975, 722, 722, 722, 722, 667,
-  611, 778, 722, 278, 556, 722, 611, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667,
-  667, 611, 333, 278, 333, 584, 556, 333, 556, 611, 556, 611, 556, 333, 611, 611, 278, 278, 556,
-  278, 889, 611, 611, 611, 611, 389, 556, 333, 611, 556, 778, 556, 556, 500, 389, 280, 389, 584,
-];
-const HELVETICA_BOLD_LATIN1 = [
-  278, 333, 556, 556, 556, 556, 280, 556, 333, 737, 370, 556, 584, 333, 737, 333, 400, 584, 333,
-  333, 333, 611, 556, 278, 333, 333, 365, 556, 834, 834, 834, 611, 722, 722, 722, 722, 722, 722,
-  1000, 722, 667, 667, 667, 667, 278, 278, 278, 278, 722, 722, 778, 778, 778, 778, 778, 584, 778,
-  722, 722, 722, 722, 667, 667, 611, 556, 556, 556, 556, 556, 556, 889, 556, 556, 556, 556, 556,
-  278, 278, 278, 278, 611, 611, 611, 611, 611, 611, 611, 584, 611, 611, 611, 611, 611, 556, 611,
-  556,
-];
-
-/** Width of a Latin-1 text in Helvetica-Bold, in em. */
-export function helveticaBoldWidth(text: string): number {
-  let width = 0;
-  for (const char of text) {
-    const code = char.charCodeAt(0);
-    width +=
-      (code >= 0xa0 ? HELVETICA_BOLD_LATIN1[code - 0xa0] : HELVETICA_BOLD_ASCII[code - 0x20]) ??
-      556;
-  }
-  return width / 1000;
-}
 
 /** Rounds to 4 decimals, short and exact enough for print coordinates. */
 const f = (value: number): string => {
@@ -177,7 +154,10 @@ async function rasterText(
   item: Extract<SceneItem, { kind: 'text' }>,
   env: PrintEnv,
 ): Promise<PlacedText | null> {
-  const image = await env.rasterizeText(item.text, TEXT_PIXELS);
+  const image = await env.rasterizeText(item.text, TEXT_PIXELS, {
+    family: fontFamilyOf(item),
+    weight: item.weight ?? 700,
+  });
   const box = inkBox(image);
   if (!box) return null;
   const width = box.maxX - box.minX + 1;
@@ -189,15 +169,80 @@ async function rasterText(
   }
   // The image is TEXT_PIXELS for one em; the ink keeps its place around the line's middle.
   const unit = item.size / TEXT_PIXELS;
+  // Half the advance width of the text: the image has half an em on each side of it.
+  const half = ((image.width - TEXT_PIXELS) / 2) * unit;
+  const center = item.x + (item.align === 'start' ? half : item.align === 'end' ? -half : 0);
   return {
     bits: stencil(cropped),
     width,
     height,
-    x: item.x + (box.minX - image.width / 2) * unit,
+    x: center + (box.minX - image.width / 2) * unit,
     y: item.y + (box.minY - image.height / 2) * unit,
     w: width * unit,
     h: height * unit,
   };
+}
+
+/**
+ * The text of other scripts bent along its circle, pixel by pixel: placing their letters one by one
+ * would break the joined ones.
+ */
+async function rasterArc(
+  item: Extract<SceneItem, { kind: 'arc' }>,
+  env: PrintEnv,
+): Promise<PlacedText | null> {
+  const image = await env.rasterizeText(item.text, TEXT_PIXELS, {
+    family: FRAME_FONT,
+    weight: 700,
+  });
+  const side = item.top ? -1 : 1;
+  const unit = item.size / TEXT_PIXELS;
+  // The circle through the middle of the letters, and what the bent line covers of it.
+  const middle = item.r - side * BASELINE * item.size;
+  const outer = middle + item.size;
+  const angle = Math.min(Math.PI, (image.width * unit) / 2 / middle);
+  const halfWidth = outer * Math.sin(Math.min(angle, Math.PI / 2));
+  const near = Math.cos(angle) * (angle > Math.PI / 2 ? outer : middle - item.size);
+  // Half the pixels of a straight line each way: still far finer than what is printed.
+  const step = unit * 2;
+  const width = Math.ceil((2 * halfWidth) / step);
+  const height = Math.ceil((outer - near) / step);
+  const rgba = new Uint8Array(width * height * 4);
+  for (let y = 0; y < height; y++) {
+    // Distance from the center towards the text: down at the bottom, up at the top.
+    const away = item.top ? outer - (y + 0.5) * step : near + (y + 0.5) * step;
+    for (let x = 0; x < width; x++) {
+      const across = (x + 0.5) * step - halfWidth;
+      const sx = Math.floor(image.width / 2 + (Math.atan2(across, away) * middle) / unit);
+      const sy = Math.floor(image.height / 2 + (side * (Math.hypot(across, away) - middle)) / unit);
+      if (sx < 0 || sy < 0 || sx >= image.width || sy >= image.height) continue;
+      rgba[(y * width + x) * 4 + 3] = image.rgba[(sy * image.width + sx) * 4 + 3] as number;
+    }
+  }
+  return {
+    bits: stencil({ width, height, rgba }),
+    width,
+    height,
+    x: item.cx - halfWidth,
+    y: item.top ? item.cy - outer : item.cy + near,
+    w: width * step,
+    h: height * step,
+  };
+}
+
+/** Each letter of a line along a circle, with the matrix that places it (y pointing down). */
+function arcLetters(item: Extract<SceneItem, { kind: 'arc' }>) {
+  const side = item.top ? -1 : 1;
+  let at = (-helveticaWidth(item.text, true) * item.size) / 2;
+  return [...item.text].map((letter) => {
+    const advance = helveticaWidth(letter, true) * item.size;
+    const angle = (at + advance / 2) / item.r;
+    at += advance;
+    const [cos, sin] = [Math.cos(angle), Math.sin(angle)];
+    const x = item.cx + item.r * sin - (cos * advance) / 2;
+    const y = item.cy + side * (item.r * cos + (sin * advance) / 2);
+    return { letter, matrix: [cos, -side * sin, -side * sin, -cos, x, y].map(f).join(' ') };
+  });
 }
 
 /** Prepares what both writers need: the scene, the logo pixels and the text images. */
@@ -211,6 +256,8 @@ async function prepare(scene: Scene, pageWidth: number | undefined, env: PrintEn
         images.set(item.src, await env.decodeImage(item.src));
       if (item.kind === 'text' && !LATIN1.test(item.text))
         texts.set(item, await rasterText(item, env));
+      if (item.kind === 'arc' && !LATIN1.test(item.text))
+        texts.set(item, await rasterArc(item, env));
     }
   };
   await visit(scene.items);
@@ -218,6 +265,15 @@ async function prepare(scene: Scene, pageWidth: number | undefined, env: PrintEn
   const scale = width / scene.width;
   return { scene, images, texts, width, height: scene.height * scale, scale };
 }
+
+/** A Swiss QR Code is always printed 46 mm wide, margin not included. */
+const SWISS_CODE_PT = (46 * 72) / 25.4;
+
+const pageWidth = (matrix: QrMatrix, { width, emblem, quietZone }: PrintOptions) =>
+  width ??
+  (emblem === 'swiss-cross'
+    ? (SWISS_CODE_PT * (matrix.size + 2 * clampQuietZone(quietZone))) / matrix.size
+    : undefined);
 
 /** Distance from the middle of the em to the baseline, for Helvetica's capitals. */
 const BASELINE = 0.35;
@@ -266,7 +322,12 @@ export function renderPdf(
   options: PrintOptions = {},
   env: PrintEnv = browserPrintEnv(),
 ): Promise<Uint8Array> {
-  return renderScenePdf(drawQr(matrix, options), options.width, options.label ?? 'QR code', env);
+  return renderScenePdf(
+    drawQr(matrix, options),
+    pageWidth(matrix, options),
+    options.label ?? 'QR code',
+    env,
+  );
 }
 
 /**
@@ -322,7 +383,7 @@ export async function renderScenePdf(
     xobjects.push(`/${name} ${id} 0 R`);
     imageNames.set(src, name);
   }
-  let usesFont = false;
+  const fonts = new Set<'F1' | 'F2'>();
 
   const draw = async (items: SceneItem[]): Promise<string[]> => {
     const ops: string[] = [];
@@ -348,13 +409,25 @@ export async function renderScenePdf(
             `q ${f(item.width)} 0 0 ${f(-item.height)} ${f(item.x)} ${f(item.y + item.height)} cm /${imageNames.get(item.src)} Do Q`,
           );
           break;
+        case 'arc':
         case 'text': {
-          if (LATIN1.test(item.text)) {
-            usesFont = true;
-            const x = item.x - (helveticaBoldWidth(item.text) * item.size) / 2;
+          if (item.kind === 'arc' && LATIN1.test(item.text)) {
+            fonts.add('F1');
+            const letters = arcLetters(item).map(
+              ({ letter, matrix }) => `${matrix} Tm ${pdfString(letter)} Tj`,
+            );
+            ops.push(`BT ${rgbText(item.fill)} rg /F1 ${f(item.size)} Tf ${letters.join('\n')} ET`);
+            break;
+          }
+          if (item.kind === 'text' && LATIN1.test(item.text)) {
+            const bold = item.weight !== 400;
+            fonts.add(bold ? 'F1' : 'F2');
+            const advance = helveticaWidth(item.text, bold) * item.size;
+            const x =
+              item.x - (item.align === 'start' ? 0 : item.align === 'end' ? advance : advance / 2);
             const y = item.y + BASELINE * item.size;
             ops.push(
-              `BT ${rgbText(item.fill)} rg /F1 ${f(item.size)} Tf 1 0 0 -1 ${f(x)} ${f(y)} Tm ${pdfString(item.text)} Tj ET`,
+              `BT ${rgbText(item.fill)} rg /${bold ? 'F1' : 'F2'} ${f(item.size)} Tf 1 0 0 -1 ${f(x)} ${f(y)} Tm ${pdfString(item.text)} Tj ET`,
             );
             break;
           }
@@ -394,8 +467,13 @@ export async function renderScenePdf(
   ].join('\n');
 
   const resources = [
-    usesFont
-      ? '/Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >> >>'
+    fonts.size
+      ? `/Font << ${[...fonts]
+          .map(
+            (name) =>
+              `/${name} << /Type /Font /Subtype /Type1 /BaseFont /Helvetica${name === 'F1' ? '-Bold' : ''} /Encoding /WinAnsiEncoding >>`,
+          )
+          .join(' ')} >>`
       : '',
     xobjects.length ? `/XObject << ${xobjects.join(' ')} >>` : '',
     shadings.length ? `/Shading << ${shadings.join(' ')} >>` : '',
@@ -512,7 +590,7 @@ export async function renderEps(
 ): Promise<Uint8Array> {
   const { scene, images, texts, width, height, scale } = await prepare(
     drawQr(matrix, options),
-    options.width,
+    pageWidth(matrix, options),
     env,
   );
   const background = options.background === null ? '#ffffff' : (options.background ?? '#ffffff');
@@ -560,8 +638,20 @@ export async function renderEps(
           );
           break;
         }
+        case 'arc':
         case 'text': {
-          if (LATIN1.test(item.text)) {
+          if (item.kind === 'arc' && LATIN1.test(item.text)) {
+            usesFont = true;
+            ops.push(
+              `/QRFont findfont ${f(item.size)} scalefont setfont ${rgbText(item.fill)} setrgbcolor`,
+              ...arcLetters(item).map(
+                ({ letter, matrix }) =>
+                  `gsave [${matrix}] concat 0 0 moveto ${psString(letter)} show grestore`,
+              ),
+            );
+            break;
+          }
+          if (item.kind === 'text' && LATIN1.test(item.text)) {
             usesFont = true;
             ops.push(
               [
@@ -657,8 +747,8 @@ export function browserPrintEnv(): PrintEnv {
       context.drawImage(image, 0, 0, width, height);
       return { width, height, rgba: context.getImageData(0, 0, width, height).data };
     },
-    async rasterizeText(text, pixels) {
-      const font = `700 ${pixels}px ${FRAME_FONT}`;
+    async rasterizeText(text, pixels, { family, weight }) {
+      const font = `${weight} ${pixels}px ${family}`;
       await document.fonts?.load(font, text).catch(() => undefined);
       const { element, context } = canvas();
       context.font = font;

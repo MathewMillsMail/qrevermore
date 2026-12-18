@@ -28,7 +28,7 @@ export function ChoiceGroup<T extends string>({
   return (
     <fieldset>
       <legend className={hideLegend ? 'sr-only' : 'mb-2 text-sm font-medium'}>{legend}</legend>
-      <div className={tiles ? 'grid grid-cols-4 gap-2' : 'flex flex-wrap gap-2'}>
+      <div className={tiles ? 'grid grid-cols-4 gap-2 sm:grid-cols-8' : 'flex flex-wrap gap-2'}>
         {options.map((option) => (
           <label key={option.value} className="relative">
             <input

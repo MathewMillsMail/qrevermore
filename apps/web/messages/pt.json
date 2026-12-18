@@ -8,7 +8,31 @@
   },
   "header": {
     "home": "Início do {name}",
-    "reader": "Leitor de QR code"
+    "nav": "Navegação principal",
+    "links": {
+      "generator": "Gerador",
+      "batch": "Em massa",
+      "reader": "Leitor",
+      "guides": "Guias",
+      "faq": "Perguntas"
+    },
+    "menu": "Menu",
+    "closeMenu": "Fechar o menu"
+  },
+  "install": {
+    "button": "Instalar o aplicativo",
+    "short": "Instalar",
+    "ios": "No iPhone ou iPad: toque em Compartilhar e depois em “Adicionar à Tela de Início”.",
+    "shortcuts": {
+      "wifi": "Código de Wi-Fi",
+      "link": "Código para um link",
+      "reader": "Ler um QR Code",
+      "batch": "Códigos em massa"
+    },
+    "screenshots": {
+      "phone": "O gerador no celular",
+      "desktop": "O gerador no computador"
+    }
   },
   "language": {
     "label": "Idioma: {language}. Mudar de idioma",
@@ -33,7 +57,10 @@
     "guides": "Guias",
     "cookies": "Configurar cookies",
     "reader": "Leitor de QR code",
-    "batch": "Geração em massa"
+    "batch": "Geração em massa",
+    "toolsTitle": "Ferramentas",
+    "typesTitle": "Tipos de QR code",
+    "generator": "Gerador de QR code"
   },
   "home": {
     "hero": {
@@ -41,11 +68,23 @@
       "subtitle": "Crie um código QR para um link, uma rede Wi-Fi, um contato ou um texto. Fica pronto enquanto você digita.",
       "free": "Grátis · Sem cadastro · Sem marca d’água · Seus dados ficam no seu dispositivo"
     },
+    "trust": {
+      "label": "Por que confiar",
+      "free": "Grátis e sem limite",
+      "account": "Sem conta",
+      "offline": "Funciona offline",
+      "source": "Código aberto"
+    },
+    "gallery": {
+      "title": "Comece com um modelo",
+      "intro": "Escolha um: ele abre no gerador com suas cores, formas e chamada para ação. Depois, adicione seu conteúdo.",
+      "use": "Usar o modelo “{name}”"
+    },
     "how": {
       "title": "Como funciona?",
       "step1": "Escolha o que o código abre: um link, uma rede Wi-Fi, um cartão de contato ou um texto.",
       "step2": "Preencha o formulário: a prévia é atualizada enquanto você digita.",
-      "step3": "Baixe em PNG, SVG, PDF ou EPS e depois imprima ou compartilhe onde quiser."
+      "step3": "Baixe em PNG, JPEG, SVG, PDF ou EPS e depois imprima ou compartilhe onde quiser."
     },
     "faq": {
       "title": "Perguntas frequentes",
@@ -56,14 +95,26 @@
       "q3": "É grátis mesmo?",
       "a3": "Sim: grátis, sem cadastro, sem marca d’água, sem anúncios e sem limites, inclusive para uso comercial.",
       "q4": "Qual formato: PNG, SVG, PDF ou EPS?",
-      "a4": "O PNG funciona em qualquer lugar, na tela e na maioria das impressões. SVG, PDF e EPS são arquivos vetoriais que ficam nítidos em qualquer tamanho, com suas cores, degradê, logo e moldura: ideais para gráficas e grandes formatos."
+      "a4": "O PNG funciona em qualquer lugar, na tela e na maioria das impressões. SVG, PDF e EPS são arquivos vetoriais que ficam nítidos em qualquer tamanho, com suas cores, degradê, logo e moldura: ideais para gráficas e grandes formatos. JPEG e WebP servem para os sites e aplicativos que pedem esses formatos."
     },
-    "why": {
-      "title": "Por que criar seu código QR com o QRevermore?",
-      "free": "Grátis de verdade: sem cadastro, sem marca d’água, sem anúncios, em PNG, SVG, PDF e EPS em qualquer tamanho.",
-      "forever": "Códigos estáticos que nunca expiram: sem redirecionamento, sem teste que desliga seus códigos impressos.",
-      "private": "Privado por concepção: seus links, senhas de Wi-Fi e contatos nunca saem do seu dispositivo.",
-      "checked": "Verificado antes do download: cada código é lido de novo, com correção em um clique se um design puder não ser lido."
+    "compare": {
+      "title": "Código estático ou código de teste?",
+      "intro": "Muitos geradores “grátis” dão um código que passa pelos servidores deles e pode parar depois do teste. Veja a diferença.",
+      "criterion": "O que comparar",
+      "ours": "Código estático, feito aqui",
+      "trial": "Código de teste típico",
+      "expiresLabel": "Ele expira?",
+      "expiresOurs": "Nunca: o conteúdo está no próprio código",
+      "expiresTrial": "Muitas vezes, quando o teste acaba",
+      "accountLabel": "Precisa de conta?",
+      "accountOurs": "Não",
+      "accountTrial": "Geralmente, sim",
+      "watermarkLabel": "Tem marca d’água?",
+      "watermarkOurs": "Nenhuma",
+      "watermarkTrial": "Às vezes, até você pagar",
+      "dataLabel": "Para onde vão seus dados?",
+      "dataOurs": "Para lugar nenhum: ficam no seu dispositivo",
+      "dataTrial": "Para os servidores do serviço"
     },
     "tools": {
       "title": "Mais ferramentas grátis",
@@ -76,6 +127,15 @@
   "generator": {
     "label": "Gerador de códigos QR",
     "typesLabel": "O que o código deve abrir?",
+    "moreTypes": "Mais tipos",
+    "typeGroups": {
+      "basics": "Básicos",
+      "messages": "Mensagens",
+      "places": "Locais e eventos",
+      "social": "Redes sociais",
+      "payments": "Pagamentos",
+      "products": "Produtos"
+    },
     "types": {
       "url": "Link",
       "text": "Texto",
@@ -89,12 +149,40 @@
       "event": "Evento",
       "social": "Redes sociais",
       "review": "Avaliação Google",
-      "sepa": "Pagamento SEPA"
+      "sepa": "Pagamento SEPA",
+      "swiss-qr-bill": "QR-fatura suíça",
+      "pix": "Pix",
+      "upi": "UPI (Índia)",
+      "gs1-digital-link": "Produto (GS1)"
     },
     "url": {
       "label": "Site ou link",
       "placeholder": "exemplo.com.br/cardapio",
       "hint": "Se você não colocar https://, nós adicionamos."
+    },
+    "utm": {
+      "title": "Acompanhe os scans nas suas estatísticas",
+      "help": "Etiquetas são adicionadas ao link: cada scan aparece como uma visita nas suas próprias estatísticas (Google Analytics, Matomo, Plausible…). O código continua estático e nada passa pelo QRevermore.",
+      "presetsLabel": "Onde o código vai ficar?",
+      "presets": {
+        "poster": "Cartaz",
+        "flyer": "Panfleto",
+        "businessCard": "Cartão de visita",
+        "packaging": "Embalagem",
+        "tableTent": "Display de mesa",
+        "event": "Evento"
+      },
+      "source": "Origem (utm_source)",
+      "sourceHint": "O lugar onde ele é escaneado.",
+      "medium": "Mídia (utm_medium)",
+      "mediumHint": "“qr” se você deixar vazio.",
+      "campaign": "Campanha (utm_campaign)",
+      "campaignHint": "Um nome fácil de reconhecer nos seus relatórios. Escreva sempre do mesmo jeito.",
+      "term": "Termo (utm_term), opcional",
+      "content": "Conteúdo (utm_content), opcional",
+      "result": "Link no código",
+      "copy": "Copiar o link",
+      "copied": "Link copiado"
     },
     "text": {
       "label": "Seu texto",
@@ -145,12 +233,26 @@
       "MISSING_PAYEE": "Digite o nome do beneficiário.",
       "INVALID_IBAN": "Este IBAN não é válido. Confira com os dados do seu banco.",
       "INVALID_BIC": "Um BIC tem 8 ou 11 letras e algarismos, como BCOMPTPL.",
-      "INVALID_AMOUNT": "Digite um valor em euros, como 25,00.",
+      "INVALID_AMOUNT": "Digite um valor, como 25,00.",
       "INVALID_PLACE_ID": "Cole um ID de local (começa com ChIJ…) ou o link de avaliações do seu Perfil da Empresa no Google.",
-      "INVALID_HANDLE": "Digite um nome de usuário sem espaços ou um link para o perfil nesta rede."
+      "INVALID_HANDLE": "Digite um nome de usuário sem espaços ou um link para o perfil nesta rede.",
+      "NOT_SWISS_IBAN": "Uma QR-fatura só aceita IBAN da Suíça (CH) e de Liechtenstein (LI).",
+      "QR_IBAN_CHF_ONLY": "Um QR-IBAN só aceita francos suíços. Escolha CHF ou use o seu IBAN normal.",
+      "INVALID_QR_REFERENCE": "Com um QR-IBAN, digite a referência QR de 27 dígitos do seu banco ou programa de faturamento. O último dígito é verificado.",
+      "INVALID_RF_REFERENCE": "Digite uma referência de credor que comece com RF, ou deixe vazio. As referências QR só funcionam com um QR-IBAN.",
+      "INCOMPLETE_ADDRESS": "O nome, o código postal e a cidade são obrigatórios.",
+      "INVALID_COUNTRY": "Digite o país com duas letras, como CH, LI ou DE.",
+      "LATIN_ONLY": "Aqui só funcionam letras latinas, sem emoji.",
+      "INVALID_PIX_KEY": "Esta chave Pix não é válida. Confira cada caractere ou escolha outro tipo de chave.",
+      "MISSING_CITY": "Digite a cidade de quem recebe.",
+      "INVALID_TXID": "Use até 25 letras e números, sem espaços nem acentos.",
+      "INVALID_UPI_ID": "Digite um ID UPI, como nome@banco.",
+      "INVALID_GTIN": "Este GTIN não é válido. Ele tem 8, 12, 13 ou 14 dígitos, e o último é um dígito verificador.",
+      "INVALID_GS1_VALUE": "Use até 20 letras, números ou sinais simples, sem espaços nem acentos.",
+      "INVALID_EXPIRY": "Digite uma data real, como 2027-03-31."
     },
     "preview": {
-      "blank": "Seu código QR aparece aqui enquanto você digita.",
+      "blank": "Este é um exemplo. Preencha o formulário para criar o seu.",
       "static": "Código estático: funciona para sempre, mesmo offline.",
       "size": "{size} × {size} módulos",
       "label": {
@@ -166,8 +268,14 @@
         "event": "Código QR do evento {value}",
         "social": "QR code do perfil {value}",
         "review": "QR code para avaliar o seu local no {value}",
-        "sepa": "QR code para pagar {value} por transferência SEPA"
-      }
+        "sepa": "QR code para pagar {value} por transferência SEPA",
+        "swiss-qr-bill": "QR-fatura suíça para pagar {value}",
+        "pix": "QR code para pagar {value} com Pix",
+        "upi": "QR code para pagar {value} com UPI",
+        "gs1-digital-link": "QR code do produto {value}"
+      },
+      "example": "Exemplo",
+      "exampleAlt": "QR code de exemplo"
     },
     "download": {
       "png": "Baixar PNG",
@@ -177,7 +285,19 @@
       "more": "Outros formatos",
       "done": "Baixado",
       "error": "O download falhou. Tente de novo.",
-      "local": "Feito no seu dispositivo: nada é enviado."
+      "local": "Feito no seu dispositivo: nada é enviado.",
+      "jpeg": "Baixar JPEG",
+      "webp": "Baixar WebP",
+      "unsupported": "Este navegador não consegue criar arquivos WebP. Escolha PNG ou JPEG.",
+      "unread": "Salvo, mas o código da imagem não pôde ser lido de volta. Escolha um tamanho maior.",
+      "jpegWhite": "JPEG não tem transparência: o fundo ficará branco."
+    },
+    "imageSize": {
+      "label": "Tamanho da imagem (PNG, JPEG, WebP)",
+      "value": "{size} px",
+      "custom": "Personalizado…",
+      "width": "Largura em pixels",
+      "range": "De {min} a {max} px."
     },
     "customize": {
       "title": "Personalizar",
@@ -279,13 +399,14 @@
         "ecH": "H · 30 % (ideal com logo)",
         "ecHint": "Mais correção ajuda o código a resistir a danos ou a um logo, mas acrescenta pontos.",
         "quietZone": "Margem",
-        "quietZoneValue": "{count} módulos",
-        "pngSize": "Tamanho do PNG",
-        "pngSizeValue": "{size} × {size} px"
+        "quietZoneValue": "{count} módulos"
       },
       "frame": {
         "title": "Moldura",
         "enable": "Adicionar uma moldura com uma chamada para ação",
+        "shape": "Forma",
+        "card": "Retângulo",
+        "round": "Redondo",
         "suggestions": "Chamada para ação",
         "custom": "Seu próprio texto",
         "text": "Texto da moldura",
@@ -330,7 +451,8 @@
         "enable": "Mostrar uma linha de texto sob o código",
         "text": "Texto",
         "hint": "Se ficar vazio, mostra o que o código abre, para quem não consegue escanear."
-      }
+      },
+      "fixed": "O padrão define a aparência deste código: preto no branco, 46 mm de largura, com a cruz suíça no centro. Logo, cores e moldura ficam desativados porque os bancos os recusam."
     },
     "scan": {
       "ok": "Verificado: ele lê.",
@@ -409,6 +531,74 @@
       "reference": "Referência ou mensagem (opcional)",
       "referenceHint": "Uma referência de credor RF, ou até 140 caracteres para o extrato de quem paga."
     },
+    "swissBill": {
+      "iban": "IBAN ou QR-IBAN",
+      "ibanHint": "A conta que recebe o dinheiro: CH ou LI.",
+      "creditor": "Quem recebe",
+      "name": "Nome ou empresa",
+      "building": "Número",
+      "countryHint": "Duas letras: CH, LI, DE…",
+      "currency": "Moeda",
+      "amount": "Valor (opcional)",
+      "amountHint": "Deixe vazio para quem paga escrever.",
+      "qrRef": "Referência QR",
+      "qrRefHint": "27 dígitos, obrigatória com um QR-IBAN.",
+      "rfRef": "Referência de credor (opcional)",
+      "rfRefHint": "Começa com RF. Deixe vazio se não usar nenhuma.",
+      "message": "Informações adicionais (opcional)",
+      "messageHint": "Até 140 caracteres para quem paga, como um número de fatura.",
+      "debtor": "Quem paga (opcional)",
+      "debtorHint": "Deixe vazio e a fatura terá um campo para preencher à mão.",
+      "part": {
+        "open": "Seção de pagamento e recibo (PDF)",
+        "title": "Seção de pagamento e recibo",
+        "about": "A parte de baixo de uma fatura suíça, 210 × 105 mm: o recibo à esquerda e a seção de pagamento com o código de 46 mm à direita.",
+        "lang": "Idioma da fatura",
+        "page": "Página",
+        "a4": "Folha A4, com a fatura embaixo",
+        "part": "Só a fatura, para juntar à sua",
+        "tip": "Imprima a 100 % em papel branco, perfurado se for paga no balcão dos correios.",
+        "prev": "Prévia da seção de pagamento"
+      }
+    },
+    "pix": {
+      "keyType": "Tipo de chave Pix",
+      "keyTypes": {
+        "phone": "Celular",
+        "email": "E-mail",
+        "document": "CPF ou CNPJ",
+        "random": "Chave aleatória"
+      },
+      "key": "Chave Pix",
+      "keyHint": "Quem escanear o código pode ler esta chave.",
+      "name": "Nome de quem recebe",
+      "nameHint": "Até 25 caracteres. O banco de quem paga mostra o nome registrado na chave.",
+      "city": "Cidade",
+      "amount": "Valor em reais (opcional)",
+      "amountHint": "Deixe vazio para quem paga digitar.",
+      "description": "Descrição (opcional)",
+      "descriptionHint": "Até {count} caracteres com esta chave. Os acentos são removidos.",
+      "txid": "Identificador da transação (opcional)",
+      "txidHint": "Letras e números, para achar o pagamento no extrato."
+    },
+    "upi": {
+      "id": "ID UPI",
+      "idHint": "É parecido com nome@banco. Fica no perfil do seu app UPI.",
+      "name": "Nome de quem recebe",
+      "amount": "Valor em rúpias (opcional)",
+      "amountHint": "Deixe vazio para quem paga digitar.",
+      "note": "Nota (opcional)"
+    },
+    "gs1": {
+      "gtin": "GTIN (o número abaixo do código de barras)",
+      "gtinHint": "8, 12, 13 ou 14 dígitos. Ele vem com a filiação à GS1: não podemos inventar um para você.",
+      "getGtin": "Obter um GTIN na GS1",
+      "lot": "Lote (opcional)",
+      "serial": "Número de série (opcional)",
+      "expiry": "Data de validade (opcional)",
+      "domain": "Seu domínio (opcional)",
+      "domainHint": "Deixe vazio para usar id.gs1.org, o endereço da GS1."
+    },
     "share": {
       "share": "Compartilhar",
       "shared": "Compartilhado",
@@ -418,6 +608,21 @@
       "linkCopied": "Link copiado",
       "linkNote": "O link guarda o conteúdo e o estilo, sem o logo nem a senha do Wi-Fi.",
       "error": "Não funcionou aqui. Baixe a imagem."
+    },
+    "nfc": {
+      "write": "Gravar em uma tag NFC",
+      "again": "Gravar outra tag",
+      "replace": "Substituir o conteúdo da tag",
+      "cancel": "Cancelar",
+      "waiting": "Encoste a tag na parte de trás do celular e não mova.",
+      "written": "Gravada. Qualquer pessoa ainda pode alterar esta tag: para bloquear, use um app de NFC.",
+      "errors": {
+        "taken": "Esta tag já tem conteúdo: nada foi alterado.",
+        "denied": "O acesso ao NFC foi recusado. Permita para este site no navegador e tente de novo.",
+        "off": "O NFC está desligado ou não está disponível. Ative nas configurações do celular.",
+        "lost": "A tag não foi gravada. Não mova a tag ou tente uma com mais memória.",
+        "failed": "A tag não foi gravada. Tente de novo ou use outra tag."
+      }
     },
     "history": {
       "title": "Seus códigos recentes",
@@ -451,13 +656,27 @@
         "wifi-card": "Cartão Wi-Fi",
         "table-tent": "Display de mesa",
         "business-card": "Cartão de visita",
-        "sheet": "Folha A4"
+        "sheet": "Folha A4",
+        "stickers": "Folha de adesivos"
       },
       "about": {
         "wifi-card": "Um cartão A6 para a geladeira ou a recepção, com o nome da rede e a senha sob o código.",
         "table-tent": "Uma folha A4 na horizontal: dobre ao meio e ela fica de pé na mesa, legível dos dois lados.",
         "business-card": "Um cartão de 85 × 55 mm com seu nome e seus dados ao lado do código, pronto para a gráfica.",
-        "sheet": "Uma página A4 cheia do mesmo código, com linhas tracejadas para recortar."
+        "sheet": "Uma página A4 cheia do mesmo código, com linhas tracejadas para recortar.",
+        "stickers": "O mesmo adesivo repetido em uma página, cada um com a sua linha de corte. Um redondo põe o código em um disco, com a sua chamada no anel."
+      },
+      "stickers": {
+        "shape": "Forma do adesivo",
+        "round": "Redondo",
+        "square": "Quadrado",
+        "size": "Tamanho do adesivo",
+        "paper": "Papel",
+        "papers": {
+          "a4": "A4",
+          "letter": "Carta (US Letter)"
+        },
+        "bleed": "Sangria: a cor passa 2 mm da linha de corte"
       }
     },
     "health": {
@@ -586,7 +805,10 @@
         "sms": "um SMS",
         "geo": "um local",
         "payment": "um pagamento SEPA",
-        "text": "texto"
+        "text": "texto",
+        "swissBill": "uma QR-fatura suíça",
+        "pix": "um pagamento Pix",
+        "upi": "um pagamento UPI"
       },
       "durability": {
         "dynamic": {
@@ -628,7 +850,7 @@
     "tool": {
       "label": "Gerador de QR codes em massa",
       "list": "Links ou CSV, um código por linha",
-      "hint": "Cole links ou texto, um por linha, ou um CSV com as colunas url, nome e legenda. Até {max} linhas.",
+      "hint": "Cole links ou texto, um por linha, ou um CSV com as colunas url, nome e legenda. Até {max} linhas. As colunas utm_source, utm_medium e utm_campaign etiquetam cada link. Uma coluna gtin (com lot, serial e expiry) cria códigos de produto GS1.",
       "file": "Abrir um arquivo CSV",
       "example": "Carregar um exemplo",
       "fileTooBig": "Este arquivo é grande demais: uma lista de links pesa bem menos de 2 MB.",

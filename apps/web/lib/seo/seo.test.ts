@@ -94,8 +94,13 @@ describe('hreflang and sitemap', () => {
       '/social',
       '/review',
       '/sepa',
+      '/swiss-qr-bill',
+      '/pix',
+      '/upi',
+      '/gs1-digital-link',
       '/qr-code-reader',
       '/batch',
+      '/faq',
       '/guides',
       '/guides/print-size',
       '/guides/colors',
@@ -104,6 +109,12 @@ describe('hreflang and sitemap', () => {
       '/guides/qr-code-not-working',
       '/guides/restaurant-menu-qr-code',
       '/guides/qr-code-with-logo',
+      '/guides/do-qr-codes-expire',
+      '/guides/track-qr-code-scans',
+      '/guides/pdf-qr-code',
+      '/guides/swiss-qr-bill',
+      '/guides/gs1-digital-link',
+      '/guides/qr-code-or-nfc-tag',
       '/contact',
       '/privacy',
       '/terms',
@@ -117,7 +128,7 @@ describe('hreflang and sitemap', () => {
       ar: 'http://localhost:3000/ar',
       'x-default': 'http://localhost:3000/',
     });
-    expect(entries).toHaveLength(28 * 6);
+    expect(entries).toHaveLength(39 * 6);
     for (const entry of entries) expect(entry.lastModified).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 });

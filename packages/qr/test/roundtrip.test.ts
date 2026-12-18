@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import {
   createQrSvg,
   DOT_STYLES,
+  drawQr,
   EYE_STYLES,
   type ErrorCorrection,
   MAX_LOGO_SIZE,
@@ -93,6 +94,38 @@ const CONTENTS: Record<string, QrContent> = {
     iban: 'DE89370400440532013000',
     reference: 'RF18539007547034',
   },
+  'swiss qr-bill': {
+    type: 'swiss-qr-bill',
+    iban: 'CH44 3199 9123 0008 8901 2',
+    creditor: {
+      name: 'Max Muster & Söhne',
+      street: 'Musterstrasse',
+      building: '123',
+      postalCode: '8000',
+      city: 'Seldwyla',
+      country: 'CH',
+    },
+    amount: '1949.75',
+    currency: 'CHF',
+    reference: '21 00000 00003 13947 14300 09017',
+    message: 'Facture d’août n° 42',
+  },
+  pix: {
+    type: 'pix',
+    keyType: 'email',
+    key: 'padaria@example.com',
+    name: 'Padaria São João',
+    city: 'São Paulo',
+    amount: '12,50',
+  },
+  upi: { type: 'upi', id: 'asha@okbank', name: 'आशा Stores', amount: '250', note: 'Chai' },
+  gs1: {
+    type: 'gs1-digital-link',
+    gtin: '9520123456788',
+    lot: 'ABC/1',
+    serial: '12345',
+    expiry: '2027-03-31',
+  },
   review: { type: 'review', placeId: 'ChIJN1t_tDeuEmsRUsoyG83frY4' },
   social: { type: 'social', network: 'tiktok', handle: '@marie.dupont' },
 };
@@ -112,6 +145,29 @@ describe.each(Object.entries(STYLES))('round trip, %s style', (_, style) => {
   it.each(Object.entries(CONTENTS))('%s scans back to its payload', (_, content) => {
     const { payload, svg } = createQrSvg(content, style);
     expect(scan(svg, 512)).toBe(payload);
+  });
+});
+
+describe('round frame', () => {
+  it.each(Object.entries(CONTENTS))('%s scans back to its payload', (_, content) => {
+    const frame = { text: 'Scan me', shape: 'round' } as const;
+    const { payload, matrix, svg } = createQrSvg(content, { frame });
+    const { width } = drawQr(matrix, { frame });
+    for (const scale of [3, 4, 8]) expect(scan(svg, width * scale), `× ${scale}`).toBe(payload);
+    expect(scan(svg, 1024)).toBe(payload);
+  });
+
+  it.each(DOT_STYLES)('scans with %s dots and every eye', (dotStyle) => {
+    for (const eyeStyle of EYE_STYLES) {
+      const { payload, svg } = createQrSvg(CONTENTS.url as QrContent, {
+        dotStyle,
+        eyeStyle,
+        quietZone: 2,
+        frame: { text: '', shape: 'round' },
+        caption: 'qrevermore.com',
+      });
+      expect(scan(svg, 1024), eyeStyle).toBe(payload);
+    }
   });
 });
 
@@ -263,5 +319,36 @@ describe.each(TEMPLATES.map((t) => [t.id, t] as const))('template %s', (_, templ
         expect(scan(svg, 1024), `${content.type}, logo ${Boolean(logo)}`).toBe(payload);
       }
     }
+  });
+});
+
+describe('Swiss QR-bill, with its cross', () => {
+  const party = (length: number) => ({
+    name: 'Élan '.repeat(length).trim().slice(0, 70),
+    street: 'Rue '.repeat(length).trim().slice(0, 70),
+    building: '12',
+    postalCode: '1003',
+    city: 'Lausanne',
+    country: 'CH',
+  });
+  it.each([
+    ['shortest', party(1), null, ''],
+    ['longest', party(20), party(20), 'Merci '.repeat(23).trim()],
+  ])('the %s bill scans back to its payload', (_, creditor, debtor, message) => {
+    const { payload, matrix, svg } = createQrSvg(
+      {
+        type: 'swiss-qr-bill',
+        iban: 'CH5204835012345671000',
+        creditor,
+        debtor,
+        message,
+        currency: 'CHF',
+      },
+      { foreground: '#000000', emblem: 'swiss-cross', quietZone: 8 },
+    );
+    expect(matrix.errorCorrection).toBe('M');
+    expect(matrix.version).toBeLessThanOrEqual(25);
+    expect(payload.split('\n')).toHaveLength(31);
+    expect(scan(svg, 1024)).toBe(payload);
   });
 });

@@ -7,7 +7,7 @@ export function GuideLinks({ locale }: { locale: Locale }) {
   const content = guides(locale);
   return (
     <nav aria-labelledby="guide-links">
-      <h2 id="guide-links" className="text-xl font-semibold">
+      <h2 id="guide-links" className="text-2xl font-semibold tracking-tight">
         {content.ui.title}
       </h2>
       <ul className="mt-3 flex flex-col gap-1">

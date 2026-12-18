@@ -10,21 +10,29 @@ import {
 } from './contact.ts';
 import { buildEvent, type EventContent } from './event.ts';
 import { buildSepa, type SepaContent } from './payment.ts';
+import { buildGs1, type Gs1Content } from './gs1.ts';
+import { buildPix, type PixContent } from './pix.ts';
 import { buildLocation, type LocationContent } from './place.ts';
 import { buildReview, type ReviewContent } from './review.ts';
 import { buildSocial, type SocialContent } from './social.ts';
+import { buildSwissBill, type SwissBillContent } from './swissBill.ts';
 import { buildText } from './text.ts';
+import { buildUpi, type UpiContent } from './upi.ts';
 import { buildUrl } from './url.ts';
 import { buildVCard, type VCardContent } from './vcard.ts';
 import { buildWifi, type WifiContent } from './wifi.ts';
 
 export * from './contact.ts';
 export * from './event.ts';
+export * from './gs1.ts';
 export * from './payment.ts';
+export * from './pix.ts';
 export * from './place.ts';
 export * from './review.ts';
 export * from './social.ts';
+export * from './swissBill.ts';
 export * from './text.ts';
+export * from './upi.ts';
 export * from './url.ts';
 export * from './vcard.ts';
 export * from './wifi.ts';
@@ -42,6 +50,10 @@ export type QrContent =
   | ({ type: 'location' } & LocationContent)
   | ({ type: 'event' } & EventContent)
   | ({ type: 'sepa' } & SepaContent)
+  | ({ type: 'swiss-qr-bill' } & SwissBillContent)
+  | ({ type: 'pix' } & PixContent)
+  | ({ type: 'upi' } & UpiContent)
+  | ({ type: 'gs1-digital-link' } & Gs1Content)
   | ({ type: 'review' } & ReviewContent)
   | ({ type: 'social' } & SocialContent);
 
@@ -62,6 +74,10 @@ export const CONTENT_TYPES = [
   'social',
   'review',
   'sepa',
+  'swiss-qr-bill',
+  'pix',
+  'upi',
+  'gs1-digital-link',
 ] as const satisfies readonly QrContentType[];
 
 /** The exact string stored in the QR code for a given content. */
@@ -89,6 +105,14 @@ export function buildPayload(content: QrContent): string {
       return buildEvent(content);
     case 'sepa':
       return buildSepa(content);
+    case 'swiss-qr-bill':
+      return buildSwissBill(content);
+    case 'pix':
+      return buildPix(content);
+    case 'upi':
+      return buildUpi(content);
+    case 'gs1-digital-link':
+      return buildGs1(content);
     case 'review':
       return buildReview(content);
     case 'social':

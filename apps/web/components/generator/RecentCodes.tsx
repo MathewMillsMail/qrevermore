@@ -66,7 +66,8 @@ export default function RecentCodes({ version, onRestore }: RecentCodesProps) {
                     : 'smooth',
                 });
               }}
-              aria-label={t('generator.history.restore', { label: code.label })}
+              // Starts with the visible text, so voice control finds it.
+              aria-label={`${t(`generator.types.${code.type}`)}. ${t('generator.history.restore', { label: code.label })}`}
               className="flex w-full flex-col items-center gap-1 rounded-(--radius-input) border border-zinc-200 bg-white p-2 text-xs hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent dark:border-zinc-800 dark:bg-zinc-900"
             >
               {/* eslint-disable-next-line @next/next/no-img-element -- a local data URL */}

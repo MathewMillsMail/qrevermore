@@ -46,7 +46,7 @@ describe('isBlank', () => {
 
 describe('contentOf', () => {
   it('maps each form to engine content', () => {
-    expect(contentOf({ ...INITIAL_STATE, url: { url: 'x.com' } })).toEqual({
+    expect(contentOf({ ...INITIAL_STATE, url: { ...INITIAL_STATE.url, url: 'x.com' } })).toEqual({
       type: 'url',
       url: 'x.com',
     });
@@ -120,6 +120,31 @@ describe('new content types', () => {
     expect(
       isBlank({ ...INITIAL_STATE, type: 'event', event: { ...INITIAL_STATE.event, allDay: true } }),
     ).toBe(true);
+  });
+});
+
+describe('Swiss QR-bill', () => {
+  const bill = INITIAL_STATE['swiss-qr-bill'];
+
+  it('is blank until something is typed, whatever its currency and countries', () => {
+    const state = { ...INITIAL_STATE, type: 'swiss-qr-bill' as const };
+    expect(isBlank({ ...state, 'swiss-qr-bill': { ...bill, currency: 'EUR' } })).toBe(true);
+    expect(isBlank({ ...state, 'swiss-qr-bill': { ...bill, iban: 'CH52' } })).toBe(false);
+  });
+
+  it('gives the engine both addresses', () => {
+    const state = { ...INITIAL_STATE, type: 'swiss-qr-bill' as const };
+    expect(
+      contentOf({
+        ...state,
+        'swiss-qr-bill': { ...bill, creditorName: 'Ada', creditorCity: 'Bern', debtorName: 'Max' },
+      }),
+    ).toMatchObject({
+      type: 'swiss-qr-bill',
+      currency: 'CHF',
+      creditor: { name: 'Ada', city: 'Bern', country: 'CH' },
+      debtor: { name: 'Max', country: 'CH' },
+    });
   });
 });
 

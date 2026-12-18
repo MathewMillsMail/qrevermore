@@ -1,4 +1,4 @@
-import { encodeMatrix, renderSvg, TEMPLATES, type Template } from '@qrevermore/qr';
+import { encodeMatrix, renderSvg, TEMPLATES } from '@qrevermore/qr';
 import { BookmarkPlus, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
@@ -12,6 +12,7 @@ import {
   type SavedStyle,
   storeStyles,
 } from '@/lib/generator/styles.ts';
+import { templatePatch } from '@/lib/generator/templates.ts';
 
 /** One small code drawn in every template and saved style. */
 const SAMPLE = encodeMatrix('https://qrevermore.com');
@@ -23,9 +24,7 @@ const thumbnail = (design: Design) =>
       quietZone: 2,
       caption: null,
       // The frame's outline only: its text would be too small to read.
-      frame: design.frame
-        ? { text: '', ...(design.frame.color ? { color: design.frame.color } : {}) }
-        : null,
+      frame: design.frame ? { ...svgOptionsOf(design).frame, text: '' } : null,
     }),
   )}`;
 
@@ -43,29 +42,16 @@ const TEMPLATE_THUMBNAILS = Object.fromEntries(
 );
 
 const tileClass =
-  'flex w-full cursor-pointer flex-col items-center gap-1 rounded-(--radius-input) border border-zinc-300 bg-white p-1.5 pb-1 text-xs font-medium hover:bg-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent dark:border-zinc-700 dark:bg-zinc-900 dark:hover:bg-zinc-800';
+  'flex w-full cursor-pointer flex-col items-center gap-1 rounded-(--radius-input) border border-zinc-300 bg-white p-1.5 pb-1 text-center text-xs font-medium hover:bg-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent dark:border-zinc-700 dark:bg-zinc-900 dark:hover:bg-zinc-800';
 
-/** The design patch a template applies: its look and a frame with its call to action. */
-export function templatePatch(template: Template, cta: string): DesignPatch {
-  return {
-    foreground: template.foreground,
-    background: template.background,
-    transparent: false,
-    gradient: null,
-    eyeColor: template.eyeColor,
-    eyeInnerColor: template.eyeColor,
-    dotStyle: template.dotStyle,
-    eyeStyle: template.eyeStyle,
-    eyeInnerStyle: template.eyeStyle,
-    frame: { text: cta, color: template.eyeColor },
-  };
-}
+/** Uses the tile's padding, so most names fit on one line; the longest are hyphenated. */
+const labelClass = '-mx-1.5 max-w-[calc(100%+0.75rem)] wrap-anywhere hyphens-auto';
 
 /** Ready-made designs for a trade, in one click. */
 export function TemplateGallery({ onChange }: { onChange: (patch: DesignPatch) => void }) {
   const t = useTranslations();
   return (
-    <ul className="grid grid-cols-4 gap-2">
+    <ul className="grid grid-cols-4 gap-2 sm:grid-cols-8">
       {TEMPLATES.map((template) => (
         <li key={template.id}>
           <button
@@ -83,7 +69,7 @@ export function TemplateGallery({ onChange }: { onChange: (patch: DesignPatch) =
               height={72}
               className="h-auto w-full rounded-sm"
             />
-            {t(`generator.customize.templates.${template.id}`)}
+            <span className={labelClass}>{t(`generator.customize.templates.${template.id}`)}</span>
           </button>
         </li>
       ))}
@@ -113,7 +99,7 @@ export function SavedStyles({
   return (
     <div className="flex flex-col gap-3">
       {styles.length > 0 && (
-        <ul className="grid grid-cols-4 gap-2">
+        <ul className="grid grid-cols-4 gap-2 sm:grid-cols-8">
           {styles.map((style) => {
             const name = t('generator.customize.saved.name', { number: style.number });
             return (

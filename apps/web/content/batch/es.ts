@@ -22,6 +22,8 @@ export const es: BatchPage = {
       'El archivo más sencillo es una lista de enlaces, uno por línea. Añade una segunda columna para nombrar cada archivo, por ejemplo «Mesa 12» o una referencia de producto.',
       'Con una fila de encabezado, las columnas pueden ir en cualquier orden: «url» (o «enlace», «contenido», «texto») para lo que contiene el código, «nombre» para el nombre del archivo y «etiqueta» para una línea de texto impresa bajo el código.',
       'Funcionan comas, puntos y comas y tabulaciones, y se conservan los acentos. Una fila que no es un enlace válido se convierte en un código de texto; se crean hasta 500 filas a la vez.',
+      'Las columnas opcionales «utm_source», «utm_medium» y «utm_campaign» añaden etiquetas de campaña a cada enlace, para distinguir los códigos en tus propias estadísticas.',
+      'Para productos, una columna «gtin» crea códigos GS1 Digital Link, con las columnas opcionales «lot», «serial», «expiry» (2027-03-31) y «domain». Pon los GTIN en formato de texto en tu hoja de cálculo, o puede borrar los ceros del principio.',
     ],
   },
   faq: [
@@ -39,7 +41,7 @@ export const es: BatchPage = {
     },
     {
       q: '¿Qué formato elijo?',
-      a: 'PNG para documentos, presentaciones y webs; SVG o PDF para la imprenta y los programas de diseño, porque se ven nítidos a cualquier tamaño.',
+      a: 'PNG para documentos, presentaciones y webs; SVG o PDF para la imprenta y los programas de diseño, porque se ven nítidos a cualquier tamaño. JPEG o WebP cuando una web los pida.',
     },
   ],
   home: 'Generador de códigos QR',

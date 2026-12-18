@@ -1,36 +1,17 @@
-import {
-  type QrFileFormat,
-  qrFileName,
-  type QrMatrix,
-  renderSvg,
-  type SvgOptions,
-  svgToPng,
-} from '@qrevermore/qr';
+import type { QrFileFormat } from '@qrevermore/qr';
 import { Check, Download } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 
 import { track } from '@/lib/analytics.ts';
-import { type Design, svgOptionsOf } from '@/lib/generator/design.ts';
-import { saveFile } from '@/lib/generator/download.ts';
+import type { Design } from '@/lib/generator/design.ts';
 import type { GenerateResult } from '@/lib/generator/result.ts';
-import { captionOf } from '@/lib/generator/subject.ts';
 
 type Format = QrFileFormat;
+/** `unread`: saved, but the code in the image didn't read back. */
+type Status = 'busy' | 'done' | 'unread' | 'error' | 'unsupported';
 
-const MIME: Record<Format, string> = {
-  png: 'image/png',
-  svg: 'image/svg+xml',
-  pdf: 'application/pdf',
-  eps: 'application/postscript',
-};
-
-/** Vector formats for printers, written on demand: their code stays out of the landing page. */
-async function printFile(format: 'pdf' | 'eps', matrix: QrMatrix, options: SvgOptions) {
-  const { renderPdf, renderEps } = await import('@qrevermore/qr/print');
-  const { size: _size, ...print } = options;
-  return (format === 'pdf' ? renderPdf : renderEps)(matrix, print);
-}
+const OTHER_FORMATS = ['svg', 'pdf', 'eps', 'jpeg', 'webp'] as const;
 
 interface DownloadBarProps {
   /** The (debounced) result shown in the preview: enables the buttons. */
@@ -40,19 +21,21 @@ interface DownloadBarProps {
    * a click within the preview delay never saves the previous content.
    */
   latest: () => { result: GenerateResult; label: string; design: Design; saved?: () => void };
+  /** The design has no background: JPEG can't, and says so. */
+  transparent: boolean;
 }
 
-/** PNG (primary), SVG, PDF and EPS downloads of the current code, made on the device. */
-export function DownloadBar({ result, latest }: DownloadBarProps) {
+/** PNG (primary), then SVG, PDF, EPS, JPEG and WebP downloads of the current code, made on the device. */
+export function DownloadBar({ result, latest, transparent }: DownloadBarProps) {
   const t = useTranslations();
-  const [state, setState] = useState<{ format: Format; status: 'busy' | 'done' | 'error' } | null>(
-    null,
-  );
+  const [state, setState] = useState<{ format: Format; status: Status } | null>(null);
   const ready = result.status === 'ready';
   const names = {
     svg: t('generator.download.svg'),
     pdf: t('generator.download.pdf'),
     eps: t('generator.download.eps'),
+    jpeg: t('generator.download.jpeg'),
+    webp: t('generator.download.webp'),
   };
 
   useEffect(() => {
@@ -66,17 +49,9 @@ export function DownloadBar({ result, latest }: DownloadBarProps) {
     if (current.status !== 'ready') return;
     setState({ format, status: 'busy' });
     try {
-      const size = design.pngSize;
-      const options = { ...svgOptionsOf(design, captionOf(current)), size, label };
-      let blob: Blob;
-      if (format === 'pdf' || format === 'eps') {
-        const bytes = await printFile(format, current.matrix, options);
-        blob = new Blob([bytes as BlobPart], { type: MIME[format] });
-      } else {
-        const svg = renderSvg(current.matrix, options);
-        blob = format === 'png' ? await svgToPng(svg, size) : new Blob([svg], { type: MIME.svg });
-      }
-      saveFile(blob, qrFileName(current.content, format));
+      const { saveCode } = await import('@/lib/generator/codeFile.ts');
+      const blob = await saveCode(format, current, design, label);
+      if (blob === 'unsupported') return setState({ format, status: 'unsupported' });
       setState({ format, status: 'done' });
       saved?.();
       track({
@@ -88,6 +63,16 @@ export function DownloadBar({ result, latest }: DownloadBarProps) {
           preset: design.preset ?? 'custom',
         },
       });
+      if (format !== 'svg' && format !== 'pdf' && format !== 'eps') {
+        const { imageReads } = await import('@/lib/generator/decode.ts');
+        // Nothing to say when it reads, or when another download has started since.
+        if (!(await imageReads(blob, current.payload)))
+          setState((now) =>
+            now && (now.format !== format || now.status !== 'done')
+              ? now
+              : { format, status: 'unread' },
+          );
+      }
     } catch {
       setState({ format, status: 'error' });
     }
@@ -116,11 +101,11 @@ export function DownloadBar({ result, latest }: DownloadBarProps) {
         </button>
       </div>
       <div
-        className="grid grid-cols-3 gap-2"
+        className="grid grid-cols-5 gap-1.5"
         role="group"
         aria-label={t('generator.download.more')}
       >
-        {(['svg', 'pdf', 'eps'] as const).map((format) => (
+        {OTHER_FORMATS.map((format) => (
           <button
             key={format}
             type="button"
@@ -128,21 +113,29 @@ export function DownloadBar({ result, latest }: DownloadBarProps) {
             disabled={!ready || state?.status === 'busy'}
             aria-label={names[format]}
             title={names[format]}
-            className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-(--radius-input) border border-zinc-300 bg-white px-2 text-sm font-semibold whitespace-nowrap hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50 dark:border-zinc-700 dark:bg-zinc-900 dark:hover:bg-zinc-800"
+            className="inline-flex min-h-11 items-center justify-center rounded-(--radius-input) border border-zinc-300 bg-white px-1 text-sm font-semibold whitespace-nowrap hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50 dark:border-zinc-700 dark:bg-zinc-900 dark:hover:bg-zinc-800"
           >
-            {icon(format)}
-            {format.toUpperCase()}
+            {state?.format === format && state.status === 'done'
+              ? icon(format)
+              : format === 'webp'
+                ? 'WebP'
+                : format.toUpperCase()}
           </button>
         ))}
       </div>
       <p aria-live="polite" className="text-center text-xs text-zinc-600 dark:text-zinc-400">
-        {state?.status === 'error' ? (
+        {state?.status === 'error' || state?.status === 'unsupported' ? (
           <span className="font-medium text-red-700 dark:text-red-300">
-            {t('generator.download.error')}
+            {t(`generator.download.${state.status}`)}
+          </span>
+        ) : state?.status === 'unread' ? (
+          <span className="font-medium text-amber-900 dark:text-amber-200">
+            {t('generator.download.unread')}
           </span>
         ) : (
           t('generator.download.local')
         )}
+        {transparent && <span className="block">{t('generator.download.jpegWhite')}</span>}
       </p>
     </div>
   );

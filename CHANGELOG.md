@@ -6,6 +6,52 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-18
+
+### Added
+
+- Home page: a gallery of 6 example designs that load in the generator, a trust strip, and a
+  comparison of static and trial codes.
+- Generator: a scannable example code until something is typed, so designs can be tried at once.
+- Link codes: campaign tags (UTM) with ready-made choices, so scans show up in the site's own
+  analytics; in the bulk tool, `utm_*` columns or one set of tags for every row.
+- JPEG and WebP downloads, in the generator and in the bulk tool, and a custom image width from
+  128 to 4096 px. The saved image is read back to check that it scans.
+- Installable app: an install button (or the steps on an iPhone), shortcuts, and a manifest in each
+  language. Links, texts and images shared from other apps open in the generator or the reader,
+  even offline, and image files can be opened with the app on computers.
+- Swiss QR-bill (`/swiss-qr-bill`, six languages): IBAN, QR-IBAN, references and addresses checked
+  against the SIX guidelines 2.4, the code with its Swiss cross at 46 mm, and the payment part with
+  receipt as a vector PDF in German, French, Italian, Romansh or English.
+- Pix (`/pix`) and UPI (`/upi`) payment codes, in six languages: static codes made from a Pix key
+  (phone, email, CPF, CNPJ with or without letters, random key) or a UPI ID, with the keys checked.
+  The reader recognizes both.
+- GS1 Digital Link product codes (`/gs1-digital-link`, six languages): GTIN with its check digit,
+  batch, serial number, expiry date and an optional own domain; in the bulk tool, a `gtin` column.
+- Round codes: a frame shape that puts the code in a disc, with decorative modules around its quiet
+  zone and the call to action along the ring, in PNG, SVG, PDF and EPS.
+- Print kit "Sticker sheet": round or square stickers of 3, 4 or 5 cm on A4 or US Letter, with cut
+  lines and an optional 2 mm bleed.
+- Questions page (`/faq`, six languages): 30 short answers in six groups, each with its own link and
+  the page that goes further. Listed in the sitemap and in `llms.txt`.
+- Six guides, in six languages: do QR codes expire, tracking scans for free, a code for a PDF, the
+  Swiss QR-bill, GS1 Digital Link, and QR code or NFC tag.
+- "Write to an NFC tag" (Chrome on Android): puts the content of a link, text, contact or message
+  code on a tag, on the device. A tag that already has content is only replaced when asked.
+
+### Changed
+
+- Navigation: the header links to the generator, the bulk tool, the reader, the guides and the
+  FAQ, in a menu sheet on phones; the footer lists every page in columns.
+- Generator: the 6 most used types first, the others in groups behind "More types"; the design
+  options are tabs, open by default on large screens.
+- Home page: steps, tools and QR code types are cards instead of bullet lists.
+
+### Fixed
+
+- The PNG download button no longer moves just as it becomes usable, which could swallow a quick
+  click on a computer.
+
 ## [1.3.1] - 2026-12-10
 
 ### Fixed
@@ -114,7 +160,8 @@ static codes that never expire.
 - Stricter content security policy (no WebAssembly, workers or media) and a documented review
   (`docs/security.md`).
 
-[Unreleased]: https://github.com/ibrahim-ih/qrevermore/compare/v1.3.1...develop
+[Unreleased]: https://github.com/ibrahim-ih/qrevermore/compare/v1.4.0...develop
+[1.4.0]: https://github.com/ibrahim-ih/qrevermore/compare/v1.3.1...v1.4.0
 [1.3.1]: https://github.com/ibrahim-ih/qrevermore/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/ibrahim-ih/qrevermore/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/ibrahim-ih/qrevermore/compare/v1.1.0...v1.2.0

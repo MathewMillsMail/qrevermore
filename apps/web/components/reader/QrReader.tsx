@@ -29,9 +29,21 @@ import type { Locale } from '@/i18n/config.ts';
 import { localizedPath } from '@/lib/alternates.ts';
 import { encodeDesign } from '@/lib/generator/link.ts';
 import { INITIAL_STATE } from '@/lib/generator/state.ts';
+import { SHARED_HASH, takeSharedImage } from '@/lib/offline/share.ts';
 import { analyze, type ReadResult } from '@/lib/reader/analyze.ts';
 
 import { inputClass } from '../generator/forms/Field.tsx';
+
+declare global {
+  interface Window {
+    /** Files opened with the installed app (Chromium on computers). */
+    launchQueue?: {
+      setConsumer: (
+        consumer: (params: { files?: ReadonlyArray<{ getFile: () => Promise<File> }> }) => void,
+      ) => void;
+    };
+  }
+}
 
 type Status =
   | { kind: 'idle' }
@@ -54,7 +66,7 @@ const hasCamera = () => Boolean(navigator.mediaDevices?.getUserMedia);
 function generatorLink(locale: Locale, result: ReadResult, finalUrl?: string): string {
   const url = finalUrl ?? (result.durability.status === 'link' ? result.text.trim() : null);
   const state = url
-    ? { ...INITIAL_STATE, type: 'url' as const, url: { url } }
+    ? { ...INITIAL_STATE, type: 'url' as const, url: { ...INITIAL_STATE.url, url } }
     : { ...INITIAL_STATE, type: 'text' as const, text: { text: result.text } };
   return `${localizedPath(locale, '/')}${encodeDesign(state)}`;
 }
@@ -117,6 +129,22 @@ export function QrReader() {
     };
     window.addEventListener('paste', onPaste);
     return () => window.removeEventListener('paste', onPaste);
+  }, [readFile]);
+
+  // Images from outside the page: shared by another app (left by the worker, #shared), or opened
+  // with the installed app.
+  useEffect(() => {
+    if (window.location.hash === SHARED_HASH) {
+      const { pathname, search } = window.location;
+      window.history.replaceState(null, '', pathname + search);
+      takeSharedImage().then(
+        (image) => image && readFile(image),
+        () => undefined,
+      );
+    }
+    window.launchQueue?.setConsumer(({ files }) => {
+      void files?.[0]?.getFile().then(readFile, () => undefined);
+    });
   }, [readFile]);
 
   // While the camera runs, a few frames a second are read until a code is found.

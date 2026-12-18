@@ -11,6 +11,8 @@ export interface TypePage {
   intro: string;
   /** Short name for links and breadcrumbs ("Wi-Fi QR code"). */
   name: string;
+  /** One short line for the home page's card: what scanning the code does. */
+  card: string;
   how: { title: string; steps: [string, string, string] };
   tips: { title: string; items: [string, string, string] };
   faq: [Qa, Qa, Qa];

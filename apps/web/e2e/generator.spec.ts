@@ -3,14 +3,13 @@ import { readFile } from 'node:fs/promises';
 import { type Download, type Page, expect, test } from '@playwright/test';
 import jsQR from 'jsqr';
 
-/** Reads a downloaded PNG like a phone camera would: draws it in the page, decodes the pixels. */
-async function scan(page: Page, download: Download): Promise<string | undefined> {
-  const base64 = (await readFile(await download.path())).toString('base64');
+/** Reads an image like a phone camera would: draws it in the page, decodes the pixels. */
+async function scanImage(page: Page, src: string): Promise<string | undefined> {
   const size = 400;
   const pixels = await page.evaluate(
-    async ({ base64, size }) => {
+    async ({ src, size }) => {
       const image = new Image();
-      image.src = `data:image/png;base64,${base64}`;
+      image.src = src;
       await image.decode();
       const canvas = document.createElement('canvas');
       canvas.width = size;
@@ -21,10 +20,16 @@ async function scan(page: Page, download: Download): Promise<string | undefined>
       context.drawImage(image, 0, 0, size, size);
       return Array.from(context.getImageData(0, 0, size, size).data);
     },
-    { base64, size },
+    { src, size },
   );
   return jsQR(new Uint8ClampedArray(pixels), size, size)?.data;
 }
+
+const scan = async (page: Page, download: Download) =>
+  scanImage(
+    page,
+    `data:image/png;base64,${(await readFile(await download.path())).toString('base64')}`,
+  );
 
 async function downloadPng(page: Page) {
   const pending = page.waitForEvent('download');
@@ -34,7 +39,16 @@ async function downloadPng(page: Page) {
 
 test('a link code previews, then downloads as a PNG that scans', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByTestId('qr-status')).toHaveText('Your QR code appears here as you type.');
+  // Until something is typed, a labelled example that scans, and nothing to download.
+  const example = page.getByRole('img', { name: 'Example QR code' });
+  await expect(example).toBeVisible();
+  await expect(page.getByText('Example', { exact: true })).toBeVisible();
+  await expect(page.getByTestId('qr-status')).toHaveText(
+    'This is an example. Fill in the form to make yours.',
+  );
+  expect(await scanImage(page, (await example.getAttribute('src')) ?? '')).toBe(
+    'https://qrevermore.com',
+  );
   await expect(page.getByRole('button', { name: 'Download PNG' })).toBeDisabled();
 
   await page.getByRole('textbox', { name: 'Website or link' }).fill('qrevermore.com/menu');
@@ -162,4 +176,22 @@ test('tracking parameters can be removed, and the robustness test runs', async (
     // Four renders read back on the device: slow CI machines need more than the default.
     timeout: 30_000,
   });
+});
+
+test('the download button does not move once it can be used', async ({ page }) => {
+  // The robustness test loads late, as on a slow connection.
+  await page.route('**/_next/static/chunks/*.js', async (route) => {
+    const response = await route.fetch();
+    if ((await response.text()).includes('code-health'))
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+    await route.fulfill({ response });
+  });
+  await page.goto('/');
+  await page.getByRole('textbox', { name: 'Website or link' }).fill('example.com/menu');
+  const button = page.getByRole('button', { name: 'Download PNG' }).filter({ visible: true });
+  await expect(button).toBeEnabled();
+  await expect(page.getByTestId('code-health')).toHaveCount(0);
+  const before = await button.boundingBox();
+  await expect(page.getByTestId('code-health').filter({ visible: true })).toBeVisible();
+  expect((await button.boundingBox())?.y).toBe(before?.y);
 });

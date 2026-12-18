@@ -4,8 +4,8 @@ import {
   EYE_STYLES,
   GRADIENT_ANGLES,
   GRADIENT_TYPES,
+  isPngSize,
   MAX_CAPTION,
-  PNG_SIZES,
   PRESETS,
   type QrContentType,
   SOCIAL_NETWORKS,
@@ -103,6 +103,9 @@ export function decodeDesign(
       ? {
           text: (d.frame as { text: string }).text,
           color: color((d.frame as { color?: unknown }).color) ?? null,
+          ...((d.frame as { shape?: unknown }).shape === 'round'
+            ? { shape: 'round' as const }
+            : {}),
         }
       : d.frame === null
         ? null
@@ -142,7 +145,7 @@ export function decodeDesign(
       eyeInnerStyle: oneOf(EYE_STYLES, d.eyeInnerStyle) ?? eyeStyle,
       errorCorrection: oneOf(['auto', 'L', 'M', 'Q', 'H'] as const, d.errorCorrection),
       quietZone: typeof d.quietZone === 'number' ? d.quietZone : undefined,
-      pngSize: oneOf(PNG_SIZES, d.pngSize),
+      pngSize: isPngSize(d.pngSize) ? d.pngSize : undefined,
       frame,
       caption,
     }).filter(([, value]) => value !== undefined),

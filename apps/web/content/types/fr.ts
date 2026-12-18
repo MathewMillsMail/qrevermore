@@ -13,6 +13,7 @@ export const fr: TypePagesContent = {
         'Transformez n’importe quel lien en QR code qui n’expire jamais : menu, site, formulaire, vidéo. Gratuit, sans inscription, créé sur votre appareil.',
       h1: 'QR code pour un lien',
       name: 'QR code de lien',
+      card: 'Ouvrir un site, un menu ou un formulaire.',
       intro:
         'Un QR code de lien ouvre une page web dès qu’on vise le code avec l’appareil photo du téléphone. Le lien est inscrit dans le code lui-même : il marche tant que la page existe.',
       how: {
@@ -52,6 +53,7 @@ export const fr: TypePagesContent = {
         'Mettez un texte dans un QR code : message, numéro de série, consigne. Il s’affiche sur le téléphone, même sans internet. Gratuit, privé, PNG ou SVG.',
       h1: 'QR code pour du texte',
       name: 'QR code de texte',
+      card: 'Afficher un court message, même hors ligne.',
       intro:
         'Un QR code de texte affiche un texte sur le téléphone qui le scanne, sans connexion internet. Idéal pour un court message, un code, une consigne ou une étiquette.',
       how: {
@@ -91,6 +93,7 @@ export const fr: TypePagesContent = {
         'Vos invités se connectent au Wi-Fi en scannant un QR code, sans taper le mot de passe. iPhone et Android. Gratuit, le mot de passe reste chez vous.',
       h1: 'QR code Wi-Fi',
       name: 'QR code Wi-Fi',
+      card: 'Se connecter sans taper le mot de passe.',
       intro:
         'Un QR code Wi-Fi permet à vos invités de rejoindre votre réseau en le visant avec l’appareil photo, sans épeler le mot de passe. Les appareils photo de l’iPhone et d’Android le lisent tous les deux.',
       how: {
@@ -130,6 +133,7 @@ export const fr: TypePagesContent = {
         'Partagez vos coordonnées avec un QR code : téléphone, e-mail, entreprise, adresse. Le téléphone les enregistre en un geste. Gratuit et privé.',
       h1: 'QR code de carte de visite (vCard)',
       name: 'QR code de contact',
+      card: 'Enregistrer vos coordonnées en un scan.',
       intro:
         'Un QR code de contact contient une carte de visite numérique (vCard). En le scannant, le téléphone propose d’enregistrer votre nom, votre numéro, votre e-mail et votre adresse dans ses contacts.',
       how: {
@@ -169,6 +173,7 @@ export const fr: TypePagesContent = {
         'Créez un QR code qui ouvre un nouvel e-mail avec l’adresse, l’objet et le message prêts à envoyer. Gratuit, sans inscription, sur votre appareil.',
       h1: 'QR code e-mail',
       name: 'QR code e-mail',
+      card: 'Commencer un e-mail déjà adressé.',
       intro:
         'Un QR code e-mail ouvre l’app de messagerie du téléphone avec un nouveau message déjà adressé, et si vous voulez un objet et un texte. Il ne reste qu’à appuyer sur Envoyer.',
       how: {
@@ -208,6 +213,7 @@ export const fr: TypePagesContent = {
         'Créez un QR code qui ouvre un SMS vers votre numéro, avec le message déjà écrit. Parfait pour inscriptions et commandes. Gratuit et privé.',
       h1: 'QR code SMS',
       name: 'QR code SMS',
+      card: 'Envoyer un SMS déjà rédigé.',
       intro:
         'Un QR code SMS ouvre l’app Messages du téléphone avec votre numéro et un texte tout prêt. Il suffit d’appuyer sur Envoyer pour vous joindre.',
       how: {
@@ -247,6 +253,7 @@ export const fr: TypePagesContent = {
         'Créez un QR code qui appelle votre numéro en un geste : boutique, taxi, assistance, affiche. Gratuit, sans inscription, PNG ou SVG.',
       h1: 'QR code d’appel téléphonique',
       name: 'QR code téléphone',
+      card: 'Appeler votre numéro en un geste.',
       intro:
         'Un QR code téléphone affiche votre numéro sur l’écran de la personne qui le scanne, prêt à appeler d’un geste. Pas de saisie, pas d’erreur de chiffre.',
       how: {
@@ -286,6 +293,7 @@ export const fr: TypePagesContent = {
         'Créez un QR code qui ouvre une discussion WhatsApp avec vous, message prêt à envoyer. Pour boutiques, restaurants et indépendants. Gratuit.',
       h1: 'QR code WhatsApp',
       name: 'QR code WhatsApp',
+      card: 'Ouvrir une discussion WhatsApp avec vous.',
       intro:
         'Un QR code WhatsApp ouvre une discussion avec votre numéro dans WhatsApp, avec un premier message déjà écrit. Vos clients vous écrivent sans enregistrer votre numéro.',
       how: {
@@ -325,6 +333,7 @@ export const fr: TypePagesContent = {
         'Créez un QR code qui ouvre une adresse ou des coordonnées GPS dans l’app de cartes, prête pour l’itinéraire. Gratuit, iPhone et Android.',
       h1: 'QR code de localisation',
       name: 'QR code de lieu',
+      card: 'Indiquer le chemin jusqu’à votre adresse.',
       intro:
         'Un QR code de lieu ouvre un endroit dans l’app de cartes du téléphone, prêt pour l’itinéraire. Utilisez une adresse ou des coordonnées GPS.',
       how: {
@@ -364,6 +373,7 @@ export const fr: TypePagesContent = {
         'Créez un QR code qui ajoute votre événement à l’agenda du téléphone : titre, date, heure, lieu. Pour affiches, invitations et billets. Gratuit.',
       h1: 'QR code d’événement d’agenda',
       name: 'QR code d’événement',
+      card: 'Ajouter votre événement à un agenda.',
       intro:
         'Un QR code d’événement propose d’ajouter votre événement à l’agenda de la personne qui le scanne, avec sa date, son heure, son lieu et ses détails. Personne n’oublie la date.',
       how: {
@@ -403,6 +413,7 @@ export const fr: TypePagesContent = {
         'Créez un QR code qui ouvre votre profil Instagram, TikTok, Facebook, YouTube, LinkedIn, X ou Telegram. Gratuit, sans inscription, sans expiration.',
       h1: 'QR code pour les réseaux sociaux',
       name: 'QR code réseaux sociaux',
+      card: 'Ouvrir votre profil sur un réseau social.',
       intro:
         'Un QR code réseaux sociaux ouvre votre profil dans l’app Instagram, TikTok, Facebook, YouTube, LinkedIn, X ou Telegram : on vous suit en un scan, sans chercher votre nom.',
       how: {
@@ -442,6 +453,7 @@ export const fr: TypePagesContent = {
         'Obtenez plus d’avis Google : un QR code qui ouvre la fenêtre d’avis de votre établissement. Gratuit, sans inscription ni abonnement, sans expiration.',
       h1: 'QR code pour les avis Google',
       name: 'QR code avis Google',
+      card: 'Demander un avis à vos clients satisfaits.',
       intro:
         'Un QR code avis Google ouvre la fenêtre « Donner un avis » de votre établissement sur Google, avec les étoiles prêtes à cocher. Vos clients laissent un avis en quelques secondes, sans vous chercher.',
       how: {
@@ -481,6 +493,7 @@ export const fr: TypePagesContent = {
         'Créez un QR code EPC pour virement SEPA : l’app bancaire remplit l’IBAN, le nom, le montant et la référence. Gratuit, privé, sans expiration.',
       h1: 'QR code pour un paiement SEPA',
       name: 'QR code paiement SEPA',
+      card: 'Préremplir un virement en euros.',
       intro:
         'Un QR code de paiement SEPA (norme EPC, aussi appelée GiroCode) remplit un virement dans l’app bancaire du payeur : votre nom, votre IBAN, le montant et la référence. Plus personne ne recopie d’IBAN.',
       how: {
@@ -511,6 +524,166 @@ export const fr: TypePagesContent = {
         {
           q: 'Puis-je l’utiliser pour une autre devise ?',
           a: 'Non. Le QR code EPC sert aux virements SEPA en euros. Pour d’autres paiements, un QR code vers votre page de paiement convient mieux.',
+        },
+      ],
+    },
+    'swiss-qr-bill': {
+      title: 'QR-facture suisse gratuite, sans compte',
+      description:
+        'Créez une QR-facture suisse sans compte : IBAN ou QR-IBAN vérifié, section paiement et récépissé en PDF. Gratuit, privé, fait sur votre appareil.',
+      h1: 'Générateur de QR-facture suisse',
+      name: 'QR-facture suisse',
+      card: 'Payer une facture suisse en francs ou en euros.',
+      intro:
+        'Une QR-facture suisse porte un QR code avec tout ce qu’il faut pour la payer : le compte, le nom et l’adresse, le montant et la référence. Le payeur le scanne dans son app bancaire suisse, ou paie au guichet de la poste. Cette page crée le code et la section paiement avec son récépissé.',
+      how: {
+        title: 'Comment créer une QR-facture suisse ?',
+        steps: [
+          'Saisissez votre IBAN ou QR-IBAN, votre nom et votre adresse complète. Le compte est vérifié pendant la saisie.',
+          'Ajoutez le montant, la référence et la personne qui paie, ou laissez vide pour que le payeur complète.',
+          'Téléchargez la section paiement et le récépissé en PDF, ou le QR code seul à sa taille officielle.',
+        ],
+      },
+      tips: {
+        title: 'Conseils pour les QR-factures',
+        items: [
+          'Imprimez à 100 % : le code doit mesurer exactement 46 mm de large, sans ajustement à la page.',
+          'Scannez la facture avec votre propre app bancaire avant de l’envoyer, et vérifiez chaque ligne.',
+          'Utilisez du papier blanc, perforé si la facture peut être payée au guichet de la poste.',
+        ],
+      },
+      faq: [
+        {
+          q: 'Quelle différence entre un IBAN et un QR-IBAN ?',
+          a: 'Le QR-IBAN est un second numéro donné par votre banque pour les factures avec une référence QR de 27 chiffres, en francs uniquement. Avec votre IBAN normal, la référence est facultative et commence par RF.',
+        },
+        {
+          q: 'Les règles de novembre 2025 sont-elles respectées ?',
+          a: 'Oui. Seules les adresses structurées sont utilisées : rue, numéro, code postal, localité et pays ont chacun leur champ, comme les banques suisses l’exigent désormais. La mise en page suit la version 2.4 des directives de SIX.',
+        },
+        {
+          q: 'Puis-je ajouter mon logo ou mes couleurs ?',
+          a: 'Non. La norme impose un code noir sur blanc avec la croix suisse au centre, ces options sont donc désactivées ici. Votre logo peut figurer sur le reste de la facture.',
+        },
+      ],
+    },
+    pix: {
+      title: 'QR code Pix gratuit (statique)',
+      description:
+        'Créez un QR code Pix statique avec votre clé, un montant et une description. La clé est vérifiée, rien n’est envoyé et le code n’expire jamais.',
+      h1: 'Générateur de QR code Pix',
+      name: 'QR code Pix',
+      card: 'Être payé au Brésil avec une clé Pix.',
+      intro:
+        'Un QR code Pix statique contient votre clé Pix, votre nom et, si vous le souhaitez, un montant. Le payeur le scanne dans son app bancaire brésilienne, vérifie le nom et confirme. Un seul code imprimé peut être payé plusieurs fois, et aucun prestataire de paiement n’est nécessaire pour le créer.',
+      how: {
+        title: 'Comment créer un QR code Pix ?',
+        steps: [
+          'Choisissez le type de clé (téléphone mobile, e-mail, CPF ou CNPJ, aléatoire) et saisissez-la. Son format et ses chiffres de contrôle sont vérifiés.',
+          'Ajoutez le nom et la ville du bénéficiaire. Le montant et la description sont facultatifs.',
+          'Téléchargez le code, payez-le une fois depuis un autre compte pour le tester, puis imprimez-le.',
+        ],
+      },
+      tips: {
+        title: 'Conseils pour les codes Pix',
+        items: [
+          'Utilisez une clé aléatoire sur un panneau public : un CPF, un téléphone ou un e-mail est lisible par toute personne qui scanne le code.',
+          'Laissez le montant vide au comptoir ou pour les pourboires, et remplissez-le pour un prix fixe.',
+          'Vérifiez vos panneaux de temps en temps : quelqu’un pourrait coller un autre code sur le vôtre.',
+        ],
+      },
+      faq: [
+        {
+          q: 'Un code Pix statique expire-t-il ?',
+          a: 'Non. Il fonctionne tant que la clé Pix est active dans votre banque. Si vous transférez la clé vers une autre banque, le code suit ; si vous supprimez la clé, le code ne marche plus.',
+        },
+        {
+          q: 'Pourquoi le payeur voit-il un autre nom ?',
+          a: 'Les apps bancaires affichent le nom enregistré avec la clé, pas celui saisi ici. Le payeur peut ainsi vérifier qui reçoit l’argent.',
+        },
+        {
+          q: 'Quelle différence avec un code Pix dynamique ?',
+          a: 'Un code dynamique est créé par une banque ou un prestataire pour un seul paiement, avec une échéance par exemple. Un code statique peut être créé par toute personne qui a une clé Pix, et payé autant de fois que nécessaire.',
+        },
+      ],
+    },
+    upi: {
+      title: 'QR code UPI gratuit',
+      description:
+        'Créez un QR code UPI à partir de votre identifiant UPI, avec un montant et une note si besoin. Gratuit, sans compte, fait sur votre appareil.',
+      h1: 'Générateur de QR code UPI',
+      name: 'QR code UPI',
+      card: 'Être payé en Inde avec un identifiant UPI.',
+      intro:
+        'Un QR code UPI ouvre l’app UPI du payeur avec votre identifiant et votre nom déjà remplis, ainsi que le montant et une note si vous les ajoutez. Le payeur vérifie le nom et saisit son code PIN. Un seul code imprimé peut être payé plusieurs fois.',
+      how: {
+        title: 'Comment créer un QR code UPI ?',
+        steps: [
+          'Saisissez votre identifiant UPI, comme nom@banque. Il se trouve dans le profil de votre app UPI.',
+          'Ajoutez le nom du bénéficiaire, puis le montant et une note si besoin.',
+          'Téléchargez le code, payez une petite somme depuis un autre téléphone pour le tester, puis imprimez-le.',
+        ],
+      },
+      tips: {
+        title: 'Conseils pour les codes UPI',
+        items: [
+          'Laissez le montant vide au comptoir d’un magasin : le payeur le saisit.',
+          'Testez le code avec deux ou trois apps UPI, surtout si vous fixez un montant.',
+          'Vérifiez vos panneaux de temps en temps : quelqu’un pourrait coller un autre code sur le vôtre.',
+        ],
+      },
+      faq: [
+        {
+          q: 'Fonctionne-t-il avec toutes les apps UPI ?',
+          a: 'Le code suit le format de lien UPI de la NPCI, que les apps UPI lisent. Chaque app peut ajouter ses limites, par exemple pour les codes avec un montant fixe : testez le vôtre avant d’en imprimer beaucoup.',
+        },
+        {
+          q: 'Pourquoi l’app dit-elle que la source n’est pas vérifiée ?',
+          a: 'Les codes créés par une banque ou une app de paiement peuvent porter une signature numérique. Un code que vous créez vous-même n’en a pas, et certaines apps affichent donc un avertissement. Le payeur doit vérifier le nom affiché.',
+        },
+        {
+          q: 'Puis-je partager mon identifiant UPI sans risque ?',
+          a: 'Il permet seulement de vous envoyer de l’argent. Personne ne peut en prélever sur votre compte avec lui. Et vous n’avez jamais à saisir votre code PIN pour recevoir un paiement.',
+        },
+      ],
+    },
+    'gs1-digital-link': {
+      title: 'QR code GS1 Digital Link gratuit',
+      description:
+        'Transformez votre GTIN en QR code GS1 Digital Link, avec lot, numéro de série et date d’expiration. Chiffre de contrôle vérifié, gratuit, privé.',
+      h1: 'Générateur GS1 Digital Link',
+      name: 'QR code GS1 Digital Link',
+      card: 'Un seul code produit pour téléphones et caisses.',
+      intro:
+        'Un GS1 Digital Link est une adresse web qui contient le GTIN de votre produit, le numéro sous son code-barres. Un téléphone l’ouvre comme un lien, et une caisse qui lit les QR codes y trouve le numéro du produit. Cette page écrit l’adresse comme la norme GS1 le demande, et le code ne passe jamais par nous.',
+      how: {
+        title: 'Comment créer un code GS1 Digital Link ?',
+        steps: [
+          'Saisissez le GTIN de votre produit : 8, 12, 13 ou 14 chiffres. Son chiffre de contrôle est vérifié.',
+          'Ajoutez le lot, le numéro de série ou la date d’expiration si vous les imprimez, et votre domaine s’il est prêt.',
+          'Téléchargez le code en SVG, PDF ou EPS pour votre emballage, et scannez une épreuve imprimée avant le tirage complet.',
+        ],
+      },
+      tips: {
+        title: 'Conseils pour les codes produits',
+        items: [
+          'Gardez aussi le code-barres habituel sur l’emballage, sauf si tous les magasins qui vendent votre produit confirment qu’ils scannent les QR codes.',
+          'Utilisez des modules foncés sur un fond clair uni, et laissez vide la marge autour du code.',
+          'Vous avez beaucoup de produits ? L’outil en masse accepte un fichier CSV avec une colonne gtin.',
+        ],
+      },
+      faq: [
+        {
+          q: 'Où obtenir un GTIN ?',
+          a: 'Auprès de l’organisation GS1 de votre pays, qui attribue à chaque entreprise sa propre série de numéros. Un numéro inventé peut appartenir au produit d’une autre entreprise : nous n’en générons donc jamais.',
+        },
+        {
+          q: 'Que voit une personne qui scanne le code ?',
+          a: 'Avec id.gs1.org, la page que GS1 affiche pour ce produit, ou les liens que votre entreprise a enregistrés auprès de GS1. Avec votre domaine, votre site doit répondre à cette adresse : préparez-la avant d’imprimer.',
+        },
+        {
+          q: 'Est-ce la même chose qu’un QR code dynamique ?',
+          a: 'Non. Le code contient une simple adresse avec le numéro du produit, sur le domaine de GS1 ou le vôtre. Il n’y a ni intermédiaire ni abonnement, et c’est le propriétaire du domaine qui décide de ce qui s’affiche.',
         },
       ],
     },

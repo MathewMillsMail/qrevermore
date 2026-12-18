@@ -22,6 +22,8 @@ export const en: BatchPage = {
       'The simplest file is a list of links, one per line. Add a second column to name each file, for example “Table 12” or a product reference.',
       'With a header row, the columns can be in any order: “url” (or “link”, “content”, “text”) for what the code holds, “name” for the file name and “caption” for a line of text printed under the code.',
       'Commas, semicolons and tabs all work, and accents are kept. A row that isn’t a valid link becomes a text code; up to 500 rows are made at once.',
+      'Optional “utm_source”, “utm_medium” and “utm_campaign” columns add campaign tags to each link, so you can tell the codes apart in your own analytics.',
+      'For products, a “gtin” column makes GS1 Digital Link codes, with optional “lot”, “serial”, “expiry” (2027-03-31) and “domain” columns. Format the GTINs as text in your spreadsheet, or it may drop the zeros at the start.',
     ],
   },
   faq: [
@@ -39,7 +41,7 @@ export const en: BatchPage = {
     },
     {
       q: 'Which format should I pick?',
-      a: 'PNG for documents, slides and websites; SVG or PDF for printers and design software, as they stay sharp at any size.',
+      a: 'PNG for documents, slides and websites; SVG or PDF for printers and design software, as they stay sharp at any size. JPEG or WebP when a website asks for them.',
     },
   ],
   home: 'QR code generator',

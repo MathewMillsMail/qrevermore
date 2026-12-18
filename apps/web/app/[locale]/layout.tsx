@@ -16,8 +16,10 @@ import {
   getLocaleConfig,
   isLocale,
 } from '@/i18n/config.ts';
+import { localizedPath } from '@/lib/alternates.ts';
 import { CF_BEACON, CF_BEACON_SRC } from '@/lib/analytics.ts';
 import { BRAND } from '@/lib/brand.ts';
+import { INSTALL_INIT_SCRIPT } from '@/lib/install.ts';
 import { isIndexable, publicEnv } from '@/lib/env.ts';
 import { inter, jetbrainsMono, notoSansArabic } from '@/lib/fonts.ts';
 import { organization } from '@/lib/seo/jsonld.ts';
@@ -43,6 +45,7 @@ export async function generateMetadata({ params }: LayoutProps<'/[locale]'>): Pr
     title: { default: `${BRAND.name} — ${t('metadata.title')}`, template: `%s | ${BRAND.name}` },
     description: t('metadata.description'),
     applicationName: BRAND.name,
+    manifest: localizedPath(locale as Locale, '/manifest.webmanifest'),
     robots: isIndexable ? { index: true, follow: true } : { index: false, follow: false },
     openGraph: {
       type: 'website',
@@ -72,7 +75,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
   return (
     <html lang={locale} dir={dir} className={fontClasses.join(' ')} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT + INSTALL_INIT_SCRIPT }} />
         <JsonLd data={organization(tEn('metadata.description'))} />
         {CF_BEACON && (
           // Cloudflare Web Analytics: cookieless visit counts, no consent needed.

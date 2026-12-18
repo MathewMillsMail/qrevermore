@@ -91,7 +91,19 @@ export const SHORTENERS: Readonly<Record<string, string>> = {
 };
 
 export type ReadKind =
-  'url' | 'wifi' | 'contact' | 'event' | 'email' | 'phone' | 'sms' | 'geo' | 'payment' | 'text';
+  | 'url'
+  | 'wifi'
+  | 'contact'
+  | 'event'
+  | 'email'
+  | 'phone'
+  | 'sms'
+  | 'geo'
+  | 'payment'
+  | 'swissBill'
+  | 'pix'
+  | 'upi'
+  | 'text';
 
 export type Durability =
   /** Points to a redirect service of a dynamic QR code generator. */
@@ -123,10 +135,14 @@ function lookup(list: Readonly<Record<string, string>>, host: string): string | 
   return null;
 }
 
+/** An EMV merchant code with the Pix account group, in any of the groups 26 to 51. */
+const PIX = /^000201.*0014br\.gov\.bcb\.pix/i;
+
 /** The link in a decoded text, or null. Bare domains ("qrco.de/abc") count as links. */
 function linkOf(text: string): URL | null {
   const trimmed = text.trim();
-  if (/\s/.test(trimmed)) return null;
+  // Without a space, a Pix code looks like a domain.
+  if (/\s/.test(trimmed) || PIX.test(trimmed)) return null;
   const candidate = /^https?:\/\//i.test(trimmed)
     ? trimmed
     : /^[a-z0-9-]+(\.[a-z0-9-]+)+(\/\S*)?$/i.test(trimmed)
@@ -152,6 +168,10 @@ function kindOf(text: string): ReadKind {
   if (upper.startsWith('GEO:')) return 'geo';
   // EPC069-12 SEPA credit transfer ("GiroCode").
   if (/^BCD\r?\n00[12]\r?\n/.test(text.trimStart())) return 'payment';
+  // Swiss Payment Standards: the code of a QR-bill.
+  if (/^SPC\r?\n0200\r?\n/.test(text.trimStart())) return 'swissBill';
+  if (PIX.test(text.trimStart())) return 'pix';
+  if (upper.startsWith('UPI://PAY')) return 'upi';
   return 'text';
 }
 

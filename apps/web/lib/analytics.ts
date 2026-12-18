@@ -1,3 +1,5 @@
+import type { QrFileFormat } from '@qrevermore/qr';
+
 /**
  * Audience measurement with Google Analytics 4, configured by NEXT_PUBLIC_GA_ID and off when it is
  * empty. Nothing is loaded and no cookie is set until the visitor accepts in the consent banner;
@@ -14,14 +16,14 @@ export type AnalyticsEvent =
       name: 'qr_downloaded';
       props: {
         type: string;
-        format: 'png' | 'svg' | 'pdf' | 'eps';
+        format: QrFileFormat;
         has_logo: boolean;
         preset: string;
       };
     }
   | { name: 'scan_check_failed'; props: { reason: string; fixable: boolean } }
   | { name: 'kit_downloaded'; props: { kit: string; type: string } }
-  | { name: 'batch_downloaded'; props: { count: number; format: 'png' | 'svg' | 'pdf' } }
+  | { name: 'batch_downloaded'; props: { count: number; format: Exclude<QrFileFormat, 'eps'> } }
   | { name: 'cloud_job'; props: { task: string; status: 'done' | 'error'; ms: number } };
 
 /** Google's script host: its origin also goes into the CSP (lib/security.ts). */

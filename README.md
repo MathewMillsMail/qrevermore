@@ -14,20 +14,25 @@ your device.
 **[Open QRevermore →](https://qrevermore.com)** · English, French, Spanish, German, Portuguese
 and Arabic.
 
-![The generator: a link with the restaurant template, its frame and the text under the code](docs/screenshots/generator.webp)
+![The generator: a link with the restaurant template and its frame, and the design tabs](docs/screenshots/generator.webp)
 
 ## Features
 
-- **13 content types**: link, text, Wi-Fi, contact card (vCard), email, SMS, phone, WhatsApp,
-  location, calendar event, social profiles, Google review and SEPA payment (EPC "GiroCode"),
-  each with its own page.
+- **17 content types**: link, text, Wi-Fi, contact card (vCard), email, SMS, phone, WhatsApp,
+  location, calendar event, social profiles, Google review, SEPA payment (EPC "GiroCode"),
+  Swiss QR-bill (with its payment part as a PDF), Pix, UPI and GS1 Digital Link products, each
+  with its own page.
 - **Design**: colors and gradients, dot and corner shapes (rounded, dots, diamonds, bars,
-  leaf…), a logo or an icon, a frame with a call to action, a line of text under the code,
-  8 trade templates (restaurant, café, hotel, shop, event, real estate, salon, reviews) and
-  styles saved on the device. Every design is checked: the preview tells you if it scans.
-- **Downloads**: PNG, SVG, PDF and EPS, vector and print-ready, made on the device.
-- **Print kits**: Wi-Fi card, table tent, business card and an A4 sheet of codes with cut lines,
-  with print size guidance (width in cm, scanning distance, pixels at 300 DPI).
+  leaf…), a logo or an icon, a frame with a call to action (or a round one), a line of
+  text under the code, 8 trade templates (restaurant, café, hotel, shop, event, real estate,
+  salon, reviews) and styles saved on the device. Every design is checked: the preview tells you
+  if it scans.
+- **Downloads**: PNG, JPEG and WebP at any size up to 4096 px, and SVG, PDF and EPS, vector and
+  print-ready, made on the device.
+- **Print kits**: Wi-Fi card, table tent, business card, an A4 sheet of codes and a sheet of round
+  or square stickers, with cut lines and print size guidance (width in cm, scanning distance,
+  pixels at 300 DPI).
+- **NFC tags**: Chrome on Android can write the content of a code to a tag, on the device.
 - **Bulk generator**: a CSV file (or a pasted list) to a ZIP of up to 500 codes.
 - **Robustness test**: a simulated field test (far away, blurred, dim light, damaged), and a
   one-click removal of tracking parameters for a smaller, sturdier code.
@@ -35,10 +40,12 @@ and Arabic.
   warns about dynamic QR services that can stop working and about links that look like phishing.
 - **Works offline** once visited (service worker), with no account and no tracking without
   consent.
+- **Installable app**: other apps can share a link, a text or an image with it, on the device
+  only. Its store pictures are made by `pnpm --filter @qrevermore/web app-screenshots`.
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/screenshots/print-kit.webp" alt="Print kit dialog: a table tent with its preview and print size guidance"></td>
+    <td width="50%"><img src="docs/screenshots/print-kit.webp" alt="Print kit dialog: a sheet of round stickers with its preview and print size guidance"></td>
     <td width="50%"><img src="docs/screenshots/reader.webp" alt="The QR code reader warning about a link that imitates PayPal"></td>
   </tr>
   <tr>

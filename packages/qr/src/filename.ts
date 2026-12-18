@@ -1,4 +1,5 @@
 import type { QrContent } from './payload/index.ts';
+import type { RasterFormat } from './png.ts';
 
 const MAX_SLUG = 32;
 
@@ -44,7 +45,13 @@ function hint(content: QrContent): string {
     case 'event':
       return content.title;
     case 'sepa':
+    case 'pix':
+    case 'upi':
       return content.name;
+    case 'swiss-qr-bill':
+      return content.debtor?.name.trim() || content.creditor.name;
+    case 'gs1-digital-link':
+      return content.gtin;
     case 'review':
       return 'google';
     case 'social':
@@ -53,10 +60,13 @@ function hint(content: QrContent): string {
 }
 
 /** Download formats. */
-export type QrFileFormat = 'png' | 'svg' | 'pdf' | 'eps';
+export type QrFileFormat = RasterFormat | 'svg' | 'pdf' | 'eps';
+
+/** The usual extension of a format. */
+export const fileExtension = (format: QrFileFormat) => (format === 'jpeg' ? 'jpg' : format);
 
 /** `qrevermore-<type>-<short-slug>.<ext>`, or `qrevermore-<type>.<ext>` when nothing fits a slug. */
-export function qrFileName(content: QrContent, extension: QrFileFormat): string {
+export function qrFileName(content: QrContent, format: QrFileFormat): string {
   const slug = slugify(hint(content));
-  return `qrevermore-${content.type}${slug ? `-${slug}` : ''}.${extension}`;
+  return `qrevermore-${content.type}${slug ? `-${slug}` : ''}.${fileExtension(format)}`;
 }

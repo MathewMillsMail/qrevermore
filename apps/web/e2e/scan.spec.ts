@@ -1,10 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
-import { type Page, expect, test } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 
-async function openCustomize(page: Page) {
-  await page.getByText('Customize', { exact: true }).click();
-  await expect(page.getByTestId('customize-panel')).toBeVisible();
-}
+import { openCustomize } from './helpers.ts';
 
 test('a code that scans says so', async ({ page }) => {
   await page.goto('/');
@@ -17,7 +14,7 @@ test('dots that are too light get a warning, and the one-click fix makes it scan
 }) => {
   await page.goto('/');
   await page.getByRole('textbox', { name: 'Website or link' }).fill('qrevermore.com/menu');
-  await openCustomize(page);
+  await openCustomize(page, 'Colors');
   await page.getByRole('textbox', { name: 'Hex code for Dots' }).fill('#d4d4d8');
   await page.getByRole('textbox', { name: 'Hex code for Corner frames' }).fill('#e4e4e7');
   await page.getByRole('textbox', { name: 'Hex code for Corner centers' }).fill('#e4e4e7');
@@ -32,7 +29,7 @@ test('dots that are too light get a warning, and the one-click fix makes it scan
 test('light dots on a dark background can be swapped back', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('textbox', { name: 'Website or link' }).fill('example.com');
-  await openCustomize(page);
+  await openCustomize(page, 'Colors');
   await page.getByRole('textbox', { name: 'Hex code for Background' }).fill('#111827');
   await page.getByRole('textbox', { name: 'Hex code for Dots' }).fill('#ffffff');
   await page.getByRole('textbox', { name: 'Hex code for Corner frames' }).fill('#ffffff');
@@ -50,7 +47,7 @@ test('light dots on a dark background can be swapped back', async ({ page }) => 
 test('the warning and its fix are accessible (RTL)', async ({ page }) => {
   await page.goto('/ar');
   await page.getByRole('textbox', { name: 'موقع ويب أو رابط' }).fill('example.com');
-  await page.getByText('تخصيص', { exact: true }).click();
+  await openCustomize(page, 'الألوان', 'تخصيص');
   await page.getByRole('textbox', { name: 'الرمز السداسي: النقاط' }).fill('#d4d4d8');
   await expect(page.getByTestId('scan-badge').getByRole('button')).toBeVisible();
   const results = await new AxeBuilder({ page })

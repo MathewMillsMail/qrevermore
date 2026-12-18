@@ -85,6 +85,8 @@ export function securityHeaders(options: SecurityOptions): Array<{ key: string; 
     { key: 'X-Frame-Options', value: 'DENY' },
     { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
     {
+      // Writing NFC tags (lib/generator/nfc.ts) has no entry here nor in the CSP: the browser only
+      // allows it in a top-level page over HTTPS, after asking.
       key: 'Permissions-Policy',
       value: [
         'accelerometer=()',

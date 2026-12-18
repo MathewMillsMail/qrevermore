@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test';
 
+import { openCustomize } from './helpers.ts';
+
 test.describe('with clipboard access', () => {
   test.skip(
     ({ browserName }) => browserName !== 'chromium',
@@ -12,7 +14,7 @@ test.describe('with clipboard access', () => {
     await page.getByRole('radio', { name: 'Wi-Fi' }).check();
     await page.getByRole('textbox', { name: 'Network name' }).fill('Home');
     await page.getByLabel('Password', { exact: true }).fill('secret123');
-    await page.getByText('Customize', { exact: true }).click();
+    await openCustomize(page);
     await page.getByRole('radio', { name: 'Ocean' }).check();
     await expect(page.getByTestId('scan-badge')).toHaveText('Checked: it scans.');
 
@@ -31,18 +33,8 @@ test.describe('with clipboard access', () => {
     await expect(other.getByLabel('Password', { exact: true })).toHaveValue('');
     await expect(other).toHaveURL(/\/$/);
     await other.getByLabel('Password', { exact: true }).fill('secret123');
-    await expect(other.getByTestId('scan-badge')).toHaveText('Checked: it scans.');
-    // The restored Wi-Fi form loads late and moves the layout; on a busy machine the click can
-    // land while the panel header is still moving, so open it until it is really open.
-    const customize = other.locator('details').filter({
-      has: other.getByText('Customize', { exact: true }),
-    });
-    await expect(async () => {
-      if (!(await customize.evaluate((d) => (d as HTMLDetailsElement).open))) {
-        await other.getByText('Customize', { exact: true }).click();
-      }
-      await expect(other.getByRole('radio', { name: 'Ocean' })).toBeChecked({ timeout: 2000 });
-    }).toPass();
+    await openCustomize(other);
+    await expect(other.getByRole('radio', { name: 'Ocean' })).toBeChecked();
   });
 
   test('the image is copied to the clipboard as a PNG', async ({ page }) => {

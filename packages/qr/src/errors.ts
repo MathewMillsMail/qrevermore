@@ -18,15 +18,32 @@ export type QrErrorCode =
   | 'INVALID_BIC'
   | 'INVALID_AMOUNT'
   | 'INVALID_PLACE_ID'
-  | 'INVALID_HANDLE';
+  | 'INVALID_HANDLE'
+  | 'NOT_SWISS_IBAN'
+  | 'QR_IBAN_CHF_ONLY'
+  | 'INVALID_QR_REFERENCE'
+  | 'INVALID_RF_REFERENCE'
+  | 'INCOMPLETE_ADDRESS'
+  | 'INVALID_COUNTRY'
+  | 'LATIN_ONLY'
+  | 'INVALID_PIX_KEY'
+  | 'MISSING_CITY'
+  | 'INVALID_TXID'
+  | 'INVALID_UPI_ID'
+  | 'INVALID_GTIN'
+  | 'INVALID_GS1_VALUE'
+  | 'INVALID_EXPIRY';
 
 export class QrError extends Error {
   readonly code: QrErrorCode;
+  /** The form field at fault, for types where several fields can fail the same way. */
+  readonly field: string | undefined;
 
-  constructor(code: QrErrorCode, message: string) {
+  constructor(code: QrErrorCode, message: string, field?: string) {
     super(message);
     this.name = 'QrError';
     this.code = code;
+    this.field = field;
   }
 }
 

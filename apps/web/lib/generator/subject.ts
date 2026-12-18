@@ -1,6 +1,7 @@
 import type { QrContent } from '@qrevermore/qr';
 
 import type { GenerateResult } from './result.ts';
+import { withoutUtm } from './utm.ts';
 
 /** Short, human description of what a code holds, for its text alternative. */
 export function subject(content: QrContent, payload: string): string {
@@ -34,7 +35,13 @@ export function subject(content: QrContent, payload: string): string {
     case 'review':
       return 'Google';
     case 'sepa':
+    case 'pix':
+    case 'upi':
       return content.name.trim();
+    case 'gs1-digital-link':
+      return content.gtin.trim();
+    case 'swiss-qr-bill':
+      return content.creditor.name.trim();
   }
 }
 
@@ -45,6 +52,8 @@ export function subject(content: QrContent, payload: string): string {
 export function captionOf(result: GenerateResult): string {
   if (result.status !== 'ready') return '';
   if (result.content.type === 'url')
-    return result.payload.replace(/^https?:\/\//i, '').replace(/\/$/, '');
+    return withoutUtm(result.payload)
+      .replace(/^https?:\/\//i, '')
+      .replace(/\/$/, '');
   return subject(result.content, result.payload);
 }

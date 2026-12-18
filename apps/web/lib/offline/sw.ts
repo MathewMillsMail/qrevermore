@@ -1,3 +1,5 @@
+import { SHARE_CACHE, SHARED_HASH, SHARED_IMAGE, sharedFragment } from './share.ts';
+
 /**
  * Offline mode: the service worker that scripts/pages-build.ts writes to out/sw.js.
  *
@@ -6,6 +8,8 @@
  * - Pages are network first: a visited page, and the tool pages the site asks to keep (`warm`
  *   message), are stored and served when the network fails, else the home page of the language.
  * - Each build has its own caches; the previous ones are removed when the new worker takes over.
+ * - What another app shares with the installed site (a link, a text, an image) is answered here:
+ *   it goes to the generator or the reader without leaving the device.
  * Nothing is sent anywhere: the worker only talks to the site's own origin.
  */
 
@@ -41,6 +45,8 @@ const PRECACHE = ${JSON.stringify(precache)};
 const LOCALES = ${JSON.stringify(locales)};
 const pageKey = ${pageKey.toString()};
 const homeOf = ${homeOf.toString()};
+const sharedFragment = ${sharedFragment.toString()};
+const SHARED = '${SHARE_CACHE}';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -58,7 +64,7 @@ self.addEventListener('activate', (event) => {
       .then((keys) =>
         Promise.all(
           keys
-            .filter((key) => key.startsWith('qrevermore-') && key !== STATIC && key !== PAGES)
+            .filter((key) => key.startsWith('qrevermore-') && key !== STATIC && key !== PAGES && key !== SHARED)
             .map((key) => caches.delete(key)),
         ),
       )
@@ -103,11 +109,42 @@ async function asset(request) {
   return response;
 }
 
+/** A share from another app: the image to the reader, the link or text to the generator. */
+async function share(request, path) {
+  const home = homeOf(path, LOCALES);
+  const prefix = home === '/' ? '' : home;
+  let target = home;
+  try {
+    const form = await request.formData();
+    const text = (name) => (typeof form.get(name) === 'string' ? form.get(name) : '');
+    const image = form.get('image');
+    if (image && typeof image !== 'string' && image.size) {
+      const cache = await caches.open(SHARED);
+      await cache.put(
+        '${SHARED_IMAGE}',
+        new Response(image, { headers: { 'content-type': image.type || 'image/png' } }),
+      );
+      target = prefix + '/qr-code-reader${SHARED_HASH}';
+    } else {
+      target = home + (sharedFragment(text('title'), text('text'), text('url')) || '');
+    }
+  } catch (error) {
+    // An unreadable share still opens the app.
+  }
+  return Response.redirect(new URL(target, self.location.origin).href, 303);
+}
+
 self.addEventListener('fetch', (event) => {
   const request = event.request;
-  if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  if (request.method === 'POST') {
+    const path = pageKey(request.url, self.location.origin);
+    const home = homeOf(path, LOCALES);
+    if (path === (home === '/' ? '' : home) + '/share') event.respondWith(share(request, path));
+    return;
+  }
+  if (request.method !== 'GET') return;
   if (url.pathname.startsWith('/_next/static/')) event.respondWith(asset(request));
   else if (request.mode === 'navigate') event.respondWith(page(request));
 });
