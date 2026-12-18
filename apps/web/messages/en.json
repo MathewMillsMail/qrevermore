@@ -19,6 +19,21 @@
     "menu": "Menu",
     "closeMenu": "Close the menu"
   },
+  "install": {
+    "button": "Install the app",
+    "short": "Install",
+    "ios": "On an iPhone or iPad: tap Share, then “Add to Home Screen”.",
+    "shortcuts": {
+      "wifi": "Wi-Fi code",
+      "link": "Link code",
+      "reader": "Read a QR code",
+      "batch": "Bulk codes"
+    },
+    "screenshots": {
+      "phone": "The generator on a phone",
+      "desktop": "The generator on a computer"
+    }
+  },
   "language": {
     "label": "Language: {language}. Change language",
     "suggestion": {

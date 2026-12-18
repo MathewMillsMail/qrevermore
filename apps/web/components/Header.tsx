@@ -1,9 +1,9 @@
 import { getTranslations } from 'next-intl/server';
-import type { ReactNode } from 'react';
 
 import { Link } from '@/i18n/navigation.ts';
 import { BRAND } from '@/lib/brand.ts';
 
+import { InstallApp } from './InstallApp.tsx';
 import { LanguageSwitcher } from './LanguageSwitcher.tsx';
 import { Logo } from './Logo.tsx';
 import { MobileMenu } from './MobileMenu.tsx';
@@ -12,10 +12,9 @@ import { ThemeToggle } from './ThemeToggle.tsx';
 
 /**
  * Logo, main pages, language and theme. On small screens the pages move to a menu sheet.
- * `install` is the place for the "Install the app" button: in the bar on large screens, at the
- * end of the sheet on small ones.
+ * "Install the app" is in the bar on large screens, at the end of the sheet on small ones.
  */
-export async function Header({ install }: { install?: ReactNode }) {
+export async function Header() {
   const t = await getTranslations();
   return (
     <header className="border-b border-zinc-200 dark:border-zinc-800">
@@ -29,10 +28,12 @@ export async function Header({ install }: { install?: ReactNode }) {
           <span className="hidden text-lg tracking-tight sm:inline">{BRAND.name}</span>
         </Link>
         <NavLinks className="hidden lg:flex" linkClass="px-3 text-sm" />
-        {install && <div className="hidden lg:block">{install}</div>}
+        <InstallApp compact />
         <LanguageSwitcher />
         <ThemeToggle />
-        <MobileMenu>{install}</MobileMenu>
+        <MobileMenu>
+          <InstallApp />
+        </MobileMenu>
       </div>
     </header>
   );

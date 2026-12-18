@@ -19,6 +19,21 @@
     "menu": "Menü",
     "closeMenu": "Menü schließen"
   },
+  "install": {
+    "button": "App installieren",
+    "short": "Installieren",
+    "ios": "Auf dem iPhone oder iPad: Tippen Sie auf „Teilen“, dann auf „Zum Home-Bildschirm“.",
+    "shortcuts": {
+      "wifi": "WLAN-Code",
+      "link": "Link-Code",
+      "reader": "QR-Code lesen",
+      "batch": "Viele Codes auf einmal"
+    },
+    "screenshots": {
+      "phone": "Der Generator auf dem Smartphone",
+      "desktop": "Der Generator am Computer"
+    }
+  },
   "language": {
     "label": "Sprache: {language}. Sprache ändern",
     "suggestion": {

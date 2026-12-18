@@ -15,6 +15,9 @@ All notable changes to this project are documented here. The format follows
   analytics; in the bulk tool, `utm_*` columns or one set of tags for every row.
 - JPEG and WebP downloads, in the generator and in the bulk tool, and a custom image width from
   128 to 4096 px. The saved image is read back to check that it scans.
+- Installable app: an install button (or the steps on an iPhone), shortcuts, and a manifest in each
+  language. Links, texts and images shared from other apps open in the generator or the reader,
+  even offline, and image files can be opened with the app on computers.
 
 ### Changed
 
