@@ -291,13 +291,16 @@ export function Generator({ initialType = 'url' }: { initialType?: QrContentType
     return `${window.location.origin}${window.location.pathname}${encodeDesign(state)}`;
   };
 
-  const health = (
-    <CodeHealth
-      result={result}
-      design={design}
-      url={state.type === 'url' ? state.url.url : null}
-      onUrl={(url) => dispatch({ kind: 'update', type: 'url', patch: { url } })}
-    />
+  // Its place is kept while it loads, so the download button never moves under a click.
+  const health = result.status === 'ready' && (
+    <div className="min-h-11">
+      <CodeHealth
+        result={result}
+        design={design}
+        url={state.type === 'url' ? state.url.url : null}
+        onUrl={(url) => dispatch({ kind: 'update', type: 'url', patch: { url } })}
+      />
+    </div>
   );
 
   const print =
