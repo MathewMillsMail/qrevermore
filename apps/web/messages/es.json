@@ -148,7 +148,8 @@
       "event": "Evento",
       "social": "Redes sociales",
       "review": "Reseña de Google",
-      "sepa": "Pago SEPA"
+      "sepa": "Pago SEPA",
+      "swiss-qr-bill": "QR-factura suiza"
     },
     "url": {
       "label": "Sitio web o enlace",
@@ -228,9 +229,16 @@
       "MISSING_PAYEE": "Escribe el nombre del beneficiario.",
       "INVALID_IBAN": "Este IBAN no es válido. Compruébalo con los datos de tu banco.",
       "INVALID_BIC": "Un BIC tiene 8 u 11 letras y cifras, como CAIXESBB.",
-      "INVALID_AMOUNT": "Escribe un importe en euros, como 25,00.",
+      "INVALID_AMOUNT": "Escribe un importe, como 25,00.",
       "INVALID_PLACE_ID": "Pega un ID de lugar (empieza por ChIJ…) o el enlace de reseñas de tu Perfil de Empresa en Google.",
-      "INVALID_HANDLE": "Escribe un nombre de usuario sin espacios o un enlace al perfil en esta red."
+      "INVALID_HANDLE": "Escribe un nombre de usuario sin espacios o un enlace al perfil en esta red.",
+      "NOT_SWISS_IBAN": "Una QR-factura solo admite IBAN de Suiza (CH) y Liechtenstein (LI).",
+      "QR_IBAN_CHF_ONLY": "Un QR-IBAN solo admite francos suizos. Elige CHF o usa tu IBAN normal.",
+      "INVALID_QR_REFERENCE": "Con un QR-IBAN, escribe la referencia QR de 27 cifras de tu banco o programa de facturación. Se comprueba la última cifra.",
+      "INVALID_RF_REFERENCE": "Escribe una referencia de acreedor que empiece por RF, o déjalo vacío. Las referencias QR solo van con un QR-IBAN.",
+      "INCOMPLETE_ADDRESS": "El nombre, el código postal y la localidad son obligatorios.",
+      "INVALID_COUNTRY": "Escribe el país con dos letras, como CH, LI o DE.",
+      "LATIN_ONLY": "Los bancos solo aceptan letras latinas en una QR-factura, sin emojis."
     },
     "preview": {
       "blank": "Esto es un ejemplo. Rellena el formulario para crear el tuyo.",
@@ -249,7 +257,8 @@
         "event": "Código QR del evento {value}",
         "social": "Código QR del perfil {value}",
         "review": "Código QR para dejar una reseña en {value}",
-        "sepa": "Código QR para pagar a {value} por transferencia SEPA"
+        "sepa": "Código QR para pagar a {value} por transferencia SEPA",
+        "swiss-qr-bill": "QR-factura suiza para pagar a {value}"
       },
       "example": "Ejemplo",
       "exampleAlt": "Código QR de ejemplo"
@@ -425,7 +434,8 @@
         "enable": "Mostrar una línea de texto bajo el código",
         "text": "Texto",
         "hint": "Si lo dejas vacío, muestra lo que abre el código, para quien no pueda escanearlo."
-      }
+      },
+      "fixed": "La norma fija el aspecto de este código: negro sobre blanco, 46 mm de ancho y con la cruz suiza en el centro. El logo, los colores y el marco están desactivados porque los bancos los rechazan."
     },
     "scan": {
       "ok": "Comprobado: se escanea.",
@@ -503,6 +513,36 @@
       "amountHint": "Déjalo vacío para que lo escriba quien paga.",
       "reference": "Referencia o concepto (opcional)",
       "referenceHint": "Una referencia de acreedor RF, o hasta 140 caracteres para el extracto de quien paga."
+    },
+    "swissBill": {
+      "iban": "IBAN o QR-IBAN",
+      "ibanHint": "La cuenta que recibe el dinero: CH o LI.",
+      "creditor": "Quién cobra",
+      "name": "Nombre o empresa",
+      "building": "Número",
+      "countryHint": "Dos letras: CH, LI, DE…",
+      "currency": "Moneda",
+      "amount": "Importe (opcional)",
+      "amountHint": "Déjalo vacío para que lo escriba quien paga.",
+      "qrRef": "Referencia QR",
+      "qrRefHint": "27 cifras, obligatoria con un QR-IBAN.",
+      "rfRef": "Referencia de acreedor (opcional)",
+      "rfRefHint": "Empieza por RF. Déjalo vacío si no usas ninguna.",
+      "message": "Información adicional (opcional)",
+      "messageHint": "Hasta 140 caracteres para quien paga, como un número de factura.",
+      "debtor": "Quién paga (opcional)",
+      "debtorHint": "Déjalo vacío y la factura tendrá un recuadro para rellenar a mano.",
+      "part": {
+        "open": "Sección de pago y recibo (PDF)",
+        "title": "Sección de pago y recibo",
+        "about": "La parte inferior de una factura suiza, 210 × 105 mm: el recibo a la izquierda y la sección de pago con su código de 46 mm a la derecha.",
+        "lang": "Idioma de la factura",
+        "page": "Página",
+        "a4": "Hoja A4, con la factura abajo",
+        "part": "Solo la factura, para añadirla a otra hoja",
+        "tip": "Imprime al 100 % en papel blanco, perforado si se va a pagar en una oficina de correos.",
+        "prev": "Vista previa de la sección de pago"
+      }
     },
     "share": {
       "share": "Compartir",
@@ -681,7 +721,8 @@
         "sms": "un SMS",
         "geo": "una ubicación",
         "payment": "un pago SEPA",
-        "text": "texto"
+        "text": "texto",
+        "swissBill": "una QR-factura suiza"
       },
       "durability": {
         "dynamic": {

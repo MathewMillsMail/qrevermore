@@ -527,5 +527,45 @@ export const fr: TypePagesContent = {
         },
       ],
     },
+    'swiss-qr-bill': {
+      title: 'QR-facture suisse gratuite, sans compte',
+      description:
+        'Créez une QR-facture suisse sans compte : IBAN ou QR-IBAN vérifié, section paiement et récépissé en PDF. Gratuit, privé, fait sur votre appareil.',
+      h1: 'Générateur de QR-facture suisse',
+      name: 'QR-facture suisse',
+      card: 'Payer une facture suisse en francs ou en euros.',
+      intro:
+        'Une QR-facture suisse porte un QR code avec tout ce qu’il faut pour la payer : le compte, le nom et l’adresse, le montant et la référence. Le payeur le scanne dans son app bancaire suisse, ou paie au guichet de la poste. Cette page crée le code et la section paiement avec son récépissé.',
+      how: {
+        title: 'Comment créer une QR-facture suisse ?',
+        steps: [
+          'Saisissez votre IBAN ou QR-IBAN, votre nom et votre adresse complète. Le compte est vérifié pendant la saisie.',
+          'Ajoutez le montant, la référence et la personne qui paie, ou laissez vide pour que le payeur complète.',
+          'Téléchargez la section paiement et le récépissé en PDF, ou le QR code seul à sa taille officielle.',
+        ],
+      },
+      tips: {
+        title: 'Conseils pour les QR-factures',
+        items: [
+          'Imprimez à 100 % : le code doit mesurer exactement 46 mm de large, sans ajustement à la page.',
+          'Scannez la facture avec votre propre app bancaire avant de l’envoyer, et vérifiez chaque ligne.',
+          'Utilisez du papier blanc, perforé si la facture peut être payée au guichet de la poste.',
+        ],
+      },
+      faq: [
+        {
+          q: 'Quelle différence entre un IBAN et un QR-IBAN ?',
+          a: 'Le QR-IBAN est un second numéro donné par votre banque pour les factures avec une référence QR de 27 chiffres, en francs uniquement. Avec votre IBAN normal, la référence est facultative et commence par RF.',
+        },
+        {
+          q: 'Les règles de novembre 2025 sont-elles respectées ?',
+          a: 'Oui. Seules les adresses structurées sont utilisées : rue, numéro, code postal, localité et pays ont chacun leur champ, comme les banques suisses l’exigent désormais. La mise en page suit la version 2.4 des directives de SIX.',
+        },
+        {
+          q: 'Puis-je ajouter mon logo ou mes couleurs ?',
+          a: 'Non. La norme impose un code noir sur blanc avec la croix suisse au centre, ces options sont donc désactivées ici. Votre logo peut figurer sur le reste de la facture.',
+        },
+      ],
+    },
   },
 };

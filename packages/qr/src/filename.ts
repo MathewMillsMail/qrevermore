@@ -46,6 +46,8 @@ function hint(content: QrContent): string {
       return content.title;
     case 'sepa':
       return content.name;
+    case 'swiss-qr-bill':
+      return content.debtor?.name.trim() || content.creditor.name;
     case 'review':
       return 'google';
     case 'social':

@@ -18,6 +18,9 @@ All notable changes to this project are documented here. The format follows
 - Installable app: an install button (or the steps on an iPhone), shortcuts, and a manifest in each
   language. Links, texts and images shared from other apps open in the generator or the reader,
   even offline, and image files can be opened with the app on computers.
+- Swiss QR-bill (`/swiss-qr-bill`, six languages): IBAN, QR-IBAN, references and addresses checked
+  against the SIX guidelines 2.4, the code with its Swiss cross at 46 mm, and the payment part with
+  receipt as a vector PDF in German, French, Italian, Romansh or English.
 
 ### Changed
 

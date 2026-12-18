@@ -93,6 +93,22 @@ const CONTENTS: Record<string, QrContent> = {
     iban: 'DE89370400440532013000',
     reference: 'RF18539007547034',
   },
+  'swiss qr-bill': {
+    type: 'swiss-qr-bill',
+    iban: 'CH44 3199 9123 0008 8901 2',
+    creditor: {
+      name: 'Max Muster & Söhne',
+      street: 'Musterstrasse',
+      building: '123',
+      postalCode: '8000',
+      city: 'Seldwyla',
+      country: 'CH',
+    },
+    amount: '1949.75',
+    currency: 'CHF',
+    reference: '21 00000 00003 13947 14300 09017',
+    message: 'Facture d’août n° 42',
+  },
   review: { type: 'review', placeId: 'ChIJN1t_tDeuEmsRUsoyG83frY4' },
   social: { type: 'social', network: 'tiktok', handle: '@marie.dupont' },
 };
@@ -263,5 +279,36 @@ describe.each(TEMPLATES.map((t) => [t.id, t] as const))('template %s', (_, templ
         expect(scan(svg, 1024), `${content.type}, logo ${Boolean(logo)}`).toBe(payload);
       }
     }
+  });
+});
+
+describe('Swiss QR-bill, with its cross', () => {
+  const party = (length: number) => ({
+    name: 'Élan '.repeat(length).trim().slice(0, 70),
+    street: 'Rue '.repeat(length).trim().slice(0, 70),
+    building: '12',
+    postalCode: '1003',
+    city: 'Lausanne',
+    country: 'CH',
+  });
+  it.each([
+    ['shortest', party(1), null, ''],
+    ['longest', party(20), party(20), 'Merci '.repeat(23).trim()],
+  ])('the %s bill scans back to its payload', (_, creditor, debtor, message) => {
+    const { payload, matrix, svg } = createQrSvg(
+      {
+        type: 'swiss-qr-bill',
+        iban: 'CH5204835012345671000',
+        creditor,
+        debtor,
+        message,
+        currency: 'CHF',
+      },
+      { foreground: '#000000', emblem: 'swiss-cross', quietZone: 8 },
+    );
+    expect(matrix.errorCorrection).toBe('M');
+    expect(matrix.version).toBeLessThanOrEqual(25);
+    expect(payload.split('\n')).toHaveLength(31);
+    expect(scan(svg, 1024)).toBe(payload);
   });
 });

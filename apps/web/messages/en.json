@@ -148,7 +148,8 @@
       "event": "Event",
       "social": "Social media",
       "review": "Google review",
-      "sepa": "SEPA payment"
+      "sepa": "SEPA payment",
+      "swiss-qr-bill": "Swiss QR-bill"
     },
     "url": {
       "label": "Website or link",
@@ -228,9 +229,16 @@
       "MISSING_PAYEE": "Enter the name of the beneficiary.",
       "INVALID_IBAN": "This IBAN isn’t valid. Check it against your bank details.",
       "INVALID_BIC": "A BIC has 8 or 11 letters and digits, like BNPAFRPP.",
-      "INVALID_AMOUNT": "Enter an amount in euros, like 25.00.",
+      "INVALID_AMOUNT": "Enter an amount, like 25.00.",
       "INVALID_PLACE_ID": "Paste a Place ID (it starts with ChIJ…) or the review link from your Google Business Profile.",
-      "INVALID_HANDLE": "Enter a username without spaces, or a link to the profile on this network."
+      "INVALID_HANDLE": "Enter a username without spaces, or a link to the profile on this network.",
+      "NOT_SWISS_IBAN": "Only Swiss (CH) and Liechtenstein (LI) IBANs work on a QR-bill.",
+      "QR_IBAN_CHF_ONLY": "A QR-IBAN only takes Swiss francs. Choose CHF, or use your normal IBAN.",
+      "INVALID_QR_REFERENCE": "With a QR-IBAN, enter the 27-digit QR reference from your bank or invoicing software. Its last digit is checked.",
+      "INVALID_RF_REFERENCE": "Enter a creditor reference that starts with RF, or leave it empty. QR references only work with a QR-IBAN.",
+      "INCOMPLETE_ADDRESS": "The name, postal code and town are all required.",
+      "INVALID_COUNTRY": "Enter the country as two letters, like CH, LI or DE.",
+      "LATIN_ONLY": "Banks only accept Latin letters on a QR-bill, without emoji."
     },
     "preview": {
       "blank": "This is an example. Fill in the form to make yours.",
@@ -249,7 +257,8 @@
         "event": "QR code for the event {value}",
         "social": "QR code for the profile {value}",
         "review": "QR code to review your place on {value}",
-        "sepa": "QR code to pay {value} by SEPA transfer"
+        "sepa": "QR code to pay {value} by SEPA transfer",
+        "swiss-qr-bill": "Swiss QR-bill to pay {value}"
       },
       "example": "Example",
       "exampleAlt": "Example QR code"
@@ -425,7 +434,8 @@
         "enable": "Show a line of text under the code",
         "text": "Text",
         "hint": "Left empty, it shows what the code opens, for people who can’t scan it."
-      }
+      },
+      "fixed": "The standard sets the look of this code: black on white, 46 mm wide, with the Swiss cross in the center. Logo, colors and frames are turned off because banks refuse them."
     },
     "scan": {
       "ok": "Checked: it scans.",
@@ -503,6 +513,36 @@
       "amountHint": "Leave it empty to let the payer type it.",
       "reference": "Reference or message (optional)",
       "referenceHint": "An RF creditor reference, or up to 140 characters for the payer’s statement."
+    },
+    "swissBill": {
+      "iban": "IBAN or QR-IBAN",
+      "ibanHint": "The account that receives the money: CH or LI.",
+      "creditor": "Who is paid",
+      "name": "Name or company",
+      "building": "Number",
+      "countryHint": "Two letters: CH, LI, DE…",
+      "currency": "Currency",
+      "amount": "Amount (optional)",
+      "amountHint": "Leave it empty to let the payer write it.",
+      "qrRef": "QR reference",
+      "qrRefHint": "27 digits, required with a QR-IBAN.",
+      "rfRef": "Creditor reference (optional)",
+      "rfRefHint": "It starts with RF. Leave it empty if you don’t use one.",
+      "message": "Additional information (optional)",
+      "messageHint": "Up to 140 characters for the payer, like an invoice number.",
+      "debtor": "Who pays (optional)",
+      "debtorHint": "Leave it empty and the bill has a box to fill in by hand.",
+      "part": {
+        "open": "Payment part with receipt (PDF)",
+        "title": "Payment part with receipt",
+        "about": "The bottom of a Swiss bill, 210 × 105 mm: the receipt on the left, the payment part with its 46 mm code on the right.",
+        "lang": "Language of the bill",
+        "page": "Page",
+        "a4": "A4 sheet, bill at the bottom",
+        "part": "Bill only, to add to an invoice",
+        "tip": "Print at 100 % on white paper, perforated if it will be paid at a post office counter.",
+        "prev": "Preview of the payment part"
+      }
     },
     "share": {
       "share": "Share",
@@ -681,7 +721,8 @@
         "sms": "a text message",
         "geo": "a location",
         "payment": "a SEPA payment",
-        "text": "text"
+        "text": "text",
+        "swissBill": "a Swiss QR-bill"
       },
       "durability": {
         "dynamic": {

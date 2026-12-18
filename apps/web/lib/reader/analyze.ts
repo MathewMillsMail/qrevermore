@@ -91,7 +91,17 @@ export const SHORTENERS: Readonly<Record<string, string>> = {
 };
 
 export type ReadKind =
-  'url' | 'wifi' | 'contact' | 'event' | 'email' | 'phone' | 'sms' | 'geo' | 'payment' | 'text';
+  | 'url'
+  | 'wifi'
+  | 'contact'
+  | 'event'
+  | 'email'
+  | 'phone'
+  | 'sms'
+  | 'geo'
+  | 'payment'
+  | 'swissBill'
+  | 'text';
 
 export type Durability =
   /** Points to a redirect service of a dynamic QR code generator. */
@@ -152,6 +162,8 @@ function kindOf(text: string): ReadKind {
   if (upper.startsWith('GEO:')) return 'geo';
   // EPC069-12 SEPA credit transfer ("GiroCode").
   if (/^BCD\r?\n00[12]\r?\n/.test(text.trimStart())) return 'payment';
+  // Swiss Payment Standards: the code of a QR-bill.
+  if (/^SPC\r?\n0200\r?\n/.test(text.trimStart())) return 'swissBill';
   return 'text';
 }
 

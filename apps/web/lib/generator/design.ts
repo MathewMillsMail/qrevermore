@@ -11,6 +11,7 @@ import {
   type GradientType,
   parseHex,
   PRESETS,
+  type QrContentType,
   type SvgOptions,
 } from '@qrevermore/qr';
 
@@ -59,6 +60,8 @@ export interface Design {
   quietZone: number;
   /** Width of PNG, JPEG and WebP files, in pixels. */
   pngSize: number;
+  /** Drawn over the center by standards that ask for it; never chosen by hand. */
+  emblem?: SvgOptions['emblem'];
 }
 
 export const DEFAULT_DESIGN: Design = {
@@ -79,6 +82,32 @@ export const DEFAULT_DESIGN: Design = {
   quietZone: DEFAULT_QUIET_ZONE,
   pngSize: 1024,
 };
+
+/** A type whose look is set by a standard: the design options don't apply to it. */
+export const hasFixedDesign = (type: QrContentType) => type === 'swiss-qr-bill';
+
+/**
+ * The design a code is drawn with. A Swiss QR-bill is black on white with the Swiss cross and error
+ * correction M, whatever the design chosen for the other types, which is kept.
+ */
+export const designFor = (type: QrContentType, design: Design): Design =>
+  hasFixedDesign(type)
+    ? {
+        ...DEFAULT_DESIGN,
+        preset: null,
+        foreground: '#000000',
+        background: '#ffffff',
+        eyeColor: '#000000',
+        eyeInnerColor: '#000000',
+        dotStyle: 'square',
+        eyeStyle: 'square',
+        eyeInnerStyle: 'square',
+        errorCorrection: 'M',
+        quietZone: 8,
+        pngSize: design.pngSize,
+        emblem: 'swiss-cross',
+      }
+    : design;
 
 /** Fields that belong to a preset: changing one of them leaves the preset. */
 const PRESET_FIELDS = [
@@ -159,6 +188,7 @@ export function svgOptionsOf(design: Design, autoCaption = ''): SvgOptions {
     eyeStyle: design.eyeStyle,
     eyeInnerStyle: design.eyeInnerStyle,
     quietZone: design.quietZone,
+    emblem: design.emblem ?? null,
     logo: design.logo
       ? { src: design.logo.src, size: design.logo.size, plate: design.logo.plate }
       : null,

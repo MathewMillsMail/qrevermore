@@ -82,6 +82,8 @@ export interface SvgOptions {
    * Up to 80 characters; empty or null draws nothing.
    */
   caption?: string | null;
+  /** `swiss-cross`: the black and white cross banks expect in the center of a Swiss QR-bill. */
+  emblem?: 'swiss-cross' | null;
 }
 
 export interface FrameOptions {
@@ -98,6 +100,9 @@ export const MAX_CAPTION = 80;
 export const FRAME_FONT =
   "Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Arabic', 'Geeza Pro', Arial, sans-serif";
 
+export const fontFamilyOf = (item: { font?: 'helvetica' }) =>
+  item.font ? "Helvetica, Arial, 'Liberation Sans', sans-serif" : FRAME_FONT;
+
 /** A flat color or a two-stop gradient, in the drawing's coordinates. */
 export type Paint =
   | string
@@ -113,8 +118,20 @@ export type SceneItem =
   /** The background, from (0, 0). */
   | { kind: 'rect'; width: number; height: number; fill: string }
   | { kind: 'image'; x: number; y: number; width: number; height: number; src: string }
-  /** One line of bold text, centered on (x, y) both ways. */
-  | { kind: 'text'; x: number; y: number; size: number; text: string; fill: string }
+  /** One line of text: bold, in the page's font and centered on (x, y) both ways by default. */
+  | {
+      kind: 'text';
+      x: number;
+      y: number;
+      size: number;
+      text: string;
+      fill: string;
+      /** What x is: the start, the middle (default) or the end of the line. */
+      align?: 'start' | 'middle' | 'end';
+      weight?: 400 | 700;
+      /** Helvetica or a font with the same widths, for forms that require it. */
+      font?: 'helvetica';
+    }
   /** Items moved by (dx, dy), scaled by `scale` (1) and turned upside down when `flip`. */
   | { kind: 'group'; dx: number; dy: number; scale?: number; flip?: boolean; items: SceneItem[] };
 
@@ -451,6 +468,19 @@ export function drawQr(matrix: QrMatrix, options: SvgOptions = {}): Scene {
     });
   }
 
+  if (options.emblem) {
+    // 7 mm on a code 46 mm wide: the cross, its black square and a white edge.
+    const unit = size / 46;
+    const c = total / 2;
+    const rect = (w: number, h: number) =>
+      roundedRect(c - (w * unit) / 2, c - (h * unit) / 2, w * unit, h * unit, 0);
+    code.push(
+      { kind: 'path', d: rect(7, 7), fill: '#ffffff' },
+      { kind: 'path', d: rect(6, 6), fill: '#000000' },
+      { kind: 'path', d: rect(3.9, 1.2) + rect(1.2, 3.9), fill: '#ffffff' },
+    );
+  }
+
   const crisp = dotStyle === 'square' && eyeStyle === 'square' && eyeInnerStyle === 'square';
 
   // The caption sits under the code, in the lower part of the quiet zone and a band below it:
@@ -536,7 +566,7 @@ function svgItems(items: SceneItem[], defs: string[]): string {
         case 'image':
           return `<image href="${item.src}" x="${n(item.x)}" y="${n(item.y)}" width="${n(item.width)}" height="${n(item.height)}" preserveAspectRatio="xMidYMid meet"/>`;
         case 'text':
-          return `<text x="${n(item.x)}" y="${n(item.y)}" fill="${item.fill}" font-family="${FRAME_FONT}" font-size="${n(item.size)}" font-weight="700" text-anchor="middle" dominant-baseline="central">${escapeXml(item.text)}</text>`;
+          return `<text x="${n(item.x)}" y="${n(item.y)}" fill="${item.fill}" font-family="${fontFamilyOf(item)}" font-size="${n(item.size)}" font-weight="${item.weight ?? 700}" text-anchor="${item.align ?? 'middle'}" dominant-baseline="central">${escapeXml(item.text)}</text>`;
         case 'group':
           return `<g transform="${groupTransform(item)}">${svgItems(item.items, defs)}</g>`;
       }

@@ -527,5 +527,45 @@ export const pt: TypePagesContent = {
         },
       ],
     },
+    'swiss-qr-bill': {
+      title: 'QR-fatura suíça grátis, sem cadastro',
+      description:
+        'Crie uma QR-fatura suíça sem cadastro: IBAN ou QR-IBAN verificado, seção de pagamento e recibo em PDF. Grátis, privado, feito no seu aparelho.',
+      h1: 'Gerador de QR-fatura suíça',
+      name: 'QR-fatura suíça',
+      card: 'Pagar uma fatura suíça em francos ou euros.',
+      intro:
+        'Uma QR-fatura suíça traz um QR code com tudo o que é preciso para pagar: a conta, o nome e o endereço, o valor e a referência. Quem paga escaneia com o app de um banco suíço ou paga no balcão dos correios. Esta página cria o código e a seção de pagamento com o recibo.',
+      how: {
+        title: 'Como criar uma QR-fatura suíça?',
+        steps: [
+          'Digite o seu IBAN ou QR-IBAN, o seu nome e o endereço completo. A conta é verificada enquanto você digita.',
+          'Adicione o valor, a referência e quem paga, ou deixe vazio para quem paga preencher.',
+          'Baixe a seção de pagamento e o recibo em PDF, ou só o QR code no tamanho oficial.',
+        ],
+      },
+      tips: {
+        title: 'Dicas para QR-faturas',
+        items: [
+          'Imprima a 100 %: o código deve ter exatamente 46 mm de largura, sem ajustar à página.',
+          'Escaneie a fatura com o app do seu banco antes de enviar e confira cada linha.',
+          'Use papel branco, perfurado se a fatura puder ser paga no balcão dos correios.',
+        ],
+      },
+      faq: [
+        {
+          q: 'Qual é a diferença entre IBAN e QR-IBAN?',
+          a: 'O QR-IBAN é um segundo número que o banco fornece para faturas com uma referência QR de 27 dígitos, só em francos. Com o seu IBAN normal, a referência é opcional e começa com RF.',
+        },
+        {
+          q: 'Segue as regras de novembro de 2025?',
+          a: 'Sim. Só são usados endereços estruturados: rua, número, código postal, cidade e país têm cada um o seu campo, como os bancos suíços exigem agora. O layout segue a versão 2.4 das diretrizes da SIX.',
+        },
+        {
+          q: 'Posso usar o meu logo ou as minhas cores?',
+          a: 'Não. O padrão pede um código preto no branco com a cruz suíça no centro, por isso essas opções ficam desativadas aqui. O seu logo pode ir no resto da fatura.',
+        },
+      ],
+    },
   },
 };

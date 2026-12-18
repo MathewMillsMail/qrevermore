@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   applyPreset,
   DEFAULT_DESIGN,
+  designFor,
   errorCorrectionOf,
   newLogo,
   svgOptionsOf,
@@ -12,6 +13,21 @@ import {
 const LOGO = newLogo('data:image/png;base64,AAAA', 'logo.png');
 
 describe('design', () => {
+  it('is fixed by the standard for a Swiss QR-bill, but for the image size', () => {
+    const mine = { ...DEFAULT_DESIGN, foreground: '#a21caf', frame: { text: 'Pay', color: null } };
+    expect(designFor('url', mine)).toBe(mine);
+    const options = svgOptionsOf(designFor('swiss-qr-bill', { ...mine, pngSize: 2048 }));
+    expect(options).toMatchObject({
+      foreground: '#000000',
+      background: '#ffffff',
+      emblem: 'swiss-cross',
+      logo: null,
+      frame: null,
+      gradient: null,
+    });
+    expect(designFor('swiss-qr-bill', { ...mine, pngSize: 2048 }).pngSize).toBe(2048);
+  });
+
   it('starts from the first preset, without a logo', () => {
     expect(DEFAULT_DESIGN).toMatchObject({ preset: 'soft', dotStyle: 'rounded', logo: null });
   });
