@@ -14,7 +14,7 @@ your device.
 **[Open QRevermore →](https://qrevermore.com)** · English, French, Spanish, German, Portuguese
 and Arabic.
 
-![The generator: a link with the restaurant template, its frame and the text under the code](docs/screenshots/generator.webp)
+![The generator: a link with the restaurant template and its frame, and the design tabs](docs/screenshots/generator.webp)
 
 ## Features
 
@@ -23,9 +23,10 @@ and Arabic.
   Swiss QR-bill (with its payment part as a PDF), Pix, UPI and GS1 Digital Link products, each
   with its own page.
 - **Design**: colors and gradients, dot and corner shapes (rounded, dots, diamonds, bars,
-  leaf…), a logo or an icon, a frame with a call to action (or a round one), a line of text under the code,
-  8 trade templates (restaurant, café, hotel, shop, event, real estate, salon, reviews) and
-  styles saved on the device. Every design is checked: the preview tells you if it scans.
+  leaf…), a logo or an icon, a frame with a call to action (or a round one), a line of
+  text under the code, 8 trade templates (restaurant, café, hotel, shop, event, real estate,
+  salon, reviews) and styles saved on the device. Every design is checked: the preview tells you
+  if it scans.
 - **Downloads**: PNG, JPEG and WebP at any size up to 4096 px, and SVG, PDF and EPS, vector and
   print-ready, made on the device.
 - **Print kits**: Wi-Fi card, table tent, business card, an A4 sheet of codes and a sheet of round
@@ -44,7 +45,7 @@ and Arabic.
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/screenshots/print-kit.webp" alt="Print kit dialog: a table tent with its preview and print size guidance"></td>
+    <td width="50%"><img src="docs/screenshots/print-kit.webp" alt="Print kit dialog: a sheet of round stickers with its preview and print size guidance"></td>
     <td width="50%"><img src="docs/screenshots/reader.webp" alt="The QR code reader warning about a link that imitates PayPal"></td>
   </tr>
   <tr>
