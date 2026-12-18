@@ -24,6 +24,8 @@ All notable changes to this project are documented here. The format follows
 - Pix (`/pix`) and UPI (`/upi`) payment codes, in six languages: static codes made from a Pix key
   (phone, email, CPF, CNPJ with or without letters, random key) or a UPI ID, with the keys checked.
   The reader recognizes both.
+- GS1 Digital Link product codes (`/gs1-digital-link`, six languages): GTIN with its check digit,
+  batch, serial number, expiry date and an optional own domain; in the bulk tool, a `gtin` column.
 
 ### Changed
 

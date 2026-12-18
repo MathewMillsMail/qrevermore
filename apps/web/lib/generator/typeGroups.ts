@@ -20,6 +20,7 @@ export const TYPE_GROUPS = [
   { id: 'places', types: ['location', 'event', 'review'] },
   { id: 'social', types: ['social'] },
   { id: 'payments', types: ['sepa', 'swiss-qr-bill', 'pix', 'upi'] },
+  { id: 'products', types: ['gs1-digital-link'] },
 ] as const satisfies ReadonlyArray<{ id: string; types: readonly QrContentType[] }>;
 
 /** The groups behind "More types", without the featured types and without empty groups. */

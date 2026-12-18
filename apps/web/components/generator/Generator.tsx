@@ -89,6 +89,9 @@ const PixForm = dynamic(() => import('./forms/PaymentForms.tsx').then((m) => m.P
 const UpiForm = dynamic(() => import('./forms/PaymentForms.tsx').then((m) => m.UpiForm), {
   loading: placeholder('h-[392px]'),
 });
+const ProductForm = dynamic(() => import('./forms/ProductForm.tsx'), {
+  loading: placeholder('h-[560px] sm:h-[440px]'),
+});
 const EventForm = dynamic(() => import('./forms/PlaceForms.tsx').then((m) => m.EventForm), {
   loading: placeholder('h-[558px] sm:h-[470px]'),
 });
@@ -367,6 +370,13 @@ export function Generator({ initialType = 'url' }: { initialType?: QrContentType
           )}
           {state.type === 'upi' && (
             <UpiForm values={state.upi} onChange={update('upi')} {...formProps} />
+          )}
+          {state.type === 'gs1-digital-link' && (
+            <ProductForm
+              values={state['gs1-digital-link']}
+              onChange={update('gs1-digital-link')}
+              {...formProps}
+            />
           )}
           {hasFixedDesign(state.type) ? (
             <p

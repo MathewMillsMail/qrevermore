@@ -10,6 +10,7 @@ import {
 } from './contact.ts';
 import { buildEvent, type EventContent } from './event.ts';
 import { buildSepa, type SepaContent } from './payment.ts';
+import { buildGs1, type Gs1Content } from './gs1.ts';
 import { buildPix, type PixContent } from './pix.ts';
 import { buildLocation, type LocationContent } from './place.ts';
 import { buildReview, type ReviewContent } from './review.ts';
@@ -23,6 +24,7 @@ import { buildWifi, type WifiContent } from './wifi.ts';
 
 export * from './contact.ts';
 export * from './event.ts';
+export * from './gs1.ts';
 export * from './payment.ts';
 export * from './pix.ts';
 export * from './place.ts';
@@ -51,6 +53,7 @@ export type QrContent =
   | ({ type: 'swiss-qr-bill' } & SwissBillContent)
   | ({ type: 'pix' } & PixContent)
   | ({ type: 'upi' } & UpiContent)
+  | ({ type: 'gs1-digital-link' } & Gs1Content)
   | ({ type: 'review' } & ReviewContent)
   | ({ type: 'social' } & SocialContent);
 
@@ -74,6 +77,7 @@ export const CONTENT_TYPES = [
   'swiss-qr-bill',
   'pix',
   'upi',
+  'gs1-digital-link',
 ] as const satisfies readonly QrContentType[];
 
 /** The exact string stored in the QR code for a given content. */
@@ -107,6 +111,8 @@ export function buildPayload(content: QrContent): string {
       return buildPix(content);
     case 'upi':
       return buildUpi(content);
+    case 'gs1-digital-link':
+      return buildGs1(content);
     case 'review':
       return buildReview(content);
     case 'social':

@@ -97,6 +97,7 @@ describe('hreflang and sitemap', () => {
       '/swiss-qr-bill',
       '/pix',
       '/upi',
+      '/gs1-digital-link',
       '/qr-code-reader',
       '/batch',
       '/guides',
@@ -120,7 +121,7 @@ describe('hreflang and sitemap', () => {
       ar: 'http://localhost:3000/ar',
       'x-default': 'http://localhost:3000/',
     });
-    expect(entries).toHaveLength(31 * 6);
+    expect(entries).toHaveLength(32 * 6);
     for (const entry of entries) expect(entry.lastModified).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 });

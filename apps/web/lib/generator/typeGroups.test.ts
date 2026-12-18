@@ -17,6 +17,12 @@ describe('type groups', () => {
   });
 
   it('leave out empty groups', () => {
-    expect(MORE_GROUPS.map(({ id }) => id)).toEqual(['messages', 'places', 'social', 'payments']);
+    expect(MORE_GROUPS.map(({ id }) => id)).toEqual([
+      'messages',
+      'places',
+      'social',
+      'payments',
+      'products',
+    ]);
   });
 });

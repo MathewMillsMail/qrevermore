@@ -23,6 +23,7 @@ export const de: BatchPage = {
       'Mit einer Kopfzeile dürfen die Spalten in beliebiger Reihenfolge stehen: „url“ (oder „link“, „inhalt“, „text“) für den Inhalt des Codes, „dateiname“ oder „name“ für den Dateinamen und „beschriftung“ für eine Textzeile unter dem Code.',
       'Kommas, Semikolons und Tabulatoren funktionieren, Umlaute bleiben erhalten. Eine Zeile ohne gültigen Link wird zu einem Textcode; bis zu 500 Zeilen werden auf einmal erstellt.',
       'Die optionalen Spalten „utm_source“, „utm_medium“ und „utm_campaign“ ergänzen jeden Link um Kampagnen-Tags, damit Sie die Codes in Ihrer eigenen Statistik unterscheiden können.',
+      'Für Produkte erstellt eine Spalte „gtin“ GS1-Digital-Link-Codes, mit den optionalen Spalten „lot“, „serial“, „expiry“ (2027-03-31) und „domain“. Formatieren Sie die GTINs in Ihrer Tabelle als Text, sonst können Nullen am Anfang verloren gehen.',
     ],
   },
   faq: [

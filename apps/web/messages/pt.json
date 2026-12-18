@@ -133,7 +133,8 @@
       "messages": "Mensagens",
       "places": "Locais e eventos",
       "social": "Redes sociais",
-      "payments": "Pagamentos"
+      "payments": "Pagamentos",
+      "products": "Produtos"
     },
     "types": {
       "url": "Link",
@@ -151,7 +152,8 @@
       "sepa": "Pagamento SEPA",
       "swiss-qr-bill": "QR-fatura suíça",
       "pix": "Pix",
-      "upi": "UPI (Índia)"
+      "upi": "UPI (Índia)",
+      "gs1-digital-link": "Produto (GS1)"
     },
     "url": {
       "label": "Site ou link",
@@ -244,7 +246,10 @@
       "INVALID_PIX_KEY": "Esta chave Pix não é válida. Confira cada caractere ou escolha outro tipo de chave.",
       "MISSING_CITY": "Digite a cidade de quem recebe.",
       "INVALID_TXID": "Use até 25 letras e números, sem espaços nem acentos.",
-      "INVALID_UPI_ID": "Digite um ID UPI, como nome@banco."
+      "INVALID_UPI_ID": "Digite um ID UPI, como nome@banco.",
+      "INVALID_GTIN": "Este GTIN não é válido. Ele tem 8, 12, 13 ou 14 dígitos, e o último é um dígito verificador.",
+      "INVALID_GS1_VALUE": "Use até 20 letras, números ou sinais simples, sem espaços nem acentos.",
+      "INVALID_EXPIRY": "Digite uma data real, como 2027-03-31."
     },
     "preview": {
       "blank": "Este é um exemplo. Preencha o formulário para criar o seu.",
@@ -266,7 +271,8 @@
         "sepa": "QR code para pagar {value} por transferência SEPA",
         "swiss-qr-bill": "QR-fatura suíça para pagar {value}",
         "pix": "QR code para pagar {value} com Pix",
-        "upi": "QR code para pagar {value} com UPI"
+        "upi": "QR code para pagar {value} com UPI",
+        "gs1-digital-link": "QR code do produto {value}"
       },
       "example": "Exemplo",
       "exampleAlt": "QR code de exemplo"
@@ -580,6 +586,16 @@
       "amountHint": "Deixe vazio para quem paga digitar.",
       "note": "Nota (opcional)"
     },
+    "gs1": {
+      "gtin": "GTIN (o número abaixo do código de barras)",
+      "gtinHint": "8, 12, 13 ou 14 dígitos. Ele vem com a filiação à GS1: não podemos inventar um para você.",
+      "getGtin": "Obter um GTIN na GS1",
+      "lot": "Lote (opcional)",
+      "serial": "Número de série (opcional)",
+      "expiry": "Data de validade (opcional)",
+      "domain": "Seu domínio (opcional)",
+      "domainHint": "Deixe vazio para usar id.gs1.org, o endereço da GS1."
+    },
     "share": {
       "share": "Compartilhar",
       "shared": "Compartilhado",
@@ -802,7 +818,7 @@
     "tool": {
       "label": "Gerador de QR codes em massa",
       "list": "Links ou CSV, um código por linha",
-      "hint": "Cole links ou texto, um por linha, ou um CSV com as colunas url, nome e legenda. Até {max} linhas. As colunas utm_source, utm_medium e utm_campaign etiquetam cada link.",
+      "hint": "Cole links ou texto, um por linha, ou um CSV com as colunas url, nome e legenda. Até {max} linhas. As colunas utm_source, utm_medium e utm_campaign etiquetam cada link. Uma coluna gtin (com lot, serial e expiry) cria códigos de produto GS1.",
       "file": "Abrir um arquivo CSV",
       "example": "Carregar um exemplo",
       "fileTooBig": "Este arquivo é grande demais: uma lista de links pesa bem menos de 2 MB.",

@@ -38,6 +38,8 @@ export function subject(content: QrContent, payload: string): string {
     case 'pix':
     case 'upi':
       return content.name.trim();
+    case 'gs1-digital-link':
+      return content.gtin.trim();
     case 'swiss-qr-bill':
       return content.creditor.name.trim();
   }

@@ -133,7 +133,8 @@
       "messages": "Messages",
       "places": "Places and events",
       "social": "Social",
-      "payments": "Payments"
+      "payments": "Payments",
+      "products": "Products"
     },
     "types": {
       "url": "Link",
@@ -151,7 +152,8 @@
       "sepa": "SEPA payment",
       "swiss-qr-bill": "Swiss QR-bill",
       "pix": "Pix (Brazil)",
-      "upi": "UPI (India)"
+      "upi": "UPI (India)",
+      "gs1-digital-link": "Product (GS1)"
     },
     "url": {
       "label": "Website or link",
@@ -244,7 +246,10 @@
       "INVALID_PIX_KEY": "This Pix key isn’t valid. Check every character, or choose another kind of key.",
       "MISSING_CITY": "Enter the city of the receiver.",
       "INVALID_TXID": "Use up to 25 letters and digits, without spaces or accents.",
-      "INVALID_UPI_ID": "Enter a UPI ID, like name@bank."
+      "INVALID_UPI_ID": "Enter a UPI ID, like name@bank.",
+      "INVALID_GTIN": "This GTIN isn’t valid. It has 8, 12, 13 or 14 digits, and the last one is a check digit.",
+      "INVALID_GS1_VALUE": "Use up to 20 letters, digits or simple signs, without spaces or accents.",
+      "INVALID_EXPIRY": "Enter a real date, like 2027-03-31."
     },
     "preview": {
       "blank": "This is an example. Fill in the form to make yours.",
@@ -266,7 +271,8 @@
         "sepa": "QR code to pay {value} by SEPA transfer",
         "swiss-qr-bill": "Swiss QR-bill to pay {value}",
         "pix": "QR code to pay {value} by Pix",
-        "upi": "QR code to pay {value} by UPI"
+        "upi": "QR code to pay {value} by UPI",
+        "gs1-digital-link": "Product QR code for {value}"
       },
       "example": "Example",
       "exampleAlt": "Example QR code"
@@ -580,6 +586,16 @@
       "amountHint": "Leave it empty to let the payer type it.",
       "note": "Note (optional)"
     },
+    "gs1": {
+      "gtin": "GTIN (the number under the barcode)",
+      "gtinHint": "8, 12, 13 or 14 digits. It comes with a GS1 membership: we can’t make one up for you.",
+      "getGtin": "Get a GTIN from GS1",
+      "lot": "Batch or lot (optional)",
+      "serial": "Serial number (optional)",
+      "expiry": "Expiry date (optional)",
+      "domain": "Your domain (optional)",
+      "domainHint": "Leave it empty to use id.gs1.org, GS1’s own address."
+    },
     "share": {
       "share": "Share",
       "shared": "Shared",
@@ -802,7 +818,7 @@
     "tool": {
       "label": "Bulk QR code generator",
       "list": "Links or CSV, one code per row",
-      "hint": "Paste links or text, one per line, or a CSV with url, name and caption columns. Up to {max} rows. utm_source, utm_medium and utm_campaign columns tag each link.",
+      "hint": "Paste links or text, one per line, or a CSV with url, name and caption columns. Up to {max} rows. utm_source, utm_medium and utm_campaign columns tag each link. A gtin column (with lot, serial and expiry) makes GS1 product codes.",
       "file": "Open a CSV file",
       "example": "Load an example",
       "fileTooBig": "This file is too large: a list of links weighs much less than 2 MB.",

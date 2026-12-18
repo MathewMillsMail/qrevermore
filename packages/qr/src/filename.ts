@@ -50,6 +50,8 @@ function hint(content: QrContent): string {
       return content.name;
     case 'swiss-qr-bill':
       return content.debtor?.name.trim() || content.creditor.name;
+    case 'gs1-digital-link':
+      return content.gtin;
     case 'review':
       return 'google';
     case 'social':

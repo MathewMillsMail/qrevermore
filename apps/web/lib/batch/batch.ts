@@ -27,6 +27,16 @@ const UTM_HEADERS: Record<keyof UtmTags, RegExp> = {
   utmContent: /^utm_content$/i,
 };
 
+/** Product columns: a row with a GTIN becomes a GS1 Digital Link. */
+const PRODUCT_HEADERS = {
+  gtin: /^(?:gtin|ean|upc)$/i,
+  lot: /^(?:lot|batch|batch_lot)$/i,
+  serial: /^(?:serial|serial_number)$/i,
+  expiry: /^(?:expiry|expiry_date)$/i,
+  domain: /^domain$/i,
+} as const;
+const PRODUCT_KEYS = Object.keys(PRODUCT_HEADERS) as Array<keyof typeof PRODUCT_HEADERS>;
+
 export interface BatchRow {
   /** Line number in the file, from 1, for error messages. */
   line: number;
@@ -78,13 +88,17 @@ export function planBatch(text: string, tags: UtmTags = NO_UTM): BatchPlan {
       CONTENT_HEADERS.test(cell.trim()) ||
       NAME_HEADERS.test(cell.trim()) ||
       CAPTION_HEADERS.test(cell.trim()) ||
+      PRODUCT_HEADERS.gtin.test(cell.trim()) ||
       UTM_KEYS.some((key) => UTM_HEADERS[key].test(cell.trim())),
   );
   const find = (pattern: RegExp) => (header ? first.findIndex((c) => pattern.test(c.trim())) : -1);
   const utmColumns = UTM_KEYS.map((key) => [key, find(UTM_HEADERS[key])] as const).filter(
     ([, column]) => column >= 0,
   );
-  const contentColumn = Math.max(0, find(CONTENT_HEADERS));
+  const productColumns = PRODUCT_KEYS.map((key) => [key, find(PRODUCT_HEADERS[key])] as const);
+  const hasGtin = find(PRODUCT_HEADERS.gtin) >= 0;
+  // In a file of products, a row without a GTIN only has content if a column is named so.
+  const contentColumn = hasGtin ? find(CONTENT_HEADERS) : Math.max(0, find(CONTENT_HEADERS));
   let nameColumn = find(NAME_HEADERS);
   const captionColumn = find(CAPTION_HEADERS);
   // Without names in the header, a second column is the file name.
@@ -94,8 +108,13 @@ export function planBatch(text: string, tags: UtmTags = NO_UTM): BatchPlan {
   const used = new Set<string>();
   const rows = body.slice(0, MAX_ROWS).map((cells, index): BatchRow => {
     const line = index + (header ? 2 : 1);
-    const value = cells[contentColumn] ?? '';
-    const content = contentOf(value);
+    const product = Object.fromEntries(
+      productColumns.map(([key, column]) => [key, (cells[column] ?? '').trim()]),
+    ) as Record<keyof typeof PRODUCT_HEADERS, string>;
+    const value = product.gtin || (cells[contentColumn] ?? '');
+    const content: QrContent = product.gtin
+      ? { type: 'gs1-digital-link', ...product }
+      : contentOf(value);
     if (content.type === 'url') {
       const own = utmColumns.flatMap(([key, column]) => {
         const cell = (cells[column] ?? '').trim();

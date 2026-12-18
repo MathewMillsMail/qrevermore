@@ -11,6 +11,7 @@ import {
   MapPin,
   MessageCircle,
   MessageSquareText,
+  Package,
   Phone,
   ReceiptText,
   Share2,
@@ -37,4 +38,5 @@ export const TYPE_ICONS: Record<QrContentType, LucideIcon> = {
   'swiss-qr-bill': ReceiptText,
   pix: HandCoins,
   upi: IndianRupee,
+  'gs1-digital-link': Package,
 };
