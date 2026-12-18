@@ -606,6 +606,21 @@
       "linkNote": "O link guarda o conteúdo e o estilo, sem o logo nem a senha do Wi-Fi.",
       "error": "Não funcionou aqui. Baixe a imagem."
     },
+    "nfc": {
+      "write": "Gravar em uma tag NFC",
+      "again": "Gravar outra tag",
+      "replace": "Substituir o conteúdo da tag",
+      "cancel": "Cancelar",
+      "waiting": "Encoste a tag na parte de trás do celular e não mova.",
+      "written": "Gravada. Qualquer pessoa ainda pode alterar esta tag: para bloquear, use um app de NFC.",
+      "errors": {
+        "taken": "Esta tag já tem conteúdo: nada foi alterado.",
+        "denied": "O acesso ao NFC foi recusado. Permita para este site no navegador e tente de novo.",
+        "off": "O NFC está desligado ou não está disponível. Ative nas configurações do celular.",
+        "lost": "A tag não foi gravada. Não mova a tag ou tente uma com mais memória.",
+        "failed": "A tag não foi gravada. Tente de novo ou use outra tag."
+      }
+    },
     "history": {
       "title": "Seus códigos recentes",
       "hint": "Seus 10 últimos downloads, guardados só neste aparelho.",

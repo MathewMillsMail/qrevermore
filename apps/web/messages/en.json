@@ -606,6 +606,21 @@
       "linkNote": "The link keeps the content and the style, without the logo or a Wi-Fi password.",
       "error": "That didn’t work here. Download the image instead."
     },
+    "nfc": {
+      "write": "Write to an NFC tag",
+      "again": "Write another tag",
+      "replace": "Replace what’s on the tag",
+      "cancel": "Cancel",
+      "waiting": "Hold the tag against the back of your phone and keep still.",
+      "written": "Written. Anyone can still change this tag: to lock it, use an NFC app.",
+      "errors": {
+        "taken": "This tag already has content, so nothing was changed.",
+        "denied": "NFC access was refused. Allow it for this site in your browser, then try again.",
+        "off": "NFC is off or not available. Turn it on in your phone’s settings.",
+        "lost": "The tag wasn’t written. Keep it still, or try a tag with more memory.",
+        "failed": "The tag wasn’t written. Try again or use another tag."
+      }
+    },
     "history": {
       "title": "Your recent codes",
       "hint": "Your last 10 downloads, kept on this device only.",

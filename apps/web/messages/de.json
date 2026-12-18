@@ -606,6 +606,21 @@
       "linkNote": "Der Link enthält Inhalt und Stil, aber weder das Logo noch ein WLAN-Passwort.",
       "error": "Das hat hier nicht geklappt. Laden Sie das Bild stattdessen herunter."
     },
+    "nfc": {
+      "write": "Auf einen NFC-Tag schreiben",
+      "again": "Weiteren Tag beschreiben",
+      "replace": "Inhalt des Tags ersetzen",
+      "cancel": "Abbrechen",
+      "waiting": "Halten Sie den Tag an die Rückseite des Handys und bewegen Sie ihn nicht.",
+      "written": "Geschrieben. Dieser Tag lässt sich noch ändern: Zum Sperren brauchen Sie eine NFC-App.",
+      "errors": {
+        "taken": "Dieser Tag hat schon einen Inhalt, es wurde nichts geändert.",
+        "denied": "Der NFC-Zugriff wurde abgelehnt. Erlauben Sie ihn für diese Website im Browser und versuchen Sie es erneut.",
+        "off": "NFC ist aus oder nicht verfügbar. Schalten Sie es in den Einstellungen des Handys ein.",
+        "lost": "Der Tag wurde nicht beschrieben. Halten Sie ihn ruhig oder nehmen Sie einen mit mehr Speicher.",
+        "failed": "Der Tag wurde nicht beschrieben. Versuchen Sie es erneut oder nehmen Sie einen anderen."
+      }
+    },
     "history": {
       "title": "Ihre letzten Codes",
       "hint": "Ihre letzten 10 Downloads, nur auf diesem Gerät gespeichert.",

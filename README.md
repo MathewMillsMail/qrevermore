@@ -30,6 +30,7 @@ and Arabic.
   print-ready, made on the device.
 - **Print kits**: Wi-Fi card, table tent, business card and an A4 sheet of codes with cut lines,
   with print size guidance (width in cm, scanning distance, pixels at 300 DPI).
+- **NFC tags**: Chrome on Android can write the content of a code to a tag, on the device.
 - **Bulk generator**: a CSV file (or a pasted list) to a ZIP of up to 500 codes.
 - **Robustness test**: a simulated field test (far away, blurred, dim light, damaged), and a
   one-click removal of tracking parameters for a smaller, sturdier code.
