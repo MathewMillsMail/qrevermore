@@ -74,6 +74,9 @@ jobs:
         env:
           NEXT_TELEMETRY_DISABLED: '1'
 
+      - name: Start the built MCP server
+        run: pnpm --filter @qrevermore/mcp smoke
+
       - name: JS budget (landing page)
         run: pnpm js-budget
 

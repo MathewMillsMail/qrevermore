@@ -180,3 +180,21 @@ server features on: deploy the API (any container host, with Redis for the BullM
 random `SIGNING_SECRET`), set `NEXT_PUBLIC_CLOUD_ENABLED=true` and `NEXT_PUBLIC_API_URL` in
 Pages, set the API's `CORS_ORIGINS` to the site's origin, and add the API host to
 `apps/web/lib/legal.ts` (it is listed as "to be completed" until then).
+
+## npm package (MCP server)
+
+`packages/mcp` is published on npm as `@qrevermore/mcp`. The `publish-mcp.yml` workflow does it when
+a `v*` tag is pushed, without a token. The first version is published by hand:
+
+1. Create an account on [npmjs.com](https://www.npmjs.com/signup) with two-factor authentication, then
+   a free organization named `qrevermore` (public packages are free): it owns the `@qrevermore` scope.
+2. On the release commit, before pushing the tag:
+
+   ```bash
+   pnpm install && pnpm --filter @qrevermore/mcp build
+   cd packages/mcp && npm login && pnpm publish --access public
+   ```
+
+3. Just before the next release, on the package's settings page, add a trusted publisher: GitHub
+   Actions, `ibrahim-ih`, `qrevermore`, `publish-mcp.yml`, and allow direct `npm publish`. npm drops
+   this setting if nothing is published within two days. From then on, the tag is enough.
