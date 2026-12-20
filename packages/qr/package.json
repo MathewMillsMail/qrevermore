@@ -8,6 +8,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./print": "./src/print.ts",
+    "./art": "./src/art.ts",
     "./kits": "./src/kits.ts",
     "./swiss": "./src/swissPart.ts"
   },

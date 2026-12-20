@@ -697,6 +697,25 @@
       "passed": "passed",
       "failed": "failed",
       "advice": "To make it sturdier: raise the error correction, use darker dots, a smaller logo, a wider margin, or a shorter link."
+    },
+    "art": {
+      "open": "Art mode",
+      "intro": "Your picture shows through the code. Pick one with a clear subject in the middle.",
+      "add": "Choose a picture",
+      "change": "Change the picture",
+      "drop": "or drop it here",
+      "formats": "PNG, JPEG, WebP, GIF or SVG. It stays on your device.",
+      "strength": "Contrast strength",
+      "picture": "Picture first",
+      "code": "Code first",
+      "checking": "Checking that it scans…",
+      "ok": "Checked: it scans, even far away, blurred, in dim light or damaged.",
+      "blocked": "This picture makes the code hard to read, so the downloads are off. It failed: {trials}.",
+      "normal": "normal reading",
+      "fix": "More contrast",
+      "noFix": "No contrast setting makes it reliable with this picture. Try another picture or a shorter link.",
+      "preview": "Preview of the code with your picture",
+      "empty": "Your code will appear here."
     }
   },
   "cloud": {

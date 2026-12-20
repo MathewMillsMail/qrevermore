@@ -27,6 +27,8 @@ and Arabic.
   text under the code, 8 trade templates (restaurant, café, hotel, shop, event, real estate,
   salon, reviews) and styles saved on the device. Every design is checked: the preview tells you
   if it scans.
+- **Art mode**: a picture shows through the code. The dots take its colors, the patterns readers
+  rely on stay intact, and the downloads open only once the code has passed every scan check.
 - **Downloads**: PNG, JPEG and WebP at any size up to 4096 px, and SVG, PDF and EPS, vector and
   print-ready, made on the device.
 - **Print kits**: Wi-Fi card, table tent, business card, an A4 sheet of codes and a sheet of round

@@ -697,6 +697,25 @@
       "passed": "bestanden",
       "failed": "fehlgeschlagen",
       "advice": "Robuster wird er mit höherer Fehlerkorrektur, dunkleren Punkten, einem kleineren Logo, einem breiteren Rand oder einem kürzeren Link."
+    },
+    "art": {
+      "open": "Kunstmodus",
+      "intro": "Ihr Bild scheint durch den Code. Wählen Sie eines mit einem klaren Motiv in der Mitte.",
+      "add": "Bild auswählen",
+      "change": "Bild wechseln",
+      "drop": "oder hier ablegen",
+      "formats": "PNG, JPEG, WebP, GIF oder SVG. Es bleibt auf Ihrem Gerät.",
+      "strength": "Kontraststärke",
+      "picture": "Bild zuerst",
+      "code": "Code zuerst",
+      "checking": "Lesbarkeit wird geprüft…",
+      "ok": "Geprüft: Er lässt sich scannen, auch von weitem, unscharf, bei wenig Licht oder beschädigt.",
+      "blocked": "Mit diesem Bild ist der Code schwer lesbar, deshalb sind die Downloads gesperrt. Nicht bestanden: {trials}.",
+      "normal": "normales Lesen",
+      "fix": "Mehr Kontrast",
+      "noFix": "Mit diesem Bild wird der Code bei keinem Kontrast zuverlässig. Versuchen Sie ein anderes Bild oder einen kürzeren Link.",
+      "preview": "Vorschau des Codes mit Ihrem Bild",
+      "empty": "Ihr Code erscheint hier."
     }
   },
   "cloud": {
