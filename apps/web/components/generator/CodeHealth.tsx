@@ -2,6 +2,7 @@ import { Check, Gauge, Loader2, Scissors, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
+import { track } from '@/lib/analytics.ts';
 import { type Design, svgOptionsOf } from '@/lib/generator/design.ts';
 import { browserTestEnv } from '@/lib/generator/testEnv.ts';
 import type { GenerateResult } from '@/lib/generator/result.ts';
@@ -45,6 +46,7 @@ export default function CodeHealth({ result, design, url, onUrl }: CodeHealthPro
         await browserTestEnv(),
       );
       setReport({ for: result, report: outcome });
+      track({ name: 'robustness_tested', props: { score: score(outcome) } });
     } finally {
       setBusy(false);
     }

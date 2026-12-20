@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic';
 import { useTranslations } from 'next-intl';
 import { type ReactNode, useEffect, useState } from 'react';
 
+import { track } from '@/lib/analytics.ts';
 import { type Design, svgOptionsOf } from '@/lib/generator/design.ts';
 import { canWriteNfc } from '@/lib/generator/nfc.ts';
 import type { GenerateResult } from '@/lib/generator/result.ts';
@@ -72,6 +73,8 @@ export function ShareActions({ result, latest, link }: ShareActionsProps) {
         else if (!(await sharePng(await image.blob, image.name, image.label))) return;
       }
       setState({ action, status: 'done' });
+      if (result.status === 'ready')
+        track({ name: 'qr_shared', props: { type: result.content.type, method: action } });
     } catch {
       setState({ action, status: 'error' });
     }

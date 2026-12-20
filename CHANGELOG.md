@@ -23,9 +23,13 @@ All notable changes to this project are documented here. The format follows
   tool, legal pages), the browser extension and its store listings. The privacy policy names the
   data protection authority of each country.
 
+- Analytics events, after consent only and never with any content: copies, shares, NFC tags,
+  templates, art mode, robustness test, code reader and installed app. Visits from the extension are
+  tagged.
+
 ### Changed
 
-- Privacy policy: what the browser extension reads and keeps.
+- Privacy policy: what the browser extension reads and keeps, and the new analytics events.
 
 ## [1.4.0] - 2026-12-18
 
