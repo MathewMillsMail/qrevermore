@@ -120,7 +120,7 @@ test('styles, downloads, copy and the link to the site', async ({ context, exten
 
   await expect(page.getByRole('link', { name: 'Open in QRevermore' })).toHaveAttribute(
     'href',
-    /^https:\/\/qrevermore\.com\/#d=[\w-]+$/,
+    /^https:\/\/qrevermore\.com\/\?utm_source=extension&utm_medium=referral#d=[\w-]+$/,
   );
 
   // The style is remembered, not the content.

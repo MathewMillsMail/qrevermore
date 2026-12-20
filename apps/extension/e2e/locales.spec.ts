@@ -27,7 +27,9 @@ for (const [lang, folder] of Object.entries(FOLDERS)) {
       await page.locator('#code').waitFor();
       await expect(page.locator('a')).toHaveAttribute(
         'href',
-        new RegExp(`^https://qrevermore\\.com/${lang}#d=`),
+        new RegExp(
+          `^https://qrevermore\\.com/${lang}\\?utm_source=extension&utm_medium=referral#d=`,
+        ),
       );
       // Browsers cut a popup at 600 px high.
       const size = await html.evaluate((e) => [e.scrollWidth, document.body.offsetHeight]);
