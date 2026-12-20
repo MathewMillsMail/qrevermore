@@ -20,7 +20,7 @@ const en: LegalContent = {
               'your input is never used for anything other than what you asked for: no analysis, no training, no sharing.',
             ],
           },
-          'The {name} browser extension works the same way. When you click its button, or its entry in the right-click menu, it reads the address of the open tab, the link or the selected text to draw the code on your device. It keeps only the last style you chose, has no analytics and sends nothing. “Open in {name}” puts the content after the # in the address, a part browsers never send.',
+          'The {name} browser extension works the same way. When you click its button, or its entry in the right-click menu, it reads the address of the open tab, the link or the selected text to draw the code on your device. It keeps only the last style you chose, has no analytics and sends nothing. “Open in {name}” puts the content after the # in the address, a part browsers never send. Its use of this information complies with the Chrome Web Store User Data Policy, including the Limited Use requirements.',
         ],
       },
       {
@@ -130,7 +130,7 @@ const en: LegalContent = {
         'QR codes are made entirely in your browser. The links, texts, Wi-Fi passwords, contact details and logos you enter are processed on your device and never sent to us. Logos are turned into an image on your device too. Nothing is uploaded, so there is nothing for us to store, look at or delete.',
         'The codes are static: what you enter is inside the code itself, not behind a redirect. Scanning one of your codes never goes through us, and we can’t see who scans it.',
         'Features that would need a server (codes you can edit after printing, scan statistics) are announced as coming soon, and nothing is sent anywhere in the meantime.',
-        'The {name} browser extension works the same way. When you click its button, or its entry in the right-click menu, it reads the address of the open tab, the link or the selected text to draw the code on your device. It keeps only the last style you chose, has no analytics and sends nothing. “Open in {name}” puts the content after the # in the address, a part browsers never send.',
+        'The {name} browser extension works the same way. When you click its button, or its entry in the right-click menu, it reads the address of the open tab, the link or the selected text to draw the code on your device. It keeps only the last style you chose, has no analytics and sends nothing. “Open in {name}” puts the content after the # in the address, a part browsers never send. Its use of this information complies with the Chrome Web Store User Data Policy, including the Limited Use requirements.',
       ],
       '1': [
         '{name} has no server that receives what you enter. Like any website, the pages are delivered by our host and its network, which process technical data such as your IP address only to serve the pages and protect them against attacks.',
