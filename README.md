@@ -44,6 +44,8 @@ and Arabic.
   consent.
 - **Browser extension** for Chrome, Edge and Firefox ([`apps/extension`](apps/extension/README.md)):
   a code for the open tab, a link or a selected text. Not in the stores yet.
+- **MCP server** ([`packages/mcp`](packages/mcp/README.md)): AI assistants can make and read codes on
+  your computer, with the same checks.
 - **Installable app**: other apps can share a link, a text or an image with it, on the device
   only. Its store pictures are made by `pnpm --filter @qrevermore/web app-screenshots`.
 
@@ -121,6 +123,7 @@ apps/
   api/        Fastify API (src/app.ts builds the app, src/server.ts listens)
   extension/  browser extension (Chrome, Edge, Firefox) and its store listings
 packages/
+  mcp/        MCP server for AI assistants, published on npm as @qrevermore/mcp
   qr/         QR engine: payload builders, encoding, SVG rendering, PNG, PDF and EPS export
   types/      shared API types and error codes
   config/     tsconfig and ESLint presets

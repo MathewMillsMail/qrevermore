@@ -12,6 +12,7 @@ export default {
         'api',
         'types',
         'qr',
+        'mcp',
         'tool',
         'legal',
         'seo',

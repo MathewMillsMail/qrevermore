@@ -16,6 +16,9 @@ All notable changes to this project are documented here. The format follows
   has the wrong brightness, the finder, timing and alignment patterns stay plain, and error
   correction is H. PNG, SVG and PDF downloads open once the code reads back plainly and in the four
   robustness trials, with a one-click fix that raises the contrast.
+- MCP server (`packages/mcp`, `@qrevermore/mcp` on npm): AI assistants can make static codes of every
+  type, in the 8 styles, and read a code from an image with the phishing and expiry checks. It runs
+  on the person's computer, with no account and no network request.
 
 ### Changed
 

@@ -10,6 +10,7 @@
     "./print": "./src/print.ts",
     "./art": "./src/art.ts",
     "./kits": "./src/kits.ts",
+    "./reader": "./src/reader/index.ts",
     "./swiss": "./src/swissPart.ts"
   },
   "scripts": {
