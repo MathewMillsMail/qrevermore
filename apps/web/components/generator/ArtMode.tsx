@@ -107,6 +107,8 @@ export default function ArtMode({ result, size }: ArtModeProps) {
     setError(null);
     try {
       setPicture(await readPicture(file));
+      if (result.status === 'ready')
+        track({ name: 'art_picture_added', props: { type: result.content.type } });
     } catch (failure) {
       setError(failure instanceof LogoFileError ? failure.reason : 'unreadable');
     }

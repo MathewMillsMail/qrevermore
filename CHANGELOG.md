@@ -8,7 +8,7 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
-- Browser extension for Chrome, Edge and Firefox (`apps/extension`), in six languages: a QR code for
+- Browser extension for Chrome, Edge and Firefox (`apps/extension`), in nine languages: a QR code for
   the open tab in one click, or for a link or a selected text from the right-click menu, with six
   styles, PNG and SVG downloads, copy, and a link to continue in the generator. Made on the device,
   with the `activeTab` and `contextMenus` permissions only. Not in the stores yet.
@@ -19,10 +19,17 @@ All notable changes to this project are documented here. The format follows
 - MCP server (`packages/mcp`, `@qrevermore/mcp` on npm): AI assistants can make static codes of every
   type, in the 8 styles, and read a code from an image with the phishing and expiry checks. It runs
   on the person's computer, with no account and no network request.
+- Italian, Dutch and Turkish: the whole site (generator, type pages, guides, questions, reader, bulk
+  tool, legal pages), the browser extension and its store listings. The privacy policy names the
+  data protection authority of each country.
+
+- Analytics events, after consent only and never with any content: copies, shares, NFC tags,
+  templates, art mode, robustness test, code reader and installed app. Visits from the extension are
+  tagged.
 
 ### Changed
 
-- Privacy policy: what the browser extension reads and keeps.
+- Privacy policy: what the browser extension reads and keeps, and the new analytics events.
 
 ## [1.4.0] - 2026-12-18
 

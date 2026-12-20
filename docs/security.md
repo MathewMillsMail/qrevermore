@@ -56,8 +56,8 @@ The only `dangerouslySetInnerHTML` uses are the JSON-LD above and the theme scri
 - Google Analytics is loaded only after the visitor accepts (`components/ConsentBanner.tsx`,
   `lib/consent.ts`); refusing or withdrawing removes the `_ga` cookies. Google signals and ad
   personalization are off. Cloudflare Web Analytics counts visits without cookies.
-- Analytics events carry only the type, the format, whether a logo is used, the preset, the
-  scan-check reason and language changes (`lib/analytics.ts`). Page URLs are sent without their
+- Analytics events carry only names, counts and codes from fixed lists (type, format, preset, scan
+  check, reader outcome…, all in `lib/analytics.ts`), never what is typed, scanned or uploaded. Page URLs are sent without their
   fragment and with `utm_*` parameters only, so design links never reach Google.
 - Design links leave out the Wi-Fi password and the logo (`lib/generator/link.ts`, unit-tested).
 - The recent-codes history stays on the device, including Wi-Fi passwords of downloaded codes: it

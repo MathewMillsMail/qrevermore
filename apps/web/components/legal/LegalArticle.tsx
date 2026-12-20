@@ -58,7 +58,9 @@ export async function LegalArticle({ doc, date }: { doc: LegalDoc; date: string 
   return (
     <article className="mx-auto flex w-full max-w-3xl flex-col gap-8 px-4 py-10">
       <header className="flex flex-col gap-3">
-        <h1 className="text-3xl font-bold tracking-tight text-balance">{doc.title}</h1>
+        <h1 className="text-3xl font-bold tracking-tight text-balance wrap-break-word hyphens-auto">
+          {doc.title}
+        </h1>
         <p className="text-lg text-pretty text-zinc-700 dark:text-zinc-300">{fill(doc.intro)}</p>
       </header>
       {doc.sections.map((section, i) => (

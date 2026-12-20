@@ -140,16 +140,26 @@ months. Cookies last 13 months at most.
 Events (in GA4: **Reports → Engagement → Events**; register the properties as custom dimensions
 in **Admin → Custom definitions** to break them down):
 
-| Event               | Properties                                                             | When                                                    |
-| ------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------- |
-| `page_view`         | page without `#…` and with `utm_*` only, referrer, language            | every page                                              |
-| `qr_type_selected`  | `type`                                                                 | a content type is picked                                |
-| `qr_downloaded`     | `type`, `format` (`png` / `svg` / `pdf` / `eps`), `has_logo`, `preset` | a code is downloaded                                    |
-| `scan_check_failed` | `reason` (`unreadable` / `lowContrast` / `inverted`), `fixable`        | the scan check warns about a design                     |
-| `kit_downloaded`    | `kit` (`wifi-card` / `table-tent` / `business-card` / `sheet`), `type` | a printable kit is downloaded                           |
-| `batch_downloaded`  | `count`, `format` (`png` / `svg` / `pdf`)                              | a ZIP of codes is downloaded from `/batch`              |
-| `language_changed`  | `from`, `to`, `method` (`button` / `auto`)                             | language menu, or the automatic redirect on first visit |
-| `cloud_job`         | `task`, `status` (`done` / `error`), `ms`                              | a server job ends (server features on, v2)              |
+| Event               | Properties                                                                                                                                                | When                                                                                          |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `page_view`         | page without `#…` and with `utm_*` only, referrer, language                                                                                               | every page                                                                                    |
+| `qr_type_selected`  | `type`                                                                                                                                                    | a content type is picked                                                                      |
+| `qr_downloaded`     | `type`, `format` (`png` / `svg` / `pdf` / `eps`), `has_logo`, `preset`                                                                                    | a code is downloaded                                                                          |
+| `scan_check_failed` | `reason` (`unreadable` / `lowContrast` / `inverted`), `fixable`                                                                                           | the scan check warns about a design                                                           |
+| `kit_downloaded`    | `kit` (`wifi-card` / `table-tent` / `business-card` / `sheet`), `type`                                                                                    | a printable kit is downloaded                                                                 |
+| `batch_downloaded`  | `count`, `format` (`png` / `svg` / `pdf`)                                                                                                                 | a ZIP of codes is downloaded from `/batch`                                                    |
+| `qr_shared`         | `type`, `method` (`copy` / `share` / `link`)                                                                                                              | the image is copied or shared, or a design link copied                                        |
+| `nfc_written`       | `type`                                                                                                                                                    | a code is written on an NFC tag                                                               |
+| `template_used`     | `template`, `place` (`gallery` / `options`)                                                                                                               | a trade template is picked on the home page or the tool                                       |
+| `art_picture_added` | `type`                                                                                                                                                    | a picture is added in the art mode; downloads follow as `qr_downloaded` with `preset` = `art` |
+| `robustness_tested` | `score` (0 to 4)                                                                                                                                          | the robustness test is run                                                                    |
+| `qr_read`           | `input` (`image` / `camera`), `result` (`link` / `dynamic` / `shortener` / `self-contained` / `not_found`), `risk` (`ok` / `caution` / `danger` / `none`) | the reader finishes; never the content                                                        |
+| `app_installed`     | none                                                                                                                                                      | the install dialog is accepted                                                                |
+| `language_changed`  | `from`, `to`, `method` (`button` / `auto`)                                                                                                                | language menu, or the automatic redirect on first visit                                       |
+| `cloud_job`         | `task`, `status` (`done` / `error`), `ms`                                                                                                                 | a server job ends (server features on, v2)                                                    |
+
+Visits from the browser extension arrive with `utm_source=extension&utm_medium=referral`: see
+**Reports → Acquisition**. The extension and the MCP server measure nothing themselves.
 
 Mark `qr_downloaded` as a **key event** (Admin → Events): it is the site's conversion. Add your
 own events to the `AnalyticsEvent` type in `apps/web/lib/analytics.ts`: names, counts and codes

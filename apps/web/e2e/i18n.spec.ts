@@ -87,7 +87,7 @@ test('the language button keeps the same page and saves the choice', async ({ pa
 });
 
 test('language links point at final URLs, never at the redirected /en prefix', async ({ page }) => {
-  for (const path of ['/fr', '/de/wifi', '/ar/guides', '/es/batch', '/pt/privacy']) {
+  for (const path of ['/fr', '/de/wifi', '/ar/guides', '/es/batch', '/pt/privacy', '/tr/faq']) {
     await page.goto(path);
     const hrefs = await page
       .locator('a[href]')

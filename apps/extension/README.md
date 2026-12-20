@@ -24,7 +24,7 @@ The build also writes one ZIP per browser in `dist/`, for the stores ([how to pu
 | `src/popup.*`       | The popup, also shown in a window for the right-click menu                        |
 | `src/background.ts` | The right-click menu; hands its link or text to the window from memory            |
 | `src/lib/link.ts`   | "Open in QRevermore": a design link the website reads (checked by `link.test.ts`) |
-| `locales/*.json`    | Texts in the six languages; the build turns them into `_locales`                  |
+| `locales/*.json`    | Texts in the nine languages; the build turns them into `_locales`                 |
 
 Two rules: no permission beyond `activeTab` and `contextMenus`, and no connection. The content
 security policy blocks every request, and the tests check both.

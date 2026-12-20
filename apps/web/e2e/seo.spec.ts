@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test';
 
+import { LOCALE_CODES } from '../i18n/config.ts';
+
 /** JSON-LD blocks of a page, flattened. */
 function jsonLd(html: string) {
   return [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].flatMap(
@@ -61,7 +63,7 @@ test('translated pages are written in their language, with every alternate', asy
   await expect(page).toHaveTitle('QRevermore — Générateur de QR code gratuit et permanent');
   await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
   await expect(page.getByRole('heading', { level: 2, name: 'Questions fréquentes' })).toBeVisible();
-  for (const lang of ['en', 'fr', 'es', 'de', 'pt', 'ar', 'x-default']) {
+  for (const lang of [...LOCALE_CODES, 'x-default']) {
     await expect(page.locator(`link[rel="alternate"][hreflang="${lang}"]`)).toHaveCount(1);
   }
   await page.goto('/ar');
