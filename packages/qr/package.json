@@ -9,6 +9,7 @@
     ".": "./src/index.ts",
     "./print": "./src/print.ts",
     "./kits": "./src/kits.ts",
+    "./reader": "./src/reader/index.ts",
     "./swiss": "./src/swissPart.ts"
   },
   "scripts": {

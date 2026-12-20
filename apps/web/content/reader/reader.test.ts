@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { LOCALE_CODES } from '@/i18n/config.ts';
 import { BRAND } from '@/lib/brand.ts';
-import { REDIRECTORS, SHORTENERS } from '@/lib/reader/analyze.ts';
+import { REDIRECTORS, SHORTENERS } from '@qrevermore/qr/reader';
 
 import { readerPage } from './index.ts';
 
