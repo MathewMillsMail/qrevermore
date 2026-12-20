@@ -6,6 +6,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.5.1] - 2026-12-20
+
+### Changed
+
+- Privacy policy: the browser extension follows the Chrome Web Store's Limited Use rules, as the store
+  asks extensions to state.
+
 ## [1.5.0] - 2026-12-20
 
 ### Added
@@ -186,7 +193,8 @@ static codes that never expire.
 - Stricter content security policy (no WebAssembly, workers or media) and a documented review
   (`docs/security.md`).
 
-[Unreleased]: https://github.com/ibrahim-ih/qrevermore/compare/v1.5.0...develop
+[Unreleased]: https://github.com/ibrahim-ih/qrevermore/compare/v1.5.1...develop
+[1.5.1]: https://github.com/ibrahim-ih/qrevermore/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/ibrahim-ih/qrevermore/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/ibrahim-ih/qrevermore/compare/v1.3.1...v1.4.0
 [1.3.1]: https://github.com/ibrahim-ih/qrevermore/compare/v1.3.0...v1.3.1
