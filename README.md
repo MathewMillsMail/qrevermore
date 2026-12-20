@@ -40,6 +40,8 @@ and Arabic.
   warns about dynamic QR services that can stop working and about links that look like phishing.
 - **Works offline** once visited (service worker), with no account and no tracking without
   consent.
+- **Browser extension** for Chrome, Edge and Firefox ([`apps/extension`](apps/extension/README.md)):
+  a code for the open tab, a link or a selected text. Not in the stores yet.
 - **Installable app**: other apps can share a link, a text or an image with it, on the device
   only. Its store pictures are made by `pnpm --filter @qrevermore/web app-screenshots`.
 
@@ -105,6 +107,7 @@ pnpm dev:all        # site + API (server features, v2) → http://localhost:4000
 | `pnpm i18n:check`              | Same keys and arguments in every language, no unused key                            |
 | `pnpm js-budget`               | Initial JavaScript of the landing pages under 225 KB gzipped (after `build`)        |
 | `pnpm test:e2e`                | Playwright on the built site, served like Cloudflare Pages (after `build`)          |
+| `pnpm test:e2e:extension`      | Playwright on the built browser extension, in Chromium (after `build`)              |
 
 Deployment (Cloudflare Pages, static export): [`docs/deploy.md`](docs/deploy.md).
 
@@ -114,6 +117,7 @@ Deployment (Cloudflare Pages, static export): [`docs/deploy.md`](docs/deploy.md)
 apps/
   web/        Next.js app (static export) and the Pages Function for languages
   api/        Fastify API (src/app.ts builds the app, src/server.ts listens)
+  extension/  browser extension (Chrome, Edge, Firefox) and its store listings
 packages/
   qr/         QR engine: payload builders, encoding, SVG rendering, PNG, PDF and EPS export
   types/      shared API types and error codes

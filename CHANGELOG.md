@@ -6,6 +6,17 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Browser extension for Chrome, Edge and Firefox (`apps/extension`), in six languages: a QR code for
+  the open tab in one click, or for a link or a selected text from the right-click menu, with six
+  styles, PNG and SVG downloads, copy, and a link to continue in the generator. Made on the device,
+  with the `activeTab` and `contextMenus` permissions only. Not in the stores yet.
+
+### Changed
+
+- Privacy policy: what the browser extension reads and keeps.
+
 ## [1.4.0] - 2026-12-18
 
 ### Added
