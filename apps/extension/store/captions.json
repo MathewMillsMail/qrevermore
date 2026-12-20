@@ -4,6 +4,10 @@
       "The QR code of any page, in one click",
       "Pick a style, then download a PNG or an SVG, or copy the image."
     ],
+    "read": [
+      "Every QR code on the page, read and checked",
+      "See what it holds before you open it, with a warning when it looks like a scam or can expire."
+    ],
     "menu": ["Links and selected text too", "Right-click, and the code opens in its own window."],
     "note": "Made on your device. No account, no tracking, no expiry."
   },
@@ -11,6 +15,10 @@
     "page": [
       "Le QR code de n’importe quelle page, en un clic",
       "Choisissez un style, puis téléchargez un PNG ou un SVG, ou copiez l’image."
+    ],
+    "read": [
+      "Tous les QR codes de la page, lus et vérifiés",
+      "Voyez ce qu’ils contiennent avant de les ouvrir, avec une alerte en cas d’arnaque possible ou d’expiration."
     ],
     "menu": [
       "Les liens et les textes sélectionnés aussi",
@@ -23,6 +31,10 @@
       "El código QR de cualquier página, con un clic",
       "Elige un estilo y descarga un PNG o un SVG, o copia la imagen."
     ],
+    "read": [
+      "Todos los códigos QR de la página, leídos y revisados",
+      "Mira qué contienen antes de abrirlos, con un aviso si parecen una estafa o pueden caducar."
+    ],
     "menu": [
       "También enlaces y texto seleccionado",
       "Haz clic derecho y el código se abre en su propia ventana."
@@ -33,6 +45,10 @@
     "page": [
       "Der QR-Code jeder Seite, mit einem Klick",
       "Stil wählen, dann PNG oder SVG herunterladen oder das Bild kopieren."
+    ],
+    "read": [
+      "Alle QR-Codes der Seite, gelesen und geprüft",
+      "Sehen Sie den Inhalt vor dem Öffnen, mit Warnung bei möglichem Betrug oder Ablauf."
     ],
     "menu": [
       "Auch für Links und markierten Text",
@@ -45,6 +61,10 @@
       "O código QR de qualquer página, em um clique",
       "Escolha um estilo e baixe um PNG ou SVG, ou copie a imagem."
     ],
+    "read": [
+      "Todos os códigos QR da página, lidos e verificados",
+      "Veja o que contêm antes de abrir, com alerta se parecerem golpe ou puderem expirar."
+    ],
     "menu": [
       "Links e textos selecionados também",
       "Clique com o botão direito e o código abre na própria janela."
@@ -55,6 +75,10 @@
     "page": [
       "Il codice QR di qualsiasi pagina, con un clic",
       "Scegli uno stile, poi scarica un PNG o un SVG, oppure copia l’immagine."
+    ],
+    "read": [
+      "Tutti i codici QR della pagina, letti e controllati",
+      "Guarda che cosa contengono prima di aprirli, con un avviso se sembrano una truffa o possono scadere."
     ],
     "menu": [
       "Anche per link e testi selezionati",
@@ -67,6 +91,10 @@
       "De QR-code van elke pagina, met één klik",
       "Kies een stijl en download een PNG of SVG, of kopieer de afbeelding."
     ],
+    "read": [
+      "Alle QR-codes op de pagina, gelezen en gecontroleerd",
+      "Zie wat erin staat voordat je ze opent, met een waarschuwing bij mogelijke oplichting of verlopen codes."
+    ],
     "menu": [
       "Ook voor links en geselecteerde tekst",
       "Klik met rechts, en de code opent in een eigen venster."
@@ -78,6 +106,10 @@
       "Her sayfanın QR kodu tek tıkla hazır",
       "Bir stil seçin, PNG veya SVG indirin ya da görseli kopyalayın."
     ],
+    "read": [
+      "Sayfadaki tüm QR kodlar, okunmuş ve denetlenmiş",
+      "Açmadan önce içeriğini görün; dolandırıcılık veya süre dolması riski varsa uyarı alın."
+    ],
     "menu": [
       "Bağlantılar ve seçili metinler için de",
       "Sağ tıklayın, kod kendi penceresinde açılsın."
@@ -88,6 +120,10 @@
     "page": [
       "رمز QR لأي صفحة بنقرة واحدة",
       "اختر نمطًا، ثم نزّل الصورة بصيغة PNG أو SVG، أو انسخها."
+    ],
+    "read": [
+      "كل رموز QR في الصفحة، مقروءة ومفحوصة",
+      "اطّلع على محتواها قبل فتحها، مع تنبيه إذا بدت احتيالية أو قابلة للانتهاء."
     ],
     "menu": ["وللروابط والنصوص المحددة أيضًا", "انقر بالزر الأيمن، فيُفتح الرمز في نافذة خاصة به."],
     "note": "يُنشأ على جهازك. بلا حساب ولا تتبّع ولا انتهاء صلاحية."

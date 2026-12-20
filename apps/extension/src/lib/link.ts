@@ -29,3 +29,7 @@ export function designerLink(
   const shared = { v: 1, t: type, f: form, d: { preset: id, ...look } };
   return `${page}#d=${toBase64Url(JSON.stringify(shared))}`;
 }
+
+/** The reader of the site, for what a popup does badly: photos and the camera. */
+export const readerLink = (lang: string): string =>
+  `${SITE}/${lang === 'en' ? '' : `${lang}/`}qr-code-reader${CAMPAIGN}`;

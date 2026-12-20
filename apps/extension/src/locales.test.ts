@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 
 import { describe, expect, it } from 'vitest';
 
+import site from '../../web/messages/en.json';
 import en from '../locales/en.json';
 
 const file = (name: string) => readFileSync(new URL(name, import.meta.url), 'utf8');
@@ -29,11 +30,22 @@ describe('texts of the extension', () => {
 
   it('are all used, and the page asks for no other', () => {
     const html = file('popup.html');
-    const code = ['popup.ts', 'background.ts', 'manifest.ts'].map(file).join('\n') + html;
+    const code =
+      ['popup.ts', 'reader.ts', 'background.ts', 'manifest.ts'].map(file).join('\n') + html;
     for (const key of Object.keys(en)) {
+      // `kind_` and `sign_` texts are named after the results of the reader (checked below).
+      if (/^(kind|sign)_/.test(key)) continue;
       const used = key.startsWith('preset_') ? `'${key.slice(7)}'` : key;
       expect(code, key).toContain(used);
     }
     for (const [, key] of html.matchAll(/data-i18n="(\w+)"/g)) expect(en).toHaveProperty(key ?? '');
+  });
+
+  it('describe what the reader finds with the words of the site', () => {
+    const { kinds, safety } = site.reader.tool;
+    const named = (prefix: string, texts: object) =>
+      Object.fromEntries(Object.entries(texts).map(([key, text]) => [prefix + key, text]));
+    expect(en).toMatchObject(named('kind_', kinds));
+    expect(en).toMatchObject(named('sign_', safety.signs));
   });
 });

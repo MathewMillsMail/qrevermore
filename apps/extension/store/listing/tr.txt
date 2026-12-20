@@ -2,12 +2,16 @@ Bulunduğunuz sayfayı tek tıkla QR koda dönüştürün. Birine gösterin, say
 
 • Açık sekme: düğmeye tıklayın, kod hazır.
 • Bir bağlantı veya seçili metin: sağ tıklayın.
+• Sayfadaki QR kodları okuyun: birden fazla olsa bile tek tık. Açmadan önce her birinin ne içerdiğini görürsünüz.
+• Uyarılar: kimlik avı işaretleri ve süresi dolabilecek bir hizmete bağlı kodlar.
+• Daha hafif bir kod için bağlantıdaki izleyicileri (utm, fbclid…) kaldırın.
+• Kısayollar: oluşturmak için Alt+Shift+Q, okumak için Alt+Shift+R.
 • Klasik siyahtan zümrüte ve gün batımına, iyi taranan altı stil.
 • PNG (1024 px) ve SVG indirme veya görseli kopyalama.
 • “QRevermore’da aç” ile ücretsiz sitede devam edin: logonuz, renkleriniz, çerçeve, baskı için PDF ve EPS.
 
 GİZLİ
-Kod cihazınızda oluşturulur. Uzantının hesabı, analizi ve sunucusu yoktur. Sayfalarınızı okuyamaz: yalnızca tıkladığınızda bir sekmenin adresini, bir bağlantıyı veya metni alır.
+Kodlar cihazınızda oluşturulur ve okunur. Uzantının hesabı, analizi ve sunucusu yoktur. Bir sekmenin adresini, bir bağlantıyı, metni veya görünen sayfanın görüntüsünü yalnızca siz istediğinizde alır. Görüntü cihazınızda okunur, sonra unutulur.
 
 SÜREKLİ ÇALIŞIR
 Kodlar statiktir: adres, arada yönlendirme olmadan kodun içindedir. Süreleri dolmaz ve sonradan ödenecek bir şey yoktur.

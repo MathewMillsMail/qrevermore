@@ -2,12 +2,16 @@ Turn the page you are on into a QR code with one click. Show it to someone, send
 
 • The open tab: click the button and the code is ready.
 • A link or a selected text: right-click it.
+• Read the QR codes on the page: one click, even when there are several. You see what each one holds before you open it.
+• Warnings: signs of phishing, and codes that depend on a service that can expire.
+• Remove trackers (utm, fbclid…) from a link, for a lighter code.
+• Shortcuts: Alt+Shift+Q to create, Alt+Shift+R to read.
 • Six styles that scan well, from classic black to emerald and sunset.
 • PNG (1024 px) and SVG downloads, or copy the image.
 • "Open in QRevermore" continues on the free website: your logo, colors, a frame, PDF and EPS for print.
 
 PRIVATE
-The code is made on your device. The extension has no account, no analytics and no server. It can't read your pages: it only gets the address of a tab, a link or a text when you click.
+Codes are made and read on your device. The extension has no account, no analytics and no server. It only gets the address of a tab, a link, a text or a picture of the visible page when you ask. The picture is read on your device, then forgotten.
 
 WORKS FOREVER
 The codes are static: the address is inside the code, with no redirect in between. They don't expire and there is nothing to pay later.
