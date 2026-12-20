@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-20
+
 ### Added
 
 - Browser extension for Chrome, Edge and Firefox (`apps/extension`), in nine languages: a QR code for
@@ -22,7 +24,6 @@ All notable changes to this project are documented here. The format follows
 - Italian, Dutch and Turkish: the whole site (generator, type pages, guides, questions, reader, bulk
   tool, legal pages), the browser extension and its store listings. The privacy policy names the
   data protection authority of each country.
-
 - Analytics events, after consent only and never with any content: copies, shares, NFC tags,
   templates, art mode, robustness test, code reader and installed app. Visits from the extension are
   tagged.
@@ -185,7 +186,8 @@ static codes that never expire.
 - Stricter content security policy (no WebAssembly, workers or media) and a documented review
   (`docs/security.md`).
 
-[Unreleased]: https://github.com/ibrahim-ih/qrevermore/compare/v1.4.0...develop
+[Unreleased]: https://github.com/ibrahim-ih/qrevermore/compare/v1.5.0...develop
+[1.5.0]: https://github.com/ibrahim-ih/qrevermore/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/ibrahim-ih/qrevermore/compare/v1.3.1...v1.4.0
 [1.3.1]: https://github.com/ibrahim-ih/qrevermore/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/ibrahim-ih/qrevermore/compare/v1.2.0...v1.3.0

@@ -1,6 +1,6 @@
 {
   "name": "@qrevermore/mcp",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "MCP server that makes and reads QR codes on your computer: static codes, no account, no server.",
   "license": "MIT",
   "author": "Ibrahim Haouari",
