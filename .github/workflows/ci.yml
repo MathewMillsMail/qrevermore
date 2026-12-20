@@ -18,7 +18,8 @@ jobs:
   ci:
     name: ci
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # About 13 minutes; the Ubuntu mirrors can add 10 on a bad day.
+    timeout-minutes: 35
     services:
       # The API integration tests also run against BullMQ on a real Redis (REDIS_URL_TEST).
       redis:

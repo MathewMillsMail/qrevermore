@@ -20,7 +20,7 @@ const nl: LegalContent = {
               'je invoer wordt nooit gebruikt voor iets anders dan wat je hebt gevraagd: geen analyse, geen training, niet delen.',
             ],
           },
-          'De browserextensie van {name} werkt op dezelfde manier. Als je op de knop klikt, of op de optie in het rechtsklikmenu, leest ze het adres van het open tabblad, de link of de geselecteerde tekst om de code op je apparaat te tekenen. Ze bewaart alleen de laatst gekozen stijl, meet niets en verstuurt niets. ‘Openen in {name}’ zet de inhoud achter het # in het adres, een deel dat browsers nooit versturen.',
+          'De browserextensie van {name} werkt op dezelfde manier. Als je op de knop klikt, of op de optie in het rechtsklikmenu, leest ze het adres van het open tabblad, de link of de geselecteerde tekst om de code op je apparaat te tekenen. Ze bewaart alleen de laatst gekozen stijl, meet niets en verstuurt niets. ‘Openen in {name}’ zet de inhoud achter het # in het adres, een deel dat browsers nooit versturen. Het gebruik van deze informatie voldoet aan het gebruikersgegevensbeleid van de Chrome Web Store (User Data Policy), inclusief de vereisten voor beperkt gebruik (Limited Use).',
         ],
       },
       {
@@ -130,7 +130,7 @@ const nl: LegalContent = {
         'QR-codes worden volledig in je browser gemaakt. De links, teksten, wifiwachtwoorden, contactgegevens en logo’s die je invoert, worden op je apparaat verwerkt en nooit naar ons gestuurd. Ook logo’s worden op je apparaat in een afbeelding omgezet. Er wordt niets geüpload, dus wij hebben niets om op te slaan, te bekijken of te verwijderen.',
         'De codes zijn statisch: wat je invoert, staat in de code zelf en niet achter een doorverwijzing. Het scannen van je codes loopt nooit via ons en we kunnen niet zien wie ze scant.',
         'Functies die een server nodig zouden hebben (codes die je na het printen kunt wijzigen, scanstatistieken) zijn aangekondigd als binnenkort beschikbaar, en tot die tijd wordt er niets verstuurd.',
-        'De browserextensie van {name} werkt op dezelfde manier. Als je op de knop klikt, of op de optie in het rechtsklikmenu, leest ze het adres van het open tabblad, de link of de geselecteerde tekst om de code op je apparaat te tekenen. Ze bewaart alleen de laatst gekozen stijl, meet niets en verstuurt niets. ‘Openen in {name}’ zet de inhoud achter het # in het adres, een deel dat browsers nooit versturen.',
+        'De browserextensie van {name} werkt op dezelfde manier. Als je op de knop klikt, of op de optie in het rechtsklikmenu, leest ze het adres van het open tabblad, de link of de geselecteerde tekst om de code op je apparaat te tekenen. Ze bewaart alleen de laatst gekozen stijl, meet niets en verstuurt niets. ‘Openen in {name}’ zet de inhoud achter het # in het adres, een deel dat browsers nooit versturen. Het gebruik van deze informatie voldoet aan het gebruikersgegevensbeleid van de Chrome Web Store (User Data Policy), inclusief de vereisten voor beperkt gebruik (Limited Use).',
       ],
       '1': [
         '{name} heeft geen server die ontvangt wat je invoert. Zoals bij elke website worden de pagina’s geleverd door onze host en zijn netwerk, die technische gegevens zoals je IP-adres alleen verwerken om de pagina’s te leveren en tegen aanvallen te beschermen.',

@@ -25,8 +25,10 @@ extension, with the texts of `captions.json`.
 - **`contextMenus`**: adds "QR code for this link" and "QR code for the selected text" to the
   right-click menu.
 - **Remote code**: none. The extension's content security policy blocks it.
-- **Data collected**: none. Everything stays on the device; the last style chosen is kept in the
-  extension's local storage.
+- **Data usage**: tick "Web history" only. Google counts the address of a tab as user data even when it
+  stays on the device, as it does here: nothing is sent, and only the last style chosen is kept, in
+  the extension's local storage. Then tick the three certifications.
+- **Limited Use**: the privacy policy carries the sentence Google asks for.
 
 ## Publishing
 

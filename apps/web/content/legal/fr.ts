@@ -20,7 +20,7 @@ const fr: LegalContent = {
               'votre saisie ne sert jamais à autre chose que ce que vous avez demandé : ni analyse, ni entraînement, ni partage.',
             ],
           },
-          'L’extension de navigateur {name} fonctionne de la même façon. Quand vous cliquez sur son bouton, ou sur son entrée dans le menu du clic droit, elle lit l’adresse de l’onglet ouvert, le lien ou le texte sélectionné pour dessiner le code sur votre appareil. Elle ne garde que le dernier style choisi, ne mesure rien et n’envoie rien. « Ouvrir dans {name} » place le contenu après le # dans l’adresse, une partie que les navigateurs n’envoient jamais.',
+          'L’extension de navigateur {name} fonctionne de la même façon. Quand vous cliquez sur son bouton, ou sur son entrée dans le menu du clic droit, elle lit l’adresse de l’onglet ouvert, le lien ou le texte sélectionné pour dessiner le code sur votre appareil. Elle ne garde que le dernier style choisi, ne mesure rien et n’envoie rien. « Ouvrir dans {name} » place le contenu après le # dans l’adresse, une partie que les navigateurs n’envoient jamais. Son utilisation de ces informations respecte les règles du Chrome Web Store sur les données utilisateur (User Data Policy), y compris les exigences d’utilisation limitée (Limited Use).',
         ],
       },
       {
@@ -130,7 +130,7 @@ const fr: LegalContent = {
         'Les QR codes sont créés entièrement dans votre navigateur. Les liens, textes, mots de passe Wi-Fi, coordonnées et logos que vous saisissez sont traités sur votre appareil et ne nous sont jamais envoyés. Les logos sont aussi transformés en image sur votre appareil. Rien n’est envoyé : nous n’avons donc rien à conserver, consulter ou supprimer.',
         'Les codes sont statiques : ce que vous saisissez est dans le code lui-même, sans redirection. Le scan de vos codes ne passe jamais par nous, et nous ne voyons pas qui les scanne.',
         'Les fonctions qui demanderaient un serveur (codes modifiables après impression, statistiques de scan) sont annoncées comme à venir, et rien n’est envoyé nulle part en attendant.',
-        'L’extension de navigateur {name} fonctionne de la même façon. Quand vous cliquez sur son bouton, ou sur son entrée dans le menu du clic droit, elle lit l’adresse de l’onglet ouvert, le lien ou le texte sélectionné pour dessiner le code sur votre appareil. Elle ne garde que le dernier style choisi, ne mesure rien et n’envoie rien. « Ouvrir dans {name} » place le contenu après le # dans l’adresse, une partie que les navigateurs n’envoient jamais.',
+        'L’extension de navigateur {name} fonctionne de la même façon. Quand vous cliquez sur son bouton, ou sur son entrée dans le menu du clic droit, elle lit l’adresse de l’onglet ouvert, le lien ou le texte sélectionné pour dessiner le code sur votre appareil. Elle ne garde que le dernier style choisi, ne mesure rien et n’envoie rien. « Ouvrir dans {name} » place le contenu après le # dans l’adresse, une partie que les navigateurs n’envoient jamais. Son utilisation de ces informations respecte les règles du Chrome Web Store sur les données utilisateur (User Data Policy), y compris les exigences d’utilisation limitée (Limited Use).',
       ],
       '1': [
         '{name} n’a pas de serveur qui reçoit ce que vous saisissez. Comme pour tout site web, les pages sont distribuées par notre hébergeur et son réseau, qui traitent des données techniques comme votre adresse IP uniquement pour servir les pages et les protéger contre les attaques.',
