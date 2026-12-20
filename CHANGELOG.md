@@ -12,6 +12,10 @@ All notable changes to this project are documented here. The format follows
   the open tab in one click, or for a link or a selected text from the right-click menu, with six
   styles, PNG and SVG downloads, copy, and a link to continue in the generator. Made on the device,
   with the `activeTab` and `contextMenus` permissions only. Not in the stores yet.
+- Art mode: a picture from the device shows through the code. A dot is drawn only where the picture
+  has the wrong brightness, the finder, timing and alignment patterns stay plain, and error
+  correction is H. PNG, SVG and PDF downloads open once the code reads back plainly and in the four
+  robustness trials, with a one-click fix that raises the contrast.
 - MCP server (`packages/mcp`, `@qrevermore/mcp` on npm): AI assistants can make static codes of every
   type, in the 8 styles, and read a code from an image with the phishing and expiry checks. It runs
   on the person's computer, with no account and no network request.

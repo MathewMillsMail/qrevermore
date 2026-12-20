@@ -104,6 +104,9 @@ const ShareActions = dynamic(() => import('./ShareActions.tsx').then((m) => m.Sh
 /** Printable kits: their layouts and PDF writer load with the button, after the page. */
 const PrintKit = dynamic(() => import('./PrintKit.tsx'), { ssr: false });
 
+/** A picture behind the code, in its own dialog. */
+const ArtMode = dynamic(() => import('./ArtMode.tsx'), { ssr: false });
+
 /** The payment part and receipt of a Swiss QR-bill, in place of the kits. */
 const PaymentPart = dynamic(() => import('./PaymentPart.tsx'), { ssr: false });
 
@@ -307,7 +310,10 @@ export function Generator({ initialType = 'url' }: { initialType?: QrContentType
     state.type === 'swiss-qr-bill' ? (
       <PaymentPart result={result} />
     ) : (
-      <PrintKit result={result} state={debounced} />
+      <div className="flex flex-wrap justify-center">
+        <PrintKit result={result} state={debounced} />
+        <ArtMode result={result} size={design.pngSize} />
+      </div>
     );
 
   return (

@@ -697,6 +697,25 @@
       "passed": "réussi",
       "failed": "échoué",
       "advice": "Pour le rendre plus solide : augmentez la correction d’erreurs, foncez les points, réduisez le logo, élargissez la marge ou raccourcissez le lien."
+    },
+    "art": {
+      "open": "Mode artistique",
+      "intro": "Votre image apparaît à travers le code. Choisissez-en une avec un sujet net au centre.",
+      "add": "Choisir une image",
+      "change": "Changer d’image",
+      "drop": "ou déposez-la ici",
+      "formats": "PNG, JPEG, WebP, GIF ou SVG. Elle reste sur votre appareil.",
+      "strength": "Force du contraste",
+      "picture": "L’image d’abord",
+      "code": "Le code d’abord",
+      "checking": "Vérification de la lecture…",
+      "ok": "Vérifié : il se scanne, même de loin, flou, en faible lumière ou abîmé.",
+      "blocked": "Cette image rend le code difficile à lire : les téléchargements sont désactivés. Essais échoués : {trials}.",
+      "normal": "lecture normale",
+      "fix": "Plus de contraste",
+      "noFix": "Aucun réglage du contraste ne rend le code fiable avec cette image. Essayez une autre image ou un lien plus court.",
+      "preview": "Aperçu du code avec votre image",
+      "empty": "Votre code apparaîtra ici."
     }
   },
   "cloud": {

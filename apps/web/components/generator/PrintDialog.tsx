@@ -1,18 +1,22 @@
 import { Download, Printer, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { type ReactNode, useId, useRef, useState } from 'react';
+import { type ComponentType, type ReactNode, useId, useRef, useState } from 'react';
 
 interface PrintDialogProps {
   /** The button that opens the dialog, and the dialog's title. */
   open: string;
   title: string;
+  /** The button's icon: a printer by default. */
+  icon?: ComponentType<{ className?: string; 'aria-hidden'?: 'true' }>;
   /** False while there is no code to print. */
   ready: boolean;
   /** The page as an SVG document, and its text alternative. */
   preview: string | null;
   previewLabel: string;
-  /** Makes the PDF and saves it. */
-  onDownload: () => Promise<void>;
+  /** Shown in place of the preview when there is none. */
+  empty?: string;
+  /** Makes the PDF and saves it. Left out when the options bring their own downloads. */
+  onDownload?: () => Promise<void>;
   /** The options of the page. */
   children: ReactNode;
 }
@@ -21,9 +25,11 @@ interface PrintDialogProps {
 export function PrintDialog({
   open,
   title,
+  icon: Icon = Printer,
   ready,
   preview,
   previewLabel,
+  empty,
   onDownload,
   children,
 }: PrintDialogProps) {
@@ -35,7 +41,7 @@ export function PrintDialog({
   async function download() {
     setStatus('busy');
     try {
-      await onDownload();
+      await onDownload?.();
       setStatus('idle');
     } catch {
       setStatus('error');
@@ -50,7 +56,7 @@ export function PrintDialog({
         onClick={() => dialog.current?.showModal()}
         className="inline-flex min-h-11 items-center gap-2 rounded-(--radius-input) px-3 text-sm font-medium text-zinc-700 hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50 dark:text-zinc-300 dark:hover:bg-zinc-800"
       >
-        <Printer className="size-4" aria-hidden="true" />
+        <Icon className="size-4" aria-hidden="true" />
         {open}
       </button>
       <dialog
@@ -74,27 +80,34 @@ export function PrintDialog({
         <div className="grid gap-6 p-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
           <div className="flex min-w-0 flex-col gap-5">
             {children}
-            <button
-              type="button"
-              onClick={() => void download()}
-              disabled={!preview || status === 'busy'}
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-(--radius-input) bg-accent px-4 font-semibold text-white shadow-sm hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              <Download className="size-5" aria-hidden="true" />
-              {t('generator.print.download')}
-            </button>
-            <p aria-live="polite" className="text-center text-xs text-zinc-600 dark:text-zinc-400">
-              {status === 'error' ? (
-                <span className="font-medium text-red-700 dark:text-red-300">
-                  {t('generator.print.error')}
-                </span>
-              ) : (
-                t('generator.print.local')
-              )}
-            </p>
+            {onDownload && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => void download()}
+                  disabled={!preview || status === 'busy'}
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-(--radius-input) bg-accent px-4 font-semibold text-white shadow-sm hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  <Download className="size-5" aria-hidden="true" />
+                  {t('generator.print.download')}
+                </button>
+                <p
+                  aria-live="polite"
+                  className="text-center text-xs text-zinc-600 dark:text-zinc-400"
+                >
+                  {status === 'error' ? (
+                    <span className="font-medium text-red-700 dark:text-red-300">
+                      {t('generator.print.error')}
+                    </span>
+                  ) : (
+                    t('generator.print.local')
+                  )}
+                </p>
+              </>
+            )}
           </div>
           <div className="flex min-w-0 items-start justify-center rounded-(--radius-input) bg-zinc-100 p-4 dark:bg-zinc-800">
-            {preview && (
+            {preview ? (
               // eslint-disable-next-line @next/next/no-img-element -- a generated data URL
               <img
                 src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(preview)}`}
@@ -102,6 +115,8 @@ export function PrintDialog({
                 data-testid="kit-preview"
                 className="max-h-[70dvh] w-auto max-w-full bg-white shadow-md"
               />
+            ) : (
+              empty && <p className="py-16 text-sm text-zinc-600 dark:text-zinc-400">{empty}</p>
             )}
           </div>
         </div>

@@ -1,4 +1,11 @@
-import { drawQr, encodeMatrix, type QrMatrix, sceneToSvg, type SvgOptions } from '@qrevermore/qr';
+import {
+  drawQr,
+  encodeMatrix,
+  type QrMatrix,
+  type Scene,
+  sceneToSvg,
+  type SvgOptions,
+} from '@qrevermore/qr';
 
 /**
  * A simulated field test: the code is read again after what happens to printed codes. Each
@@ -88,8 +95,6 @@ export function damage(
 /**
  * Runs the trials on the code alone (no frame or caption: they don't change how it reads), or on the
  * whole disc for a round frame, whose decorative modules surround the code.
- * `small` draws it at 2 pixels per module, as from far away; `blur` softens it by half a module;
- * `dim` lowers the contrast; `damage` covers a fifth of its width near the bottom.
  */
 export async function testRobustness(
   matrix: QrMatrix,
@@ -99,16 +104,30 @@ export async function testRobustness(
 ): Promise<RobustnessReport> {
   const round = options.frame?.shape === 'round' ? options.frame : null;
   const scene = drawQr(matrix, { ...options, frame: round, caption: null });
+  // As many pixels per module with a round frame as without.
+  const plain = drawQr(matrix, { ...options, frame: null, caption: null }).width;
+  const width = round ? Math.round((SIZE * scene.width) / plain) : SIZE;
+  return testScene(scene, matrix.size, payload, env, width);
+}
+
+/**
+ * The trials on any drawing of a code `size` modules wide. `small` draws it at 2 pixels per module,
+ * as from far away; `blur` softens it by half a module; `dim` lowers the contrast; `damage` covers a
+ * fifth of its width near the bottom.
+ */
+export async function testScene(
+  scene: Scene,
+  size: number,
+  payload: string,
+  env: RobustnessEnv,
+  width = SIZE,
+): Promise<RobustnessReport> {
   const svg = sceneToSvg(scene);
   const modules = scene.width;
   const reads = (raster: Raster) => env.decode(raster) === payload;
-
-  // As many pixels per module with a round frame as without.
-  const plain = drawQr(matrix, { ...options, frame: null, caption: null }).width;
-  const width = round ? Math.round((SIZE * modules) / plain) : SIZE;
   const full = await env.rasterize(svg, width);
   const unit = width / modules;
-  const side = matrix.size * unit;
+  const side = size * unit;
   const start = (scene.code?.x ?? 0) * unit;
   return {
     small: reads(await env.rasterize(svg, modules * 2)),
