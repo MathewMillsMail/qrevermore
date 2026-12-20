@@ -7,6 +7,8 @@ node_modules/
 out/
 dist/
 build/
+# copied by its build, for npm
+/packages/mcp/LICENSE
 *.tsbuildinfo
 .turbo/
 

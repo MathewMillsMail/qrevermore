@@ -25,12 +25,13 @@ import {
   useSyncExternalStore,
 } from 'react';
 
+import { analyze, type ReadResult } from '@qrevermore/qr/reader';
+
 import type { Locale } from '@/i18n/config.ts';
 import { localizedPath } from '@/lib/alternates.ts';
 import { encodeDesign } from '@/lib/generator/link.ts';
 import { INITIAL_STATE } from '@/lib/generator/state.ts';
 import { SHARED_HASH, takeSharedImage } from '@/lib/offline/share.ts';
-import { analyze, type ReadResult } from '@/lib/reader/analyze.ts';
 
 import { inputClass } from '../generator/forms/Field.tsx';
 
