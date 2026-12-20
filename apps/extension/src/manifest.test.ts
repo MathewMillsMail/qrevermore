@@ -26,4 +26,8 @@ describe('manifest', () => {
       },
     });
   });
+
+  it.each(TARGETS)('has a shortcut to make a code and one to read (%s)', (target) => {
+    expect(Object.keys(manifest(target, '1.0.0').commands)).toEqual(['_execute_action', 'read']);
+  });
 });

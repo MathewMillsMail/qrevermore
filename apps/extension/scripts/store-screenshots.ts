@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Writes the pictures of the store listings: store/screenshots/<language>-{page,menu}.png
+ * Writes the pictures of the store listings: store/screenshots/<language>-{page,read,menu}.png
  * (1280 × 800) and promo.png (440 × 280). Run it after a change of the popup's look:
  *   pnpm --filter @qrevermore/extension build
  *   pnpm --filter @qrevermore/extension store-screenshots
@@ -17,6 +17,7 @@ import { launch, workerOf } from '../e2e/launch.ts';
 type Caption = [title: string, text: string];
 interface Captions {
   page: Caption;
+  read: Caption;
   menu: Caption;
   note: string;
 }
@@ -30,6 +31,7 @@ const output = (name: string) => path.join(root, 'store/screenshots', name);
 
 const SHOTS = [
   { name: 'page', colorScheme: 'light', style: 'emerald' },
+  { name: 'read', colorScheme: 'light', style: 'emerald' },
   { name: 'menu', colorScheme: 'dark', style: 'sunset' },
 ] as const;
 
@@ -60,8 +62,18 @@ async function shoot(lang: string, texts: Captions) {
     await popup.goto(new URL('popup.html', worker.url()).href);
     await popup.evaluate((id) => localStorage.setItem('preset', id), style);
     await popup.reload();
-    await popup.locator('textarea').fill('https://qrevermore.com/');
-    await popup.locator('textarea').blur();
+    if (name === 'read') {
+      // What a page with these two codes gives.
+      const codes = ['https://qrevermore.com/guides', 'https://example.com@192.0.2.10/login'];
+      await popup.evaluate((texts) => {
+        sessionStorage.setItem('kept', JSON.stringify(texts));
+      }, codes);
+      await popup.goto(new URL('popup.html?read=kept', worker.url()).href);
+      await popup.locator('.box.danger').waitFor();
+    } else {
+      await popup.locator('textarea').fill('https://qrevermore.com/');
+      await popup.locator('textarea').blur();
+    }
     const shot = (await popup.locator('body').screenshot()).toString('base64');
 
     const [title, text] = texts[name];

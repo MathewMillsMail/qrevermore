@@ -59,11 +59,16 @@ async function scripts(target: Target): Promise<Map<string, Uint8Array>> {
   return new Map(result.outputFiles.map((file) => [path.basename(file.path), file.contents]));
 }
 
-/** The licenses of the code in the bundle: this project and its QR encoder. */
+/** The licenses of the code in the bundle: this project, its QR encoder and its decoder. */
 async function licenses(): Promise<Uint8Array> {
   const engine = createRequire(path.join(root, '../../packages/qr/package.json'));
   const uqr = path.resolve(path.dirname(engine.resolve('uqr')), '..', 'LICENSE');
-  const parts = [`QRevermore\n\n${await read('../../LICENSE')}`, `uqr\n\n${await readFile(uqr)}`];
+  const jsqr = path.resolve(path.dirname(engine.resolve('jsqr')), '..', 'LICENSE');
+  const parts = [
+    `QRevermore\n\n${await read('../../LICENSE')}`,
+    `uqr\n\n${await readFile(uqr)}`,
+    `jsQR\n\n${await readFile(jsqr)}`,
+  ];
   return Buffer.from(parts.join(`\n${'-'.repeat(80)}\n\n`));
 }
 

@@ -17,7 +17,12 @@ export function manifest(target: Target, version: string) {
     homepage_url: 'https://qrevermore.com/',
     icons,
     action: { default_title: '__MSG_appName__', default_popup: 'popup.html', default_icon: icons },
-    // No access to pages: `activeTab` gives the address of the open tab on a click only.
+    commands: {
+      _execute_action: { suggested_key: { default: 'Alt+Shift+Q' } },
+      read: { suggested_key: { default: 'Alt+Shift+R' }, description: '__MSG_menuRead__' },
+    },
+    // No standing access to pages: `activeTab` gives the address of the open tab, or a picture of
+    // what it shows, on a click or a shortcut only.
     permissions: ['activeTab', 'contextMenus'],
     // Nothing can be loaded or sent, whatever the code does: no remote script, no connection.
     content_security_policy: {

@@ -1,7 +1,8 @@
 # @qrevermore/extension
 
 The QRevermore browser extension (Manifest V3) for Chrome, Edge and Firefox: a QR code for the open
-tab, a link or a selected text. It draws the codes with `@qrevermore/qr`, on the device.
+tab, a link or a selected text. It also reads the codes a page shows, and warns about scams and codes
+that can expire. Everything runs on the device, with `@qrevermore/qr` and jsQR.
 
 ## Try it
 
@@ -23,6 +24,8 @@ The build also writes one ZIP per browser in `dist/`, for the stores ([how to pu
 | `src/manifest.ts`   | The manifest of each browser: permissions, content security policy                |
 | `src/popup.*`       | The popup, also shown in a window for the right-click menu                        |
 | `src/background.ts` | The right-click menu; hands its link or text to the window from memory            |
+| `src/reader.ts`     | The result of a code read, with the warnings of the site's reader                 |
+| `src/lib/decode.ts` | Finds every QR code in a picture                                                  |
 | `src/lib/link.ts`   | "Open in QRevermore": a design link the website reads (checked by `link.test.ts`) |
 | `locales/*.json`    | Texts in the nine languages; the build turns them into `_locales`                 |
 

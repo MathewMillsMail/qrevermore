@@ -43,7 +43,8 @@ Italian, Dutch, Turkish and Arabic.
 - **Works offline** once visited (service worker), with no account and no tracking without
   consent.
 - **Browser extension** for Chrome, Edge and Firefox ([`apps/extension`](apps/extension/README.md)):
-  a code for the open tab, a link or a selected text. Not in the stores yet.
+  a code for the open tab, a link or a selected text, and the codes of a page read in one click, with
+  the same warnings. Not in the stores yet.
 - **MCP server** ([`packages/mcp`](packages/mcp/README.md)): AI assistants can make and read codes on
   your computer, with the same checks.
 - **Installable app**: other apps can share a link, a text or an image with it, on the device
