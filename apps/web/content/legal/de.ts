@@ -20,6 +20,7 @@ const de: LegalContent = {
               'deine Eingabe wird nur für das verwendet, worum du gebeten hast: keine Analyse, kein Training, keine Weitergabe.',
             ],
           },
+          'Die Browser-Erweiterung von {name} funktioniert genauso. Wenn du auf ihre Schaltfläche oder ihren Eintrag im Rechtsklick-Menü klickst, liest sie die Adresse des offenen Tabs, den Link oder den markierten Text, um den Code auf deinem Gerät zu zeichnen. Sie merkt sich nur den zuletzt gewählten Stil, misst nichts und sendet nichts. „In {name} öffnen“ schreibt den Inhalt hinter das # der Adresse, einen Teil, den Browser nie senden.',
         ],
       },
       {
@@ -40,7 +41,7 @@ const de: LegalContent = {
       {
         heading: 'Reichweitenmessung und Fehlerberichte',
         body: [
-          'Wir zählen Besuche mit Cloudflare Web Analytics: ohne Cookies, ohne Speicherung von IP-Adressen und nur mit zusammengefassten Zahlen. Wenn du zustimmst, misst Google Analytics außerdem, wie die Website genutzt wird: aufgerufene Seiten, Herkunft der Besucher und einige Ereignisse: den gewählten Codetyp, einen Download (mit Format, ob ein Logo dabei ist und dem verwendeten Stil), einen Code, der eventuell nicht scannbar ist (mit Grund), und einen Sprachwechsel. Google-Signale und personalisierte Werbung sind deaktiviert, die Daten werden 14 Monate aufbewahrt, und Google kann sie im Rahmen des EU-US Data Privacy Framework in den USA verarbeiten. Der Inhalt deiner Codes, dein Logo und der Teil der Adresse nach dem # werden nie gesendet.',
+          'Wir zählen Besuche mit Cloudflare Web Analytics: ohne Cookies, ohne Speicherung von IP-Adressen und nur mit zusammengefassten Zahlen. Wenn du zustimmst, misst Google Analytics außerdem, wie die Website genutzt wird: aufgerufene Seiten, Herkunft der Besucher und einige Ereignisse: den gewählten Codetyp, einen Download (mit Format, ob ein Logo dabei ist und dem verwendeten Stil), das Kopieren, Teilen oder Schreiben auf ein NFC-Tag, einen Code, der eventuell nicht scannbar ist (mit Grund), die genutzten Werkzeuge (Vorlagen, Kunstmodus, Robustheitstest, Lesetool) mit ihrem Ergebnis, aber nie mit dem Inhalt, die Installation der App und einen Sprachwechsel. Google-Signale und personalisierte Werbung sind deaktiviert, die Daten werden 14 Monate aufbewahrt, und Google kann sie im Rahmen des EU-US Data Privacy Framework in den USA verarbeiten. Der Inhalt deiner Codes, dein Logo und der Teil der Adresse nach dem # werden nie gesendet.',
           'Tritt auf der Website oder dem Server ein Fehler auf, kann ein technischer Bericht (Fehler, Seite, Browserversion) an unseren Dienst zur Fehlerüberwachung gesendet werden, damit wir ihn beheben können. Diese Berichte enthalten nichts von deinen Eingaben und keine IP-Adresse.',
         ],
       },
@@ -129,6 +130,7 @@ const de: LegalContent = {
         'QR-Codes entstehen vollständig in deinem Browser. Links, Texte, WLAN-Passwörter, Kontaktdaten und Logos, die du eingibst, werden auf deinem Gerät verarbeitet und nie an uns gesendet. Auch Logos werden auf deinem Gerät in ein Bild umgewandelt. Nichts wird hochgeladen, also gibt es für uns nichts zu speichern, anzusehen oder zu löschen.',
         'Die Codes sind statisch: Was du eingibst, steckt im Code selbst, ohne Weiterleitung. Das Scannen deiner Codes läuft nie über uns, und wir sehen nicht, wer sie scannt.',
         'Funktionen, die einen Server bräuchten (nach dem Druck änderbare Codes, Scan-Statistiken), sind als „bald verfügbar“ angekündigt, und bis dahin wird nichts irgendwohin gesendet.',
+        'Die Browser-Erweiterung von {name} funktioniert genauso. Wenn du auf ihre Schaltfläche oder ihren Eintrag im Rechtsklick-Menü klickst, liest sie die Adresse des offenen Tabs, den Link oder den markierten Text, um den Code auf deinem Gerät zu zeichnen. Sie merkt sich nur den zuletzt gewählten Stil, misst nichts und sendet nichts. „In {name} öffnen“ schreibt den Inhalt hinter das # der Adresse, einen Teil, den Browser nie senden.',
       ],
       '1': [
         '{name} hat keinen Server, der deine Eingaben empfängt. Wie bei jeder Website werden die Seiten von unserem Hoster und seinem Netzwerk ausgeliefert, die technische Daten wie deine IP-Adresse nur verarbeiten, um die Seiten auszuliefern und vor Angriffen zu schützen.',

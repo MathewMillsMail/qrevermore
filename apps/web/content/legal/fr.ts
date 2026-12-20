@@ -20,6 +20,7 @@ const fr: LegalContent = {
               'votre saisie ne sert jamais à autre chose que ce que vous avez demandé : ni analyse, ni entraînement, ni partage.',
             ],
           },
+          'L’extension de navigateur {name} fonctionne de la même façon. Quand vous cliquez sur son bouton, ou sur son entrée dans le menu du clic droit, elle lit l’adresse de l’onglet ouvert, le lien ou le texte sélectionné pour dessiner le code sur votre appareil. Elle ne garde que le dernier style choisi, ne mesure rien et n’envoie rien. « Ouvrir dans {name} » place le contenu après le # dans l’adresse, une partie que les navigateurs n’envoient jamais.',
         ],
       },
       {
@@ -40,7 +41,7 @@ const fr: LegalContent = {
       {
         heading: 'Mesure d’audience et rapports d’erreur',
         body: [
-          'Nous comptons les visites avec Cloudflare Web Analytics, sans cookie, sans conserver les adresses IP et avec des chiffres agrégés uniquement. Si vous l’acceptez, Google Analytics mesure aussi l’utilisation du site : pages vues, provenance des visiteurs et quelques événements : le type de code choisi, un téléchargement (avec son format, la présence d’un logo et le style utilisé), un code qui risque de ne pas se scanner (avec la raison) et un changement de langue. Les signaux Google et la personnalisation publicitaire sont désactivés, les données sont conservées 14 mois, et Google peut les traiter aux États-Unis dans le cadre du Data Privacy Framework UE–États-Unis. Le contenu de vos codes, votre logo et la partie de l’adresse après le # ne sont jamais envoyés.',
+          'Nous comptons les visites avec Cloudflare Web Analytics, sans cookie, sans conserver les adresses IP et avec des chiffres agrégés uniquement. Si vous l’acceptez, Google Analytics mesure aussi l’utilisation du site : pages vues, provenance des visiteurs et quelques événements : le type de code choisi, un téléchargement (avec son format, la présence d’un logo et le style utilisé), une copie, un partage ou un tag NFC, un code qui risque de ne pas se scanner (avec la raison), les outils utilisés (modèles, mode artistique, test de robustesse, lecteur) avec leur résultat mais jamais le contenu, l’installation de l’application et un changement de langue. Les signaux Google et la personnalisation publicitaire sont désactivés, les données sont conservées 14 mois, et Google peut les traiter aux États-Unis dans le cadre du Data Privacy Framework UE–États-Unis. Le contenu de vos codes, votre logo et la partie de l’adresse après le # ne sont jamais envoyés.',
           'Quand le site ou le serveur rencontre une erreur, un rapport technique (l’erreur, la page, la version du navigateur) peut être envoyé à notre service de suivi des erreurs pour que nous puissions la corriger. Ces rapports ne contiennent rien de ce que vous avez saisi ni aucune adresse IP.',
         ],
       },
@@ -129,6 +130,7 @@ const fr: LegalContent = {
         'Les QR codes sont créés entièrement dans votre navigateur. Les liens, textes, mots de passe Wi-Fi, coordonnées et logos que vous saisissez sont traités sur votre appareil et ne nous sont jamais envoyés. Les logos sont aussi transformés en image sur votre appareil. Rien n’est envoyé : nous n’avons donc rien à conserver, consulter ou supprimer.',
         'Les codes sont statiques : ce que vous saisissez est dans le code lui-même, sans redirection. Le scan de vos codes ne passe jamais par nous, et nous ne voyons pas qui les scanne.',
         'Les fonctions qui demanderaient un serveur (codes modifiables après impression, statistiques de scan) sont annoncées comme à venir, et rien n’est envoyé nulle part en attendant.',
+        'L’extension de navigateur {name} fonctionne de la même façon. Quand vous cliquez sur son bouton, ou sur son entrée dans le menu du clic droit, elle lit l’adresse de l’onglet ouvert, le lien ou le texte sélectionné pour dessiner le code sur votre appareil. Elle ne garde que le dernier style choisi, ne mesure rien et n’envoie rien. « Ouvrir dans {name} » place le contenu après le # dans l’adresse, une partie que les navigateurs n’envoient jamais.',
       ],
       '1': [
         '{name} n’a pas de serveur qui reçoit ce que vous saisissez. Comme pour tout site web, les pages sont distribuées par notre hébergeur et son réseau, qui traitent des données techniques comme votre adresse IP uniquement pour servir les pages et les protéger contre les attaques.',

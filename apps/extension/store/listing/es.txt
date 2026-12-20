@@ -1,0 +1,15 @@
+Convierte la página abierta en un código QR con un clic. Enséñaselo a alguien, pasa la página a tu teléfono o ponlo en un cartel.
+
+• La pestaña abierta: haz clic en el botón y el código está listo.
+• Un enlace o un texto seleccionado: haz clic derecho.
+• Seis estilos fáciles de escanear, del negro clásico al esmeralda y al atardecer.
+• Descarga en PNG (1024 px) y SVG, o copia la imagen.
+• «Abrir en QRevermore» continúa en el sitio web gratuito: tu logo, tus colores, un marco, PDF y EPS para imprimir.
+
+PRIVADO
+El código se crea en tu dispositivo. La extensión no tiene cuenta, ni analíticas, ni servidor. No puede leer tus páginas: solo recibe la dirección de una pestaña, un enlace o un texto cuando haces clic.
+
+PARA SIEMPRE
+Los códigos son estáticos: la dirección está dentro del código, sin redirección. No caducan y no hay nada que pagar después.
+
+Gratis y de código abierto: https://github.com/ibrahim-ih/qrevermore

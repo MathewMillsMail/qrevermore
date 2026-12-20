@@ -1,0 +1,15 @@
+Maak met één klik een QR-code van de pagina die je bekijkt. Laat hem aan iemand zien, stuur de pagina naar je telefoon of zet hem op een poster.
+
+• Het open tabblad: klik op de knop en de code is klaar.
+• Een link of geselecteerde tekst: klik er met rechts op.
+• Zes stijlen die goed scannen, van klassiek zwart tot smaragd en zonsondergang.
+• Download als PNG (1024 px) en SVG, of kopieer de afbeelding.
+• ‘Openen in QRevermore’ gaat verder op de gratis website: je logo, kleuren, een kader, PDF en EPS voor drukwerk.
+
+PRIVÉ
+De code wordt op je apparaat gemaakt. De extensie heeft geen account, geen statistieken en geen server. Ze kan je pagina’s niet lezen: ze krijgt alleen het adres van een tabblad, een link of een tekst als je klikt.
+
+WERKT VOOR ALTIJD
+De codes zijn statisch: het adres staat in de code zelf, zonder doorverwijzing. Ze verlopen niet en je hoeft later niets te betalen.
+
+Gratis en open source: https://github.com/ibrahim-ih/qrevermore

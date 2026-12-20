@@ -11,8 +11,8 @@ content lives inside the code itself, so they keep working forever, with no redi
 and no account. Nothing you type or upload (links, Wi-Fi passwords, contact cards, logos) leaves
 your device.
 
-**[Open QRevermore →](https://qrevermore.com)** · English, French, Spanish, German, Portuguese
-and Arabic.
+**[Open QRevermore →](https://qrevermore.com)** · English, French, Spanish, German, Portuguese,
+Italian, Dutch, Turkish and Arabic.
 
 ![The generator: a link with the restaurant template and its frame, and the design tabs](docs/screenshots/generator.webp)
 
@@ -27,6 +27,8 @@ and Arabic.
   text under the code, 8 trade templates (restaurant, café, hotel, shop, event, real estate,
   salon, reviews) and styles saved on the device. Every design is checked: the preview tells you
   if it scans.
+- **Art mode**: a picture shows through the code. The dots take its colors, the patterns readers
+  rely on stay intact, and the downloads open only once the code has passed every scan check.
 - **Downloads**: PNG, JPEG and WebP at any size up to 4096 px, and SVG, PDF and EPS, vector and
   print-ready, made on the device.
 - **Print kits**: Wi-Fi card, table tent, business card, an A4 sheet of codes and a sheet of round
@@ -40,6 +42,10 @@ and Arabic.
   warns about dynamic QR services that can stop working and about links that look like phishing.
 - **Works offline** once visited (service worker), with no account and no tracking without
   consent.
+- **Browser extension** for Chrome, Edge and Firefox ([`apps/extension`](apps/extension/README.md)):
+  a code for the open tab, a link or a selected text. Not in the stores yet.
+- **MCP server** ([`packages/mcp`](packages/mcp/README.md)): AI assistants can make and read codes on
+  your computer, with the same checks.
 - **Installable app**: other apps can share a link, a text or an image with it, on the device
   only. Its store pictures are made by `pnpm --filter @qrevermore/web app-screenshots`.
 
@@ -61,8 +67,8 @@ and Arabic.
 ## Stack
 
 - **Web** (`apps/web`): Next.js 16 static export, React 19, Tailwind CSS 4, light and dark theme.
-- **Languages**: English (default, no URL prefix), French, Spanish, German, Portuguese and Arabic
-  (right-to-left), with a language switcher, a Cloudflare Pages Function that redirects a first
+- **Languages**: English (default, no URL prefix), French, Spanish, German, Portuguese, Italian, Dutch,
+  Turkish and Arabic (right-to-left), with a language switcher, a Cloudflare Pages Function that redirects a first
   visit to the browser language (never crawlers), and `pnpm i18n:check` in CI.
 - **SEO**: sitemap with hreflang alternates, canonical URLs, `robots.txt`, JSON-LD, `llms.txt`,
   web app manifest, Open Graph image, noindex on staging and previews, Lighthouse in CI.
@@ -105,6 +111,7 @@ pnpm dev:all        # site + API (server features, v2) → http://localhost:4000
 | `pnpm i18n:check`              | Same keys and arguments in every language, no unused key                            |
 | `pnpm js-budget`               | Initial JavaScript of the landing pages under 225 KB gzipped (after `build`)        |
 | `pnpm test:e2e`                | Playwright on the built site, served like Cloudflare Pages (after `build`)          |
+| `pnpm test:e2e:extension`      | Playwright on the built browser extension, in Chromium (after `build`)              |
 
 Deployment (Cloudflare Pages, static export): [`docs/deploy.md`](docs/deploy.md).
 
@@ -114,7 +121,9 @@ Deployment (Cloudflare Pages, static export): [`docs/deploy.md`](docs/deploy.md)
 apps/
   web/        Next.js app (static export) and the Pages Function for languages
   api/        Fastify API (src/app.ts builds the app, src/server.ts listens)
+  extension/  browser extension (Chrome, Edge, Firefox) and its store listings
 packages/
+  mcp/        MCP server for AI assistants, published on npm as @qrevermore/mcp
   qr/         QR engine: payload builders, encoding, SVG rendering, PNG, PDF and EPS export
   types/      shared API types and error codes
   config/     tsconfig and ESLint presets

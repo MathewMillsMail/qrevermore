@@ -20,6 +20,7 @@ const pt: LegalContent = {
               'o que você inseriu só é usado para o que você pediu: sem análise, sem treinamento, sem compartilhamento.',
             ],
           },
+          'A extensão de navegador do {name} funciona do mesmo jeito. Quando você clica no botão dela, ou na opção do menu do botão direito, ela lê o endereço da aba aberta, o link ou o texto selecionado para desenhar o código no seu aparelho. Ela guarda só o último estilo escolhido, não mede nada e não envia nada. “Abrir no {name}” coloca o conteúdo depois do # do endereço, uma parte que os navegadores nunca enviam.',
         ],
       },
       {
@@ -40,7 +41,7 @@ const pt: LegalContent = {
       {
         heading: 'Medição de audiência e relatórios de erro',
         body: [
-          'Contamos as visitas com o Cloudflare Web Analytics, que não usa cookies, não guarda endereços IP e só nos dá números agregados. Se você aceitar, o Google Analytics também mede como o site é usado: páginas vistas, de onde vêm os visitantes e alguns eventos: o tipo de código escolhido, um download (com o formato, se tem logo e o estilo usado), um código que pode não ser lido (com o motivo) e uma troca de idioma. Os sinais do Google e a personalização de anúncios ficam desativados, os dados são guardados por 14 meses, e o Google pode tratá-los nos Estados Unidos no âmbito do Data Privacy Framework UE–EUA. O conteúdo dos seus códigos, seu logo e a parte do endereço depois do # nunca são enviados.',
+          'Contamos as visitas com o Cloudflare Web Analytics, que não usa cookies, não guarda endereços IP e só nos dá números agregados. Se você aceitar, o Google Analytics também mede como o site é usado: páginas vistas, de onde vêm os visitantes e alguns eventos: o tipo de código escolhido, um download (com o formato, se tem logo e o estilo usado), uma cópia, um compartilhamento ou uma tag NFC, um código que pode não ser lido (com o motivo), as ferramentas usadas (modelos, modo artístico, teste de robustez, leitor) com o resultado, mas nunca o conteúdo, a instalação do aplicativo e uma troca de idioma. Os sinais do Google e a personalização de anúncios ficam desativados, os dados são guardados por 14 meses, e o Google pode tratá-los nos Estados Unidos no âmbito do Data Privacy Framework UE–EUA. O conteúdo dos seus códigos, seu logo e a parte do endereço depois do # nunca são enviados.',
           'Quando o site ou o servidor encontra um erro, um relatório técnico (o erro, a página, a versão do navegador) pode ser enviado ao nosso serviço de monitoramento de erros para que possamos corrigi-lo. Esses relatórios não contêm nada do que você inseriu nem endereço IP.',
         ],
       },
@@ -129,6 +130,7 @@ const pt: LegalContent = {
         'Os códigos QR são criados inteiramente no seu navegador. Os links, textos, senhas de Wi-Fi, contatos e logos que você informa são processados no seu aparelho e nunca são enviados para nós. Os logos também viram imagem no seu aparelho. Nada é enviado, então não temos nada para guardar, ver ou apagar.',
         'Os códigos são estáticos: o que você digita fica dentro do próprio código, sem redirecionamento. A leitura dos seus códigos nunca passa por nós, e não vemos quem os lê.',
         'Recursos que precisariam de um servidor (códigos editáveis depois de impressos, estatísticas de leitura) são anunciados como em breve, e nada é enviado para lugar nenhum enquanto isso.',
+        'A extensão de navegador do {name} funciona do mesmo jeito. Quando você clica no botão dela, ou na opção do menu do botão direito, ela lê o endereço da aba aberta, o link ou o texto selecionado para desenhar o código no seu aparelho. Ela guarda só o último estilo escolhido, não mede nada e não envia nada. “Abrir no {name}” coloca o conteúdo depois do # do endereço, uma parte que os navegadores nunca enviam.',
       ],
       '1': [
         'O {name} não tem nenhum servidor que receba o que você insere. Como em qualquer site, as páginas são entregues pela nossa hospedagem e pela rede dela, que tratam dados técnicos como seu endereço IP só para servir as páginas e protegê-las contra ataques.',

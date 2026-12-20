@@ -8,9 +8,11 @@ export default {
       'always',
       [
         'web',
+        'extension',
         'api',
         'types',
         'qr',
+        'mcp',
         'tool',
         'legal',
         'seo',

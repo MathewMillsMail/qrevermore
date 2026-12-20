@@ -25,12 +25,14 @@ import {
   useSyncExternalStore,
 } from 'react';
 
+import { analyze, type ReadResult } from '@qrevermore/qr/reader';
+
 import type { Locale } from '@/i18n/config.ts';
 import { localizedPath } from '@/lib/alternates.ts';
+import { track } from '@/lib/analytics.ts';
 import { encodeDesign } from '@/lib/generator/link.ts';
 import { INITIAL_STATE } from '@/lib/generator/state.ts';
 import { SHARED_HASH, takeSharedImage } from '@/lib/offline/share.ts';
-import { analyze, type ReadResult } from '@/lib/reader/analyze.ts';
 
 import { inputClass } from '../generator/forms/Field.tsx';
 
@@ -89,16 +91,25 @@ export function QrReader() {
   const resultHeading = useRef<HTMLHeadingElement>(null);
 
   const stopCamera = useCallback(() => {
-    for (const track of stream.current?.getTracks() ?? []) track.stop();
+    for (const media of stream.current?.getTracks() ?? []) media.stop();
     stream.current = null;
   }, []);
 
   useEffect(() => stopCamera, [stopCamera]);
 
-  const show = useCallback((text: string | null) => {
+  const show = useCallback((text: string | null, input: 'image' | 'camera') => {
     setCopied(false);
     setFinalUrl('');
-    setStatus(text === null ? { kind: 'notFound' } : { kind: 'done', result: analyze(text) });
+    const result = text === null ? null : analyze(text);
+    setStatus(result ? { kind: 'done', result } : { kind: 'notFound' });
+    track({
+      name: 'qr_read',
+      props: {
+        input,
+        result: result?.durability.status ?? 'not_found',
+        risk: result?.safety.level ?? 'none',
+      },
+    });
   }, []);
 
   useEffect(() => {
@@ -111,9 +122,9 @@ export function QrReader() {
       setStatus({ kind: 'reading' });
       try {
         const { decodeImageFile } = await import('@/lib/reader/decode.ts');
-        show(await decodeImageFile(file));
+        show(await decodeImageFile(file), 'image');
       } catch {
-        show(null);
+        show(null, 'image');
       }
     },
     [show, stopCamera],
@@ -157,7 +168,7 @@ export function QrReader() {
       const text = await decodeVideoFrame(video.current);
       if (text !== null && active) {
         stopCamera();
-        show(text);
+        show(text, 'camera');
       }
     }, 250);
     return () => {

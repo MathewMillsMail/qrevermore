@@ -1,0 +1,50 @@
+name: Publish the MCP server
+
+# A release tag publishes packages/mcp on npm. npm trusts this workflow (OIDC): there is no token.
+# Set-up and first release: docs/deploy.md, "npm package".
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    name: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: .nvmrc
+          registry-url: https://registry.npmjs.org
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: The tag is the version of the package
+        run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./packages/mcp/package.json').version")"
+
+      - name: Test
+        run: pnpm vitest run --project mcp
+
+      - name: Build and pack
+        run: |
+          pnpm --filter @qrevermore/mcp build
+          pnpm --filter @qrevermore/mcp smoke
+          pnpm --filter @qrevermore/mcp pack --pack-destination "$RUNNER_TEMP"
+
+      # The first version is published by hand: npm only trusts a workflow on an existing package.
+      - name: Publish, unless this version is already on npm
+        run: |
+          if npm view "@qrevermore/mcp@${GITHUB_REF_NAME#v}" version 2>/dev/null | grep -q .; then
+            echo "Already published."
+          else
+            npm publish "$RUNNER_TEMP/qrevermore-mcp-${GITHUB_REF_NAME#v}.tgz"
+          fi

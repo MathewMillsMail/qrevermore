@@ -20,6 +20,7 @@ const es: LegalContent = {
               'lo que introduces solo se usa para lo que pediste: ni análisis, ni entrenamiento, ni cesión.',
             ],
           },
+          'La extensión de navegador de {name} funciona igual. Cuando haces clic en su botón, o en su opción del menú del botón derecho, lee la dirección de la pestaña abierta, el enlace o el texto seleccionado para dibujar el código en tu dispositivo. Solo guarda el último estilo que elegiste, no mide nada y no envía nada. «Abrir en {name}» pone el contenido después del # de la dirección, una parte que los navegadores nunca envían.',
         ],
       },
       {
@@ -40,7 +41,7 @@ const es: LegalContent = {
       {
         heading: 'Medición de audiencia e informes de errores',
         body: [
-          'Contamos las visitas con Cloudflare Web Analytics, que no usa cookies, no guarda direcciones IP y solo nos da cifras agregadas. Si lo aceptas, Google Analytics mide también cómo se usa el sitio: páginas vistas, de dónde llegan los visitantes y algunos eventos: el tipo de código elegido, una descarga (con su formato, si lleva logo y el estilo usado), un código que quizá no se escanee (con el motivo) y un cambio de idioma. Las señales de Google y la personalización de anuncios están desactivadas, los datos se conservan 14 meses y Google puede tratarlos en Estados Unidos en el marco del Data Privacy Framework UE–EE. UU. El contenido de tus códigos, tu logo y la parte de la dirección después del # no se envían nunca.',
+          'Contamos las visitas con Cloudflare Web Analytics, que no usa cookies, no guarda direcciones IP y solo nos da cifras agregadas. Si lo aceptas, Google Analytics mide también cómo se usa el sitio: páginas vistas, de dónde llegan los visitantes y algunos eventos: el tipo de código elegido, una descarga (con su formato, si lleva logo y el estilo usado), una copia, un uso compartido o una etiqueta NFC, un código que quizá no se escanee (con el motivo), las herramientas usadas (plantillas, modo artístico, prueba de robustez, lector) con su resultado pero nunca el contenido, la instalación de la aplicación y un cambio de idioma. Las señales de Google y la personalización de anuncios están desactivadas, los datos se conservan 14 meses y Google puede tratarlos en Estados Unidos en el marco del Data Privacy Framework UE–EE. UU. El contenido de tus códigos, tu logo y la parte de la dirección después del # no se envían nunca.',
           'Cuando el sitio o el servidor encuentra un error, se puede enviar un informe técnico (el error, la página, la versión del navegador) a nuestro servicio de seguimiento de errores para poder corregirlo. Estos informes no contienen nada de lo que introdujiste ni direcciones IP.',
         ],
       },
@@ -129,6 +130,7 @@ const es: LegalContent = {
         'Los códigos QR se crean por completo en tu navegador. Los enlaces, textos, contraseñas wifi, datos de contacto y logos que introduces se procesan en tu dispositivo y nunca nos llegan. Los logos también se convierten en imagen en tu dispositivo. No se sube nada, así que no tenemos nada que guardar, mirar ni borrar.',
         'Los códigos son estáticos: lo que introduces va dentro del propio código, sin redirección. Escanear tus códigos nunca pasa por nosotros y no vemos quién los escanea.',
         'Las funciones que necesitarían un servidor (códigos editables después de imprimir, estadísticas de escaneo) se anuncian como próximas, y mientras tanto no se envía nada a ningún sitio.',
+        'La extensión de navegador de {name} funciona igual. Cuando haces clic en su botón, o en su opción del menú del botón derecho, lee la dirección de la pestaña abierta, el enlace o el texto seleccionado para dibujar el código en tu dispositivo. Solo guarda el último estilo que elegiste, no mide nada y no envía nada. «Abrir en {name}» pone el contenido después del # de la dirección, una parte que los navegadores nunca envían.',
       ],
       '1': [
         '{name} no tiene ningún servidor que reciba lo que introduces. Como cualquier sitio web, las páginas las entrega nuestro proveedor de alojamiento y su red, que tratan datos técnicos como tu dirección IP solo para servir las páginas y protegerlas de ataques.',

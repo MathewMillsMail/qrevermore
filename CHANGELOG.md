@@ -6,6 +6,32 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-20
+
+### Added
+
+- Browser extension for Chrome, Edge and Firefox (`apps/extension`), in nine languages: a QR code for
+  the open tab in one click, or for a link or a selected text from the right-click menu, with six
+  styles, PNG and SVG downloads, copy, and a link to continue in the generator. Made on the device,
+  with the `activeTab` and `contextMenus` permissions only. Not in the stores yet.
+- Art mode: a picture from the device shows through the code. A dot is drawn only where the picture
+  has the wrong brightness, the finder, timing and alignment patterns stay plain, and error
+  correction is H. PNG, SVG and PDF downloads open once the code reads back plainly and in the four
+  robustness trials, with a one-click fix that raises the contrast.
+- MCP server (`packages/mcp`, `@qrevermore/mcp` on npm): AI assistants can make static codes of every
+  type, in the 8 styles, and read a code from an image with the phishing and expiry checks. It runs
+  on the person's computer, with no account and no network request.
+- Italian, Dutch and Turkish: the whole site (generator, type pages, guides, questions, reader, bulk
+  tool, legal pages), the browser extension and its store listings. The privacy policy names the
+  data protection authority of each country.
+- Analytics events, after consent only and never with any content: copies, shares, NFC tags,
+  templates, art mode, robustness test, code reader and installed app. Visits from the extension are
+  tagged.
+
+### Changed
+
+- Privacy policy: what the browser extension reads and keeps, and the new analytics events.
+
 ## [1.4.0] - 2026-12-18
 
 ### Added
@@ -160,7 +186,8 @@ static codes that never expire.
 - Stricter content security policy (no WebAssembly, workers or media) and a documented review
   (`docs/security.md`).
 
-[Unreleased]: https://github.com/ibrahim-ih/qrevermore/compare/v1.4.0...develop
+[Unreleased]: https://github.com/ibrahim-ih/qrevermore/compare/v1.5.0...develop
+[1.5.0]: https://github.com/ibrahim-ih/qrevermore/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/ibrahim-ih/qrevermore/compare/v1.3.1...v1.4.0
 [1.3.1]: https://github.com/ibrahim-ih/qrevermore/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/ibrahim-ih/qrevermore/compare/v1.2.0...v1.3.0

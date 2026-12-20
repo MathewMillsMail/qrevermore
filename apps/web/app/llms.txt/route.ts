@@ -22,7 +22,7 @@ export function GET() {
     link(
       BRAND.name,
       '/',
-      'the QR code generator, on the home page: templates, logo, frame, print kits (Wi-Fi card, table tent, business card, A4 sheet) and a robustness test',
+      'the QR code generator, on the home page: templates, logo, frame, art mode (a picture showing through the code), print kits (Wi-Fi card, table tent, business card, A4 sheet) and a robustness test',
     ),
     link(
       'QR code reader',

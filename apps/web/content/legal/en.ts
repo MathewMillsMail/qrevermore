@@ -20,6 +20,7 @@ const en: LegalContent = {
               'your input is never used for anything other than what you asked for: no analysis, no training, no sharing.',
             ],
           },
+          'The {name} browser extension works the same way. When you click its button, or its entry in the right-click menu, it reads the address of the open tab, the link or the selected text to draw the code on your device. It keeps only the last style you chose, has no analytics and sends nothing. “Open in {name}” puts the content after the # in the address, a part browsers never send.',
         ],
       },
       {
@@ -40,7 +41,7 @@ const en: LegalContent = {
       {
         heading: 'Audience measurement and error reports',
         body: [
-          'We count visits with Cloudflare Web Analytics, which uses no cookies, keeps no IP address and gives us only aggregated numbers. If you accept, Google Analytics also measures how the site is used: pages visited, where visitors come from, and a few events: the type of code chosen, a download (with its format, whether it has a logo and the style used), a code that may not scan (with the reason) and a language change. Google signals and ad personalization are off, the data is kept for 14 months, and Google may process it in the United States under the EU–US Data Privacy Framework. What you put in your codes, your logo and the part of the address after the # are never sent.',
+          'We count visits with Cloudflare Web Analytics, which uses no cookies, keeps no IP address and gives us only aggregated numbers. If you accept, Google Analytics also measures how the site is used: pages visited, where visitors come from, and a few events: the type of code chosen, a download (with its format, whether it has a logo and the style used), a copy, a share or an NFC tag, a code that may not scan (with the reason), the tools used (templates, art mode, robustness test, code reader) with their result but never the content, the installed app and a language change. Google signals and ad personalization are off, the data is kept for 14 months, and Google may process it in the United States under the EU–US Data Privacy Framework. What you put in your codes, your logo and the part of the address after the # are never sent.',
           'When the site or the server hits an error, a technical report (the error, the page, the browser version) may be sent to our error monitoring service so we can fix it. These reports contain nothing you entered and no IP address.',
         ],
       },
@@ -129,6 +130,7 @@ const en: LegalContent = {
         'QR codes are made entirely in your browser. The links, texts, Wi-Fi passwords, contact details and logos you enter are processed on your device and never sent to us. Logos are turned into an image on your device too. Nothing is uploaded, so there is nothing for us to store, look at or delete.',
         'The codes are static: what you enter is inside the code itself, not behind a redirect. Scanning one of your codes never goes through us, and we can’t see who scans it.',
         'Features that would need a server (codes you can edit after printing, scan statistics) are announced as coming soon, and nothing is sent anywhere in the meantime.',
+        'The {name} browser extension works the same way. When you click its button, or its entry in the right-click menu, it reads the address of the open tab, the link or the selected text to draw the code on your device. It keeps only the last style you chose, has no analytics and sends nothing. “Open in {name}” puts the content after the # in the address, a part browsers never send.',
       ],
       '1': [
         '{name} has no server that receives what you enter. Like any website, the pages are delivered by our host and its network, which process technical data such as your IP address only to serve the pages and protect them against attacks.',

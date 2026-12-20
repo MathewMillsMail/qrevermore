@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { LOCALE_CODES } from '../../i18n/config.ts';
 import { alternatesFor } from '../alternates.ts';
 import {
   breadcrumbs,
@@ -121,14 +122,16 @@ describe('hreflang and sitemap', () => {
       '/legal',
     ]);
     const entries = sitemapEntries(pages);
-    const home = entries.filter((e) => /^http:\/\/localhost:3000\/(fr|es|de|pt|ar)?$/.test(e.url));
-    expect(home).toHaveLength(6);
+    const home = entries.filter((e) =>
+      /^http:\/\/localhost:3000\/(fr|es|de|pt|it|nl|tr|ar)?$/.test(e.url),
+    );
+    expect(home).toHaveLength(LOCALE_CODES.length);
     expect(home[0]?.alternates.languages).toMatchObject({
       en: 'http://localhost:3000/',
       ar: 'http://localhost:3000/ar',
       'x-default': 'http://localhost:3000/',
     });
-    expect(entries).toHaveLength(39 * 6);
+    expect(entries).toHaveLength(39 * LOCALE_CODES.length);
     for (const entry of entries) expect(entry.lastModified).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 });

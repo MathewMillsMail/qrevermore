@@ -1,0 +1,26 @@
+{
+  "name": "@qrevermore/extension",
+  "version": "1.5.0",
+  "private": true,
+  "description": "Browser extension: a QR code for the open tab, a link or a selected text, made on the device.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.ts",
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "playwright test",
+    "store-screenshots": "node scripts/store-screenshots.ts"
+  },
+  "dependencies": {
+    "@qrevermore/qr": "workspace:*"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.63.0",
+    "@qrevermore/config": "workspace:*",
+    "@resvg/resvg-js": "2.6.2",
+    "@types/chrome": "0.3.10",
+    "@types/node": "24.19.4",
+    "esbuild": "0.28.2",
+    "jsqr": "1.4.0"
+  }
+}

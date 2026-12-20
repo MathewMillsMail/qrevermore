@@ -1,0 +1,893 @@
+{
+  "metadata": {
+    "title": "Generatore di codici QR gratis senza scadenza",
+    "description": "Crea codici QR gratis per link, Wi-Fi, contatti e testo. Codici statici che non scadono: senza registrazione né filigrana, creati sul tuo dispositivo."
+  },
+  "a11y": {
+    "skipToContent": "Vai al contenuto"
+  },
+  "header": {
+    "home": "Pagina iniziale di {name}",
+    "nav": "Navigazione principale",
+    "links": {
+      "generator": "Generatore",
+      "batch": "In serie",
+      "reader": "Lettore",
+      "guides": "Guide",
+      "faq": "FAQ"
+    },
+    "menu": "Menu",
+    "closeMenu": "Chiudi il menu"
+  },
+  "install": {
+    "button": "Installa l’app",
+    "short": "Installa",
+    "ios": "Su iPhone o iPad: tocca Condividi, poi “Aggiungi alla schermata Home”.",
+    "shortcuts": {
+      "wifi": "Codice Wi-Fi",
+      "link": "Codice per un link",
+      "reader": "Leggi un codice QR",
+      "batch": "Codici in serie"
+    },
+    "screenshots": {
+      "phone": "Il generatore su un telefono",
+      "desktop": "Il generatore su un computer"
+    }
+  },
+  "language": {
+    "label": "Lingua: {language}. Cambia lingua",
+    "suggestion": {
+      "showing": "Pagina mostrata in {language}",
+      "switchBack": "Torna a {language}",
+      "dismiss": "Chiudi"
+    }
+  },
+  "theme": {
+    "toDark": "Passa al tema scuro",
+    "toLight": "Passa al tema chiaro"
+  },
+  "footer": {
+    "privacy": "Privacy",
+    "terms": "Condizioni",
+    "legal": "Note legali",
+    "legalNav": "Informazioni legali",
+    "tagline": "{name} · Codici QR gratis che funzionano per sempre, creati nel tuo browser.",
+    "github": "Codice sorgente",
+    "contact": "Contatti",
+    "guides": "Guide",
+    "cookies": "Impostazioni dei cookie",
+    "reader": "Lettore di codici QR",
+    "batch": "Generatore in serie",
+    "toolsTitle": "Strumenti",
+    "typesTitle": "Tipi di codici QR",
+    "generator": "Generatore di codici QR"
+  },
+  "home": {
+    "hero": {
+      "title": "Generatore di codici QR gratis: codici che funzionano per sempre",
+      "subtitle": "Crea un codice QR per un link, una rete Wi-Fi, un contatto o un testo. È pronto mentre scrivi.",
+      "free": "Gratis · Senza registrazione · Senza filigrana · I tuoi dati restano sul tuo dispositivo"
+    },
+    "trust": {
+      "label": "Perché puoi fidarti",
+      "free": "Gratis, senza limiti",
+      "account": "Nessun account",
+      "offline": "Funziona offline",
+      "source": "Open source"
+    },
+    "gallery": {
+      "title": "Parti da un design",
+      "intro": "Scegline uno: si apre nel generatore con i suoi colori, le sue forme e il suo invito all’azione. Poi aggiungi i tuoi contenuti.",
+      "use": "Usa il design “{name}”"
+    },
+    "how": {
+      "title": "Come funziona?",
+      "step1": "Scegli che cosa apre il codice: un link, una rete Wi-Fi, un contatto o un testo.",
+      "step2": "Compila il modulo: l’anteprima si aggiorna mentre scrivi.",
+      "step3": "Scaricalo in PNG, JPEG, SVG, PDF o EPS, poi stampalo o condividilo dove vuoi."
+    },
+    "faq": {
+      "title": "Domande frequenti",
+      "q1": "Questi codici QR scadono?",
+      "a1": "No. Sono statici: quello che scrivi è salvato nel codice stesso, non dietro un reindirizzamento. Funzionano per sempre, anche se questo sito scomparisse.",
+      "q2": "I miei dati vengono inviati da qualche parte?",
+      "a2": "No. Il codice viene creato nel tuo browser. I tuoi link, la password del Wi-Fi e i dati di contatto non lasciano mai il tuo dispositivo.",
+      "q3": "È davvero gratis?",
+      "a3": "Sì: gratis, senza registrazione, filigrana, pubblicità né limiti, anche per uso commerciale.",
+      "q4": "Quale formato: PNG, SVG, PDF o EPS?",
+      "a4": "Il PNG va bene ovunque, sugli schermi e per la maggior parte delle stampe. SVG, PDF ed EPS sono file vettoriali, nitidi a qualsiasi dimensione, con i tuoi colori, la sfumatura, il logo e la cornice: ideali per le tipografie e i grandi formati. JPEG e WebP servono per i siti e le app che li richiedono."
+    },
+    "compare": {
+      "title": "Codice statico o codice di prova?",
+      "intro": "Molti generatori “gratuiti” ti danno un codice che passa dai loro server e può smettere di funzionare dopo la prova. Ecco la differenza.",
+      "criterion": "Che cosa confrontare",
+      "ours": "Codice statico, creato qui",
+      "trial": "Tipico codice di prova",
+      "expiresLabel": "Scade?",
+      "expiresOurs": "Mai: il contenuto è nel codice stesso",
+      "expiresTrial": "Spesso, alla fine della prova",
+      "accountLabel": "Serve un account?",
+      "accountOurs": "No",
+      "accountTrial": "Di solito",
+      "watermarkLabel": "C’è una filigrana?",
+      "watermarkOurs": "Nessuna",
+      "watermarkTrial": "A volte, finché non paghi",
+      "dataLabel": "Dove vanno i tuoi dati?",
+      "dataOurs": "Da nessuna parte: restano sul tuo dispositivo",
+      "dataTrial": "Sui server del servizio"
+    },
+    "tools": {
+      "title": "Altri strumenti gratuiti",
+      "batch": "Tanti codici in una volta? Il <link>generatore di codici QR in serie</link> trasforma un file CSV o un elenco in uno ZIP con un massimo di 500 codici.",
+      "reader": "Un codice ti sembra sospetto? Il <link>lettore di codici QR</link> mostra che cosa contiene, se può scadere e segnala i link di phishing.",
+      "print": "I kit di stampa dispongono il codice su un cartoncino Wi-Fi, un segnatavolo, un biglietto da visita o un foglio A4, alla giusta dimensione di stampa.",
+      "offline": "Dopo la prima visita, il generatore, il lettore e lo strumento in serie funzionano offline."
+    }
+  },
+  "generator": {
+    "label": "Generatore di codici QR",
+    "typesLabel": "Che cosa deve aprire il codice?",
+    "moreTypes": "Altri tipi",
+    "typeGroups": {
+      "basics": "Essenziali",
+      "messages": "Messaggi",
+      "places": "Luoghi ed eventi",
+      "social": "Social",
+      "payments": "Pagamenti",
+      "products": "Prodotti"
+    },
+    "types": {
+      "url": "Link",
+      "text": "Testo",
+      "wifi": "Wi-Fi",
+      "vcard": "Contatto",
+      "email": "E-mail",
+      "sms": "SMS",
+      "phone": "Telefono",
+      "whatsapp": "WhatsApp",
+      "location": "Posizione",
+      "event": "Evento",
+      "social": "Social media",
+      "review": "Recensione Google",
+      "sepa": "Pagamento SEPA",
+      "swiss-qr-bill": "QR-fattura svizzera",
+      "pix": "Pix (Brasile)",
+      "upi": "UPI (India)",
+      "gs1-digital-link": "Prodotto (GS1)"
+    },
+    "url": {
+      "label": "Sito web o link",
+      "placeholder": "example.com/menu",
+      "hint": "Se manca, https:// viene aggiunto automaticamente."
+    },
+    "utm": {
+      "title": "Segui le scansioni nelle tue statistiche",
+      "help": "Al link vengono aggiunti dei tag, così ogni scansione appare come una visita nelle tue statistiche (Google Analytics, Matomo, Plausible…). Il codice resta statico e nulla passa da QRevermore.",
+      "presetsLabel": "Dove sarà il codice?",
+      "presets": {
+        "poster": "Manifesto",
+        "flyer": "Volantino",
+        "businessCard": "Biglietto da visita",
+        "packaging": "Confezione",
+        "tableTent": "Segnatavolo",
+        "event": "Evento"
+      },
+      "source": "Sorgente (utm_source)",
+      "sourceHint": "Dove verrà scansionato.",
+      "medium": "Mezzo (utm_medium)",
+      "mediumHint": "“qr” se lo lasci vuoto.",
+      "campaign": "Campagna (utm_campaign)",
+      "campaignHint": "Un nome che riconoscerai nei tuoi report. Usa sempre la stessa grafia.",
+      "term": "Termine (utm_term), facoltativo",
+      "content": "Contenuto (utm_content), facoltativo",
+      "result": "Link nel codice",
+      "copy": "Copia il link",
+      "copied": "Link copiato"
+    },
+    "text": {
+      "label": "Il tuo testo",
+      "placeholder": "Scrivi il testo da inserire nel codice…"
+    },
+    "wifi": {
+      "ssid": "Nome della rete",
+      "password": "Password",
+      "security": "Sicurezza",
+      "securityWpa": "WPA, WPA2 o WPA3 (quasi tutte le reti)",
+      "securityWep": "WEP (reti più vecchie)",
+      "securityNone": "Nessuna (rete aperta)",
+      "hidden": "Rete nascosta",
+      "showPassword": "Mostra la password",
+      "hidePassword": "Nascondi la password",
+      "privacy": "La password del Wi-Fi non lascia mai il tuo dispositivo."
+    },
+    "vcard": {
+      "firstName": "Nome",
+      "lastName": "Cognome",
+      "organization": "Azienda",
+      "title": "Ruolo",
+      "mobile": "Cellulare",
+      "workPhone": "Telefono di lavoro",
+      "email": "E-mail",
+      "website": "Sito web",
+      "address": "Indirizzo",
+      "street": "Via",
+      "postalCode": "CAP",
+      "city": "Città",
+      "country": "Paese",
+      "note": "Nota"
+    },
+    "errors": {
+      "EMPTY_CONTENT": "Compila il modulo per creare il tuo codice.",
+      "INVALID_URL": "Inserisci un link valido, come example.com.",
+      "MISSING_SSID": "Inserisci il nome della rete.",
+      "MISSING_PASSWORD": "Inserisci la password o scegli una rete aperta.",
+      "MISSING_NAME": "Inserisci un nome o un’azienda.",
+      "CONTENT_TOO_LONG": "Troppo contenuto per un solo codice QR. Accorcialo o usa il link a una pagina.",
+      "INVALID_COLOR": "Questo colore non è valido.",
+      "INVALID_LOGO": "Questo logo non si può usare. Prova un’altra immagine.",
+      "INVALID_EMAIL": "Inserisci un indirizzo e-mail valido, come ciao@example.com.",
+      "INVALID_PHONE": "Inserisci un numero di telefono valido (WhatsApp richiede il prefisso internazionale, come +39).",
+      "INVALID_COORDINATES": "La latitudine va da -90 a 90 e la longitudine da -180 a 180.",
+      "MISSING_TITLE": "Dai un nome all’evento.",
+      "INVALID_DATE": "Controlla le date: l’evento deve finire dopo l’inizio.",
+      "MISSING_PAYEE": "Inserisci il nome del beneficiario.",
+      "INVALID_IBAN": "Questo IBAN non è valido. Confrontalo con le tue coordinate bancarie.",
+      "INVALID_BIC": "Un BIC ha 8 o 11 lettere e cifre, come BNPAFRPP.",
+      "INVALID_AMOUNT": "Inserisci un importo, come 25.00.",
+      "INVALID_PLACE_ID": "Incolla un Place ID (inizia con ChIJ…) o il link per le recensioni del tuo Profilo dell’attività su Google.",
+      "INVALID_HANDLE": "Inserisci un nome utente senza spazi o il link al profilo su questa rete.",
+      "NOT_SWISS_IBAN": "Su una QR-fattura funzionano solo gli IBAN della Svizzera (CH) e del Liechtenstein (LI).",
+      "QR_IBAN_CHF_ONLY": "Un QR-IBAN accetta solo franchi svizzeri. Scegli CHF o usa il tuo IBAN normale.",
+      "INVALID_QR_REFERENCE": "Con un QR-IBAN, inserisci il riferimento QR di 27 cifre fornito dalla tua banca o dal software di fatturazione. L’ultima cifra viene verificata.",
+      "INVALID_RF_REFERENCE": "Inserisci un riferimento del creditore che inizia con RF o lascia vuoto. I riferimenti QR funzionano solo con un QR-IBAN.",
+      "INCOMPLETE_ADDRESS": "Nome, CAP e località sono tutti obbligatori.",
+      "INVALID_COUNTRY": "Inserisci il Paese con due lettere, come CH, LI o IT.",
+      "LATIN_ONLY": "Qui funzionano solo le lettere latine, senza emoji.",
+      "INVALID_PIX_KEY": "Questa chiave Pix non è valida. Controlla ogni carattere o scegli un altro tipo di chiave.",
+      "MISSING_CITY": "Inserisci la città del destinatario.",
+      "INVALID_TXID": "Usa al massimo 25 lettere e cifre, senza spazi né accenti.",
+      "INVALID_UPI_ID": "Inserisci un ID UPI, come nome@banca.",
+      "INVALID_GTIN": "Questo GTIN non è valido. Ha 8, 12, 13 o 14 cifre e l’ultima è una cifra di controllo.",
+      "INVALID_GS1_VALUE": "Usa al massimo 20 lettere, cifre o segni semplici, senza spazi né accenti.",
+      "INVALID_EXPIRY": "Inserisci una data reale, come 2027-03-31."
+    },
+    "preview": {
+      "blank": "Questo è un esempio. Compila il modulo per creare il tuo.",
+      "static": "Codice statico: funziona per sempre, anche offline.",
+      "size": "{size} × {size} moduli",
+      "label": {
+        "url": "Codice QR per {value}",
+        "text": "Codice QR con il testo: {value}",
+        "wifi": "Codice QR per la rete Wi-Fi {value}",
+        "vcard": "Codice QR per il contatto {value}",
+        "email": "Codice QR per scrivere a {value}",
+        "sms": "Codice QR per inviare un SMS a {value}",
+        "phone": "Codice QR per chiamare {value}",
+        "whatsapp": "Codice QR per scrivere a {value} su WhatsApp",
+        "location": "Codice QR per il luogo {value}",
+        "event": "Codice QR per l’evento {value}",
+        "social": "Codice QR per il profilo {value}",
+        "review": "Codice QR per recensire la tua attività su {value}",
+        "sepa": "Codice QR per pagare {value} con bonifico SEPA",
+        "swiss-qr-bill": "QR-fattura svizzera per pagare {value}",
+        "pix": "Codice QR per pagare {value} con Pix",
+        "upi": "Codice QR per pagare {value} con UPI",
+        "gs1-digital-link": "Codice QR del prodotto {value}"
+      },
+      "example": "Esempio",
+      "exampleAlt": "Codice QR di esempio"
+    },
+    "download": {
+      "png": "Scarica PNG",
+      "svg": "Scarica SVG",
+      "pdf": "Scarica PDF (vettoriale, per la stampa)",
+      "eps": "Scarica EPS (vettoriale, per la stampa)",
+      "more": "Altri formati",
+      "done": "Scaricato",
+      "error": "Il download non è riuscito. Riprova.",
+      "local": "Creato sul tuo dispositivo: nulla viene caricato online.",
+      "jpeg": "Scarica JPEG",
+      "webp": "Scarica WebP",
+      "unsupported": "Questo browser non può creare file WebP. Scegli PNG o JPEG.",
+      "unread": "Salvato, ma il codice nell’immagine non è stato riletto. Scegli una dimensione maggiore.",
+      "jpegWhite": "Il JPEG non supporta la trasparenza: lo sfondo sarà bianco."
+    },
+    "imageSize": {
+      "label": "Dimensione dell’immagine (PNG, JPEG, WebP)",
+      "value": "{size} px",
+      "custom": "Personalizzata…",
+      "width": "Larghezza in pixel",
+      "range": "Da {min} a {max} px."
+    },
+    "customize": {
+      "title": "Personalizza",
+      "presets": {
+        "title": "Stile",
+        "custom": "Personalizzato",
+        "soft": "Morbido",
+        "classic": "Classico",
+        "emerald": "Smeraldo",
+        "ocean": "Oceano",
+        "plum": "Prugna",
+        "sunset": "Tramonto",
+        "ink": "Inchiostro",
+        "dots": "Punti"
+      },
+      "colors": {
+        "title": "Colori",
+        "foreground": "Punti",
+        "background": "Sfondo",
+        "eyes": "Cornici degli angoli",
+        "hex": "Codice esadecimale per {name}",
+        "transparent": "Sfondo trasparente",
+        "eyeCenters": "Centri degli angoli",
+        "gradient": "Sfumatura sui punti",
+        "gradientEnd": "Fine della sfumatura",
+        "gradientType": "Tipo di sfumatura",
+        "gradientTypes": {
+          "linear": "Lineare",
+          "radial": "Radiale"
+        },
+        "gradientAngle": "Direzione",
+        "gradientAngles": {
+          "a0": "Orizzontale",
+          "a45": "Diagonale",
+          "a90": "Verticale",
+          "a135": "Diagonale inversa"
+        }
+      },
+      "contrast": {
+        "good": "Contrasto {ratio}:1, si scansiona bene.",
+        "fair": "Contrasto {ratio}:1, potrebbe essere difficile da scansionare.",
+        "poor": "Contrasto {ratio}:1, troppo basso: potrebbe non essere scansionato.",
+        "inverted": "Punti chiari su sfondo scuro: alcuni vecchi lettori non riescono a scansionarlo."
+      },
+      "logo": {
+        "title": "Logo",
+        "add": "Aggiungi il tuo logo",
+        "drop": "o trascina qui un’immagine",
+        "formats": "PNG, JPEG, WebP, GIF o SVG. Resta sul tuo dispositivo.",
+        "icons": "Oppure scegli un’icona",
+        "size": "Dimensione del logo",
+        "plate": "Riquadro bianco dietro il logo",
+        "remove": "Rimuovi il logo",
+        "current": "Logo: {name}",
+        "errors": {
+          "type": "Questo file non è un’immagine utilizzabile. Prova PNG, JPEG, WebP, GIF o SVG.",
+          "tooBig": "Questa immagine è troppo pesante (massimo 20 MB).",
+          "unreadable": "Impossibile leggere questa immagine."
+        },
+        "icon": {
+          "wifi": "Wi-Fi",
+          "menu": "Menu",
+          "phone": "Telefono",
+          "mail": "E-mail",
+          "location": "Posizione",
+          "camera": "Foto",
+          "shop": "Negozio",
+          "heart": "Cuore"
+        }
+      },
+      "shape": {
+        "title": "Forma",
+        "dots": "Punti",
+        "eyes": "Cornici degli angoli",
+        "eyeCenters": "Centri degli angoli",
+        "dotStyle": {
+          "square": "Quadrati",
+          "rounded": "Arrotondati",
+          "dots": "Punti",
+          "classy": "Eleganti",
+          "diamond": "Rombi",
+          "vertical": "Barre verticali",
+          "horizontal": "Barre orizzontali"
+        },
+        "eyeStyle": {
+          "square": "Quadrato",
+          "rounded": "Arrotondato",
+          "circle": "Cerchio",
+          "leaf": "Foglia"
+        }
+      },
+      "advanced": {
+        "title": "Avanzate",
+        "errorCorrection": "Correzione degli errori",
+        "ecAuto": "Automatica ({level})",
+        "ecL": "L · 7 % (codice più piccolo)",
+        "ecM": "M · 15 %",
+        "ecQ": "Q · 25 %",
+        "ecH": "H · 30 % (ideale con un logo)",
+        "ecHint": "Con più correzione il codice resiste ai danni o a un logo, ma ha più punti.",
+        "quietZone": "Margine",
+        "quietZoneValue": "{count} moduli"
+      },
+      "frame": {
+        "title": "Cornice",
+        "enable": "Aggiungi una cornice con un invito all’azione",
+        "shape": "Forma",
+        "card": "Rettangolo",
+        "round": "Rotonda",
+        "suggestions": "Invito all’azione",
+        "custom": "Il tuo testo",
+        "text": "Testo della cornice",
+        "color": "Colore della cornice",
+        "cta": {
+          "scanMe": "Scansionami",
+          "menu": "Scansiona per il menu",
+          "wifi": "Scansiona per il Wi-Fi",
+          "contact": "Scansiona e salva il contatto",
+          "event": "Scansiona per l’evento",
+          "call": "Scansiona per chiamarci",
+          "follow": "Scansiona per seguirci",
+          "review": "Scansiona e lascia una recensione",
+          "pay": "Scansiona per pagare",
+          "shop": "Scansiona per acquistare",
+          "listing": "Scansiona per l’annuncio",
+          "book": "Scansiona per prenotare"
+        }
+      },
+      "templates": {
+        "title": "Modelli",
+        "hint": "Un aspetto e un invito all’azione per il tuo settore, con un clic.",
+        "restaurant": "Ristorante",
+        "cafe": "Bar",
+        "hotel": "Hotel",
+        "shop": "Negozio",
+        "event": "Evento",
+        "realEstate": "Immobiliare",
+        "salon": "Parrucchiere",
+        "reviews": "Recensioni"
+      },
+      "saved": {
+        "title": "I miei stili",
+        "name": "Stile {number}",
+        "remove": "Rimuovi {name}",
+        "save": "Salva questo stile",
+        "failed": "Il browser non ha permesso di salvare lo stile (navigazione privata o memoria piena).",
+        "hint": "Conservati solo su questo dispositivo, fino a {max} stili."
+      },
+      "caption": {
+        "title": "Testo sotto il codice",
+        "enable": "Mostra una riga di testo sotto il codice",
+        "text": "Testo",
+        "hint": "Se lo lasci vuoto, mostra che cosa apre il codice, per chi non può scansionarlo."
+      },
+      "fixed": "L’aspetto di questo codice è fissato dalla norma: nero su bianco, largo 46 mm, con la croce svizzera al centro. Logo, colori e cornici sono disattivati perché le banche li rifiutano."
+    },
+    "scan": {
+      "ok": "Verificato: si scansiona.",
+      "issue": {
+        "unreadable": "I telefoni potrebbero non riuscire a leggere questo design.",
+        "lowContrast": "Contrasto basso: alcuni telefoni potrebbero faticare a leggerlo.",
+        "inverted": "Punti chiari su sfondo scuro: alcuni vecchi lettori non riescono a scansionarlo."
+      },
+      "fix": {
+        "swapColors": "Inverti i colori",
+        "darkerDots": "Usa colori più scuri",
+        "logoPlate": "Aggiungi un riquadro dietro il logo",
+        "smallerLogo": "Riduci il logo",
+        "widerMargin": "Usa un margine più ampio",
+        "roundedDots": "Usa punti arrotondati",
+        "all": "Correggi con un clic"
+      },
+      "noFix": "Prova punti più scuri, uno sfondo più chiaro o un logo più piccolo."
+    },
+    "email": {
+      "to": "Indirizzo e-mail",
+      "subject": "Oggetto",
+      "body": "Messaggio"
+    },
+    "phone": {
+      "number": "Numero di telefono"
+    },
+    "sms": {
+      "message": "Messaggio"
+    },
+    "whatsapp": {
+      "hint": "Con il prefisso internazionale, come +39 312 345 6789."
+    },
+    "location": {
+      "query": "Indirizzo, luogo o coordinate",
+      "hint": "Coordinate come “latitudine, longitudine” o qualsiasi indirizzo che un’app di mappe riconosce.",
+      "format": "Si apre in",
+      "formatMaps": "L’app delle mappe (iPhone e Android)",
+      "formatGeo": "Link geo: (Android)"
+    },
+    "event": {
+      "title": "Nome dell’evento",
+      "allDay": "Tutto il giorno",
+      "start": "Inizio",
+      "end": "Fine",
+      "endHint": "Lascia vuoto per un’ora (o un giorno).",
+      "location": "Luogo",
+      "description": "Dettagli"
+    },
+    "social": {
+      "network": "Rete",
+      "networks": {
+        "instagram": "Instagram",
+        "facebook": "Facebook",
+        "tiktok": "TikTok",
+        "youtube": "YouTube",
+        "linkedin": "LinkedIn",
+        "x": "X (Twitter)",
+        "telegram": "Telegram"
+      },
+      "handle": "Nome utente o link al profilo",
+      "hint": "Con o senza @. Funziona anche il link a una pagina, un canale o un gruppo."
+    },
+    "review": {
+      "placeId": "Place ID o link per le recensioni",
+      "hint": "Il Place ID della tua attività o il link “Chiedi recensioni” del tuo Profilo dell’attività su Google.",
+      "finder": "Trova il tuo Place ID su Google"
+    },
+    "sepa": {
+      "name": "Beneficiario",
+      "iban": "IBAN",
+      "bic": "BIC (facoltativo)",
+      "bicHint": "Serve solo per alcune banche fuori dal SEE.",
+      "amount": "Importo in euro (facoltativo)",
+      "amountHint": "Lascialo vuoto per farlo inserire a chi paga.",
+      "reference": "Riferimento o causale (facoltativo)",
+      "referenceHint": "Un riferimento del creditore RF o fino a 140 caratteri per l’estratto conto di chi paga."
+    },
+    "swissBill": {
+      "iban": "IBAN o QR-IBAN",
+      "ibanHint": "Il conto che riceve il denaro: CH o LI.",
+      "creditor": "Chi viene pagato",
+      "name": "Nome o azienda",
+      "building": "Numero",
+      "countryHint": "Due lettere: CH, LI, IT…",
+      "currency": "Valuta",
+      "amount": "Importo (facoltativo)",
+      "amountHint": "Lascialo vuoto per farlo scrivere a chi paga.",
+      "qrRef": "Riferimento QR",
+      "qrRefHint": "27 cifre, obbligatorio con un QR-IBAN.",
+      "rfRef": "Riferimento del creditore (facoltativo)",
+      "rfRefHint": "Inizia con RF. Lascialo vuoto se non lo usi.",
+      "message": "Informazioni supplementari (facoltativo)",
+      "messageHint": "Fino a 140 caratteri per chi paga, come un numero di fattura.",
+      "debtor": "Chi paga (facoltativo)",
+      "debtorHint": "Se lo lasci vuoto, la fattura ha un riquadro da compilare a mano.",
+      "part": {
+        "open": "Sezione pagamento con ricevuta (PDF)",
+        "title": "Sezione pagamento con ricevuta",
+        "about": "La parte inferiore di una fattura svizzera, 210 × 105 mm: la ricevuta a sinistra, la sezione pagamento con il codice di 46 mm a destra.",
+        "lang": "Lingua della fattura",
+        "page": "Pagina",
+        "a4": "Foglio A4, polizza in basso",
+        "part": "Solo la polizza, da aggiungere a una fattura",
+        "tip": "Stampa al 100 % su carta bianca, perforata se verrà pagata allo sportello postale.",
+        "prev": "Anteprima della sezione pagamento"
+      }
+    },
+    "pix": {
+      "keyType": "Tipo di chiave Pix",
+      "keyTypes": {
+        "phone": "Cellulare",
+        "email": "E-mail",
+        "document": "CPF o CNPJ",
+        "random": "Chiave casuale"
+      },
+      "key": "Chiave Pix",
+      "keyHint": "Chiunque scansioni il codice può leggere questa chiave.",
+      "name": "Nome del destinatario",
+      "nameHint": "Fino a 25 caratteri. La banca di chi paga mostra il nome registrato con la chiave.",
+      "city": "Città",
+      "amount": "Importo in real (facoltativo)",
+      "amountHint": "Lascialo vuoto per farlo inserire a chi paga.",
+      "description": "Descrizione (facoltativo)",
+      "descriptionHint": "Fino a {count} caratteri con questa chiave. Gli accenti vengono rimossi.",
+      "txid": "ID della transazione (facoltativo)",
+      "txidHint": "Lettere e cifre, per ritrovare il pagamento nell’estratto conto."
+    },
+    "upi": {
+      "id": "ID UPI",
+      "idHint": "È simile a nome@banca. Lo trovi nel profilo della tua app UPI.",
+      "name": "Nome del beneficiario",
+      "amount": "Importo in rupie (facoltativo)",
+      "amountHint": "Lascialo vuoto per farlo inserire a chi paga.",
+      "note": "Nota (facoltativo)"
+    },
+    "gs1": {
+      "gtin": "GTIN (il numero sotto il codice a barre)",
+      "gtinHint": "8, 12, 13 o 14 cifre. Si ottiene con l’adesione a GS1: non possiamo inventarne uno per te.",
+      "getGtin": "Ottieni un GTIN da GS1",
+      "lot": "Lotto (facoltativo)",
+      "serial": "Numero di serie (facoltativo)",
+      "expiry": "Data di scadenza (facoltativo)",
+      "domain": "Il tuo dominio (facoltativo)",
+      "domainHint": "Lascialo vuoto per usare id.gs1.org, l’indirizzo di GS1."
+    },
+    "share": {
+      "share": "Condividi",
+      "shared": "Condiviso",
+      "copy": "Copia l’immagine",
+      "copied": "Immagine copiata",
+      "link": "Copia il link a questo design",
+      "linkCopied": "Link copiato",
+      "linkNote": "Il link conserva il contenuto e lo stile, senza il logo né la password del Wi-Fi.",
+      "error": "Qui non ha funzionato. Scarica l’immagine."
+    },
+    "nfc": {
+      "write": "Scrivi su un tag NFC",
+      "again": "Scrivi su un altro tag",
+      "replace": "Sostituisci il contenuto del tag",
+      "cancel": "Annulla",
+      "waiting": "Tieni il tag fermo contro il retro del telefono.",
+      "written": "Scritto. Chiunque può ancora modificare questo tag: per bloccarlo, usa un’app NFC.",
+      "errors": {
+        "taken": "Questo tag ha già un contenuto, quindi nulla è stato modificato.",
+        "denied": "L’accesso all’NFC è stato negato. Consentilo per questo sito nel browser, poi riprova.",
+        "off": "L’NFC è disattivato o non disponibile. Attivalo nelle impostazioni del telefono.",
+        "lost": "Il tag non è stato scritto. Tienilo fermo o prova un tag con più memoria.",
+        "failed": "Il tag non è stato scritto. Riprova o usa un altro tag."
+      }
+    },
+    "history": {
+      "title": "I tuoi codici recenti",
+      "hint": "I tuoi ultimi 10 download, conservati solo su questo dispositivo.",
+      "restore": "Riapri: {label}",
+      "clear": "Cancella la cronologia"
+    },
+    "print": {
+      "open": "Kit di stampa",
+      "title": "Kit di stampa",
+      "close": "Chiudi",
+      "kit": "Disposizione",
+      "headline": "Testo grande",
+      "subline": "Testo piccolo (facoltativo)",
+      "defaultHeadline": "Scansionami",
+      "showPassword": "Stampa la password",
+      "sheetSize": "Dimensione di ogni codice",
+      "sheetSizeValue": "{cm, number} cm di larghezza",
+      "guideTitle": "Dimensione di stampa",
+      "guide": "Il codice viene stampato largo {cm, number} cm: si scansiona da circa {meters, number} m. Un PNG di questa dimensione richiede {pixels, number} px a 300 DPI.",
+      "tooSmall": "Ogni punto misura solo {mm, number} mm: in stampa potrebbe risultare sfocato. Scegli una dimensione maggiore o meno contenuto.",
+      "download": "Scarica PDF",
+      "error": "Impossibile creare il PDF. Riprova.",
+      "local": "PDF vettoriale creato sul tuo dispositivo: stampa al 100 % (dimensioni reali).",
+      "preview": "Anteprima: {kit}",
+      "wifiTitle": "Wi-Fi",
+      "wifiSubtitle": "Scansiona per connetterti",
+      "network": "Rete",
+      "password": "Password",
+      "kits": {
+        "wifi-card": "Cartoncino Wi-Fi",
+        "table-tent": "Segnatavolo",
+        "business-card": "Biglietto da visita",
+        "sheet": "Foglio A4",
+        "stickers": "Foglio di adesivi"
+      },
+      "about": {
+        "wifi-card": "Un cartoncino A6 per il frigorifero o la reception, con il nome della rete e la password sotto il codice.",
+        "table-tent": "Un foglio A4 orizzontale: piegalo a metà e sta in piedi su un tavolo, leggibile da entrambi i lati.",
+        "business-card": "Un biglietto di 85 × 55 mm con il tuo nome e i tuoi dati accanto al codice, pronto per la tipografia.",
+        "sheet": "Una pagina A4 piena dello stesso codice, con linee tratteggiate da ritagliare.",
+        "stickers": "Lo stesso adesivo ripetuto su una pagina, ognuno con la sua linea di taglio. Quello rotondo mette il codice in un disco, con il tuo invito all’azione sull’anello."
+      },
+      "stickers": {
+        "shape": "Forma dell’adesivo",
+        "round": "Rotondo",
+        "square": "Quadrato",
+        "size": "Dimensione dell’adesivo",
+        "paper": "Carta",
+        "papers": {
+          "a4": "A4",
+          "letter": "US Letter"
+        },
+        "bleed": "Abbondanza: il colore supera la linea di taglio di 2 mm"
+      }
+    },
+    "health": {
+      "run": "Prova la robustezza",
+      "tracking": "Il tuo link contiene parametri di tracciamento: senza è più corto di {count, plural, one {# carattere} other {# caratteri}}, quindi il codice è più semplice e facile da scansionare.",
+      "removeTracking": "Rimuovi i parametri di tracciamento",
+      "verdict": {
+        "strong": "Robusto: riletto in ogni prova.",
+        "good": "Buono: riletto in 3 prove su 4.",
+        "fragile": "Fragile: non ha superato diverse prove."
+      },
+      "trials": {
+        "small": "Da lontano",
+        "blur": "Sfocato",
+        "dim": "Poca luce",
+        "damage": "Danneggiato"
+      },
+      "passed": "superata",
+      "failed": "non superata",
+      "advice": "Per renderlo più resistente: aumenta la correzione degli errori, usa punti più scuri, un logo più piccolo, un margine più ampio o un link più corto."
+    },
+    "art": {
+      "open": "Modalità artistica",
+      "intro": "La tua immagine appare attraverso il codice. Scegline una con un soggetto nitido al centro.",
+      "add": "Scegli un’immagine",
+      "change": "Cambia immagine",
+      "drop": "o trascinala qui",
+      "formats": "PNG, JPEG, WebP, GIF o SVG. Resta sul tuo dispositivo.",
+      "strength": "Intensità del contrasto",
+      "picture": "Prima l’immagine",
+      "code": "Prima il codice",
+      "checking": "Verifica della lettura in corso…",
+      "ok": "Verificato: si scansiona, anche da lontano, sfocato, con poca luce o danneggiato.",
+      "blocked": "Questa immagine rende il codice difficile da leggere, quindi i download sono disattivati. Prove non superate: {trials}.",
+      "normal": "lettura normale",
+      "fix": "Più contrasto",
+      "noFix": "Nessun livello di contrasto rende affidabile il codice con questa immagine. Prova un’altra immagine o un link più corto.",
+      "preview": "Anteprima del codice con la tua immagine",
+      "empty": "Il tuo codice apparirà qui."
+    }
+  },
+  "cloud": {
+    "soon": "I codici dinamici (per cambiare il link dopo la stampa) e le statistiche di scansione arriveranno presto. I codici creati qui sono statici e funzionano per sempre."
+  },
+  "notFound": {
+    "title": "Pagina non trovata",
+    "text": "Questa pagina non esiste o è stata spostata.",
+    "back": "Torna alla pagina iniziale"
+  },
+  "legal": {
+    "pending": "da completare",
+    "processor": "Fornitore",
+    "role": "Ruolo",
+    "country": "Paese",
+    "roles": {
+      "webHost": "Hosting del sito",
+      "apiHost": "Hosting del server applicativo",
+      "cdn": "Rete, sicurezza e distribuzione (CDN)",
+      "analytics": "Misurazione del pubblico (cookie, con il tuo consenso)",
+      "errors": "Segnalazioni di errori",
+      "visits": "Conteggio delle visite, senza cookie"
+    },
+    "notice": {
+      "title": "Note legali",
+      "description": "Editore, hosting e contatti di {name}, come richiesto dalla legge francese.",
+      "intro": "Queste note sono richieste dalla legge francese. Sono scritte in francese, la lingua della legge a cui si conformano."
+    }
+  },
+  "contact": {
+    "title": "Contattaci",
+    "description": "Domande, idee o un codice QR che non si scansiona? Scrivici via e-mail o su GitHub: leggiamo tutti i messaggi.",
+    "h1": "Contattaci",
+    "intro": "Una domanda, un’idea o un codice QR che non si scansiona? Qui non c’è un modulo: scrivici via e-mail o su GitHub, come preferisci. Leggiamo tutti i messaggi.",
+    "topicsTitle": "Come possiamo aiutarti?",
+    "topics": {
+      "scan": {
+        "title": "Un codice che non si scansiona",
+        "text": "Indicaci il telefono e l’app usati, la dimensione di stampa e, se puoi, allega una foto del codice.",
+        "button": "Scrivi per un problema di scansione",
+        "subject": "Un codice QR che non si scansiona"
+      },
+      "bug": {
+        "title": "Un errore sul sito",
+        "text": "Qualcosa non funziona o è sbagliato? Segnalalo pubblicamente su GitHub, dove puoi seguire la correzione.",
+        "button": "Segnala un errore"
+      },
+      "idea": {
+        "title": "Un’idea o una funzione",
+        "text": "Ti manca un tipo di contenuto, un modello o un formato? Proponilo su GitHub: altri possono votarlo.",
+        "button": "Proponi una funzione"
+      },
+      "security": {
+        "title": "Un problema di sicurezza",
+        "text": "Hai trovato una vulnerabilità? Segnalala in privato tramite gli avvisi di sicurezza di GitHub, non in una issue pubblica.",
+        "button": "Segnala in privato"
+      },
+      "other": {
+        "title": "Altro",
+        "text": "Stampa, collaborazioni, una traduzione da correggere o un semplice grazie: scrivi a {email}.",
+        "button": "Scrivi un’e-mail"
+      }
+    },
+    "beforeTitle": "Prima di scrivere",
+    "before": {
+      "reader": "Per vedere che cosa contiene un codice, o se può smettere di funzionare, aprilo nel <link>lettore di codici QR</link>.",
+      "print": "Troppo piccolo per essere scansionato da lontano? Leggi <link>a che dimensione stampare un codice QR</link>.",
+      "expire": "I nostri codici non scadono mai: <link>ecco perché i codici statici continuano a funzionare</link>."
+    },
+    "privacy": "La tua e-mail serve solo a risponderti e non viene mai condivisa. Non inviare il contenuto dei tuoi codici QR se è privato: non abbiamo mai bisogno della password del tuo Wi-Fi."
+  },
+  "consent": {
+    "message": "{name} usa i cookie di Google Analytics, solo se accetti, per capire quali pagine e funzioni sono utili. I tuoi codici QR, i link e le password del Wi-Fi non vengono mai inviati.",
+    "accept": "Accetta",
+    "refuse": "Rifiuta",
+    "more": "Informativa sulla privacy",
+    "label": "Consenso ai cookie"
+  },
+  "reader": {
+    "tool": {
+      "drop": "Trascina qui una foto o uno screenshot di un codice QR",
+      "choose": "Scegli un’immagine",
+      "camera": "Usa la fotocamera",
+      "stopCamera": "Ferma la fotocamera",
+      "cameraHint": "Inquadra il codice QR con la fotocamera.",
+      "cameraError": "La fotocamera non è disponibile. Consentila nelle impostazioni del browser o scegli una foto.",
+      "paste": "Puoi anche incollare uno screenshot (Ctrl+V o ⌘V).",
+      "reading": "Lettura del codice…",
+      "notFound": "Nessun codice QR trovato in questa immagine. Prova con una foto più nitida, più vicina al codice.",
+      "resultTitle": "Questo codice contiene {kind}",
+      "copy": "Copia il contenuto",
+      "copied": "Copiato",
+      "open": "Apri il link",
+      "finalUrl": "Indirizzo finale",
+      "finalUrlHint": "Apri il link una volta per vedere dove porta, poi incolla qui quell’indirizzo.",
+      "makeStatic": "Crea un codice statico",
+      "makeCopy": "Crea una copia statica di questo codice",
+      "privacy": "L’immagine viene letta sul tuo dispositivo: nulla viene caricato online.",
+      "kinds": {
+        "url": "un link",
+        "wifi": "una rete Wi-Fi",
+        "contact": "un contatto",
+        "event": "un evento",
+        "email": "un’e-mail",
+        "phone": "un numero di telefono",
+        "sms": "un SMS",
+        "geo": "una posizione",
+        "payment": "un pagamento SEPA",
+        "text": "un testo",
+        "swissBill": "una QR-fattura svizzera",
+        "pix": "un pagamento Pix",
+        "upi": "un pagamento UPI"
+      },
+      "durability": {
+        "dynamic": {
+          "title": "Questo codice potrebbe smettere di funzionare",
+          "text": "Passa da {service} ({host}), un servizio di codici QR dinamici. Funziona solo finché l’account del proprietario è attivo: quando la prova o l’abbonamento finisce, i visitatori vedono la pagina del servizio."
+        },
+        "shortener": {
+          "title": "Questo codice dipende da un servizio di link brevi",
+          "text": "Passa da {service} ({host}). Chi possiede il link breve può cambiarne la destinazione, e il codice smette di funzionare se il link viene eliminato."
+        },
+        "link": {
+          "title": "Questo codice non scadrà",
+          "text": "Punta direttamente a {host}, senza alcun servizio QR in mezzo. Funziona finché esiste quel sito."
+        },
+        "self-contained": {
+          "title": "Questo codice funziona per sempre",
+          "text": "Tutto è salvato nel codice stesso: nessun link, nessun servizio, nulla che possa scadere."
+        }
+      },
+      "safety": {
+        "danger": "Attenzione: questo link sembra phishing",
+        "caution": "Controlla questo link prima di aprirlo",
+        "note": "Verificato sul tuo dispositivo con regole semplici: nessun controllo può garantire che un link sia sicuro. Non inserire mai una password in una pagina aperta da un codice QR che non ti aspettavi.",
+        "signs": {
+          "scheme": "Esegue uno script o apre un file invece di una pagina web.",
+          "userinfo": "L’indirizzo nasconde la vera destinazione dopo una “@”.",
+          "ip": "Punta a un indirizzo numerico (IP) invece che al nome di un sito.",
+          "punycode": "Il nome usa lettere di altri alfabeti, che possono imitare un sito noto.",
+          "brand": "Menziona {brand}, ma non è sul sito ufficiale di {brand}.",
+          "lookalike": "Il nome differisce di una sola lettera da {brand}: un’imitazione classica.",
+          "insecure": "La connessione non è cifrata (http).",
+          "tld": "L’estensione del dominio è spesso usata per siti usa e getta.",
+          "subdomains": "Ha molti sottodomini annidati, che possono nascondere il vero sito."
+        }
+      }
+    }
+  },
+  "batch": {
+    "tool": {
+      "label": "Generatore di codici QR in serie",
+      "list": "Link o CSV, un codice per riga",
+      "hint": "Incolla link o testi, uno per riga, o un CSV con le colonne url, name e caption. Fino a {max} righe. Le colonne utm_source, utm_medium e utm_campaign aggiungono i tag a ogni link. Una colonna gtin (con lot, serial ed expiry) crea codici prodotto GS1.",
+      "file": "Apri un file CSV",
+      "example": "Carica un esempio",
+      "fileTooBig": "Questo file è troppo grande: un elenco di link pesa molto meno di 2 MB.",
+      "style": "Stile",
+      "presets": "I nostri stili",
+      "format": "Formato",
+      "caption": "Testo sotto ogni codice (la colonna caption o il link)",
+      "summary": "{count, plural, =0 {Nessun codice pronto.} one {# codice pronto.} other {# codici pronti.}}",
+      "skipped": "{count, plural, one {# riga è stata esclusa} other {# righe sono state escluse}}: massimo {max}.",
+      "rowError": "Riga {line}: {reason}",
+      "moreErrors": "…e altri {count}.",
+      "previews": "Primi codici",
+      "download": "{count, plural, =0 {Scarica ZIP} one {Scarica ZIP (# codice)} other {Scarica ZIP (# codici)}}",
+      "progress": "Creazione dei codici: {done} / {total}",
+      "local": "Creati sul tuo dispositivo: nulla viene caricato online."
+    }
+  },
+  "offline": {
+    "banner": "Sei offline. Il generatore, il lettore e lo strumento in serie continuano a funzionare su questo dispositivo."
+  }
+}

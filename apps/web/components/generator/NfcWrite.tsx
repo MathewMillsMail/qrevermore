@@ -2,6 +2,7 @@ import { Check, Nfc } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
 
+import { track } from '@/lib/analytics.ts';
 import { type NfcFailure, nfcRecord, writeNfc } from '@/lib/generator/nfc.ts';
 import type { GenerateResult } from '@/lib/generator/result.ts';
 
@@ -44,6 +45,7 @@ export default function NfcWrite({ result, latest }: NfcWriteProps) {
     // A newer attempt speaks for itself.
     if (pending.current !== controller) return;
     setState(outcome === 'cancelled' ? null : { for: code.payload, status: outcome ?? 'written' });
+    if (outcome === null) track({ name: 'nfc_written', props: { type: code.content.type } });
   }
 
   return (

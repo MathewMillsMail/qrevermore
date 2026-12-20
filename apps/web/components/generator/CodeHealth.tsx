@@ -2,38 +2,17 @@ import { Check, Gauge, Loader2, Scissors, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
+import { track } from '@/lib/analytics.ts';
 import { type Design, svgOptionsOf } from '@/lib/generator/design.ts';
+import { browserTestEnv } from '@/lib/generator/testEnv.ts';
 import type { GenerateResult } from '@/lib/generator/result.ts';
 import {
-  type Raster,
   type RobustnessReport,
   score,
   stripTracking,
   testRobustness,
   TRIALS,
 } from '@/lib/generator/robustness.ts';
-
-/** Draws an SVG on a white canvas and returns its pixels. */
-async function rasterize(svg: string, width: number): Promise<Raster> {
-  const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
-  try {
-    const image = new Image();
-    image.src = url;
-    await image.decode();
-    const height = Math.round((width * (image.naturalHeight || 1)) / (image.naturalWidth || 1));
-    const canvas = document.createElement('canvas');
-    canvas.width = width;
-    canvas.height = height;
-    const context = canvas.getContext('2d', { willReadFrequently: true });
-    if (!context) throw new Error('Canvas 2D is not available.');
-    context.fillStyle = '#ffffff';
-    context.fillRect(0, 0, width, height);
-    context.drawImage(image, 0, 0, width, height);
-    return { width, height, data: context.getImageData(0, 0, width, height).data };
-  } finally {
-    URL.revokeObjectURL(url);
-  }
-}
 
 interface CodeHealthProps {
   result: GenerateResult;
@@ -60,14 +39,14 @@ export default function CodeHealth({ result, design, url, onUrl }: CodeHealthPro
     if (result.status !== 'ready') return;
     setBusy(true);
     try {
-      const { default: jsQR } = await import('jsqr');
-      const outcome = await testRobustness(result.matrix, result.payload, svgOptionsOf(design), {
-        rasterize,
-        // Printed codes are dark on light: skipping the inverted pass halves the work.
-        decode: (r) =>
-          jsQR(r.data, r.width, r.height, { inversionAttempts: 'dontInvert' })?.data ?? null,
-      });
+      const outcome = await testRobustness(
+        result.matrix,
+        result.payload,
+        svgOptionsOf(design),
+        await browserTestEnv(),
+      );
       setReport({ for: result, report: outcome });
+      track({ name: 'robustness_tested', props: { score: score(outcome) } });
     } finally {
       setBusy(false);
     }
