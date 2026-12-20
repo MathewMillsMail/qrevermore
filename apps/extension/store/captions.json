@@ -51,6 +51,39 @@
     ],
     "note": "Feito no seu dispositivo. Sem conta, sem rastreio, sem validade."
   },
+  "it": {
+    "page": [
+      "Il codice QR di qualsiasi pagina, con un clic",
+      "Scegli uno stile, poi scarica un PNG o un SVG, oppure copia l’immagine."
+    ],
+    "menu": [
+      "Anche per link e testi selezionati",
+      "Clic destro, e il codice si apre nella sua finestra."
+    ],
+    "note": "Creato sul tuo dispositivo. Senza account, senza tracciamento, senza scadenza."
+  },
+  "nl": {
+    "page": [
+      "De QR-code van elke pagina, met één klik",
+      "Kies een stijl en download een PNG of SVG, of kopieer de afbeelding."
+    ],
+    "menu": [
+      "Ook voor links en geselecteerde tekst",
+      "Klik met rechts, en de code opent in een eigen venster."
+    ],
+    "note": "Gemaakt op je apparaat. Geen account, geen tracking, verloopt nooit."
+  },
+  "tr": {
+    "page": [
+      "Her sayfanın QR kodu tek tıkla hazır",
+      "Bir stil seçin, PNG veya SVG indirin ya da görseli kopyalayın."
+    ],
+    "menu": [
+      "Bağlantılar ve seçili metinler için de",
+      "Sağ tıklayın, kod kendi penceresinde açılsın."
+    ],
+    "note": "Cihazınızda oluşturulur. Hesap yok, izleme yok, süre sınırı yok."
+  },
   "ar": {
     "page": [
       "رمز QR لأي صفحة بنقرة واحدة",

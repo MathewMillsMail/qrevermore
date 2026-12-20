@@ -9,8 +9,8 @@ const langs = readdirSync(new URL('../locales', import.meta.url)).map((f) => f.s
 const tokens = (text: string) => (text.match(/\{\w+\}/g) ?? []).sort();
 
 describe('texts of the extension', () => {
-  it('exist in the six languages of the site', () => {
-    expect(langs.sort()).toEqual(['ar', 'de', 'en', 'es', 'fr', 'pt']);
+  it('exist in the nine languages of the site', () => {
+    expect(langs.sort()).toEqual(['ar', 'de', 'en', 'es', 'fr', 'it', 'nl', 'pt', 'tr']);
   });
 
   it.each(langs)('are complete in %s', (lang) => {

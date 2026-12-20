@@ -1,7 +1,16 @@
 import { expect, test } from './fixtures.ts';
 
 /** Language of the site: folder of `_locales`. */
-const FOLDERS = { fr: 'fr', es: 'es', de: 'de', pt: 'pt_BR', ar: 'ar' };
+const FOLDERS = {
+  fr: 'fr',
+  es: 'es',
+  de: 'de',
+  pt: 'pt_BR',
+  it: 'it',
+  nl: 'nl',
+  tr: 'tr',
+  ar: 'ar',
+};
 
 for (const [lang, folder] of Object.entries(FOLDERS)) {
   test.describe(lang, () => {
