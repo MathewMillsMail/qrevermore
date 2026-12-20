@@ -1,3 +1,4 @@
+import { stripTracking } from '@qrevermore/qr/tracking';
 import { Check, Gauge, Loader2, Scissors, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
@@ -9,7 +10,6 @@ import type { GenerateResult } from '@/lib/generator/result.ts';
 import {
   type RobustnessReport,
   score,
-  stripTracking,
   testRobustness,
   TRIALS,
 } from '@/lib/generator/robustness.ts';
