@@ -3,7 +3,7 @@
  * before React runs: an inline script keeps the event until the button is ready.
  */
 interface InstallPromptEvent extends Event {
-  prompt: () => Promise<unknown>;
+  prompt: () => Promise<{ outcome: 'accepted' | 'dismissed' } | undefined>;
 }
 
 declare global {
@@ -36,10 +36,11 @@ export function subscribeInstall(onChange: () => void) {
   return () => window.removeEventListener(CHANGED, onChange);
 }
 
-/** Opens the browser's install dialog. The event works only once. */
+/** Opens the browser's install dialog: true when accepted. The event works only once. */
 export async function promptInstall() {
   const event = window.qrInstall;
   window.qrInstall = null;
-  await event?.prompt();
+  const choice = await event?.prompt();
   window.dispatchEvent(new Event(CHANGED));
+  return choice?.outcome === 'accepted';
 }

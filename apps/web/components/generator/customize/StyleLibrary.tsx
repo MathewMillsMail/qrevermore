@@ -3,6 +3,7 @@ import { BookmarkPlus, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
+import { track } from '@/lib/analytics.ts';
 import { type Design, type DesignPatch, svgOptionsOf } from '@/lib/generator/design.ts';
 import {
   addStyle,
@@ -57,9 +58,10 @@ export function TemplateGallery({ onChange }: { onChange: (patch: DesignPatch) =
           <button
             type="button"
             className={tileClass}
-            onClick={() =>
-              onChange(templatePatch(template, t(`generator.customize.frame.cta.${template.cta}`)))
-            }
+            onClick={() => {
+              onChange(templatePatch(template, t(`generator.customize.frame.cta.${template.cta}`)));
+              track({ name: 'template_used', props: { template: template.id, place: 'options' } });
+            }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element -- a generated data URL */}
             <img

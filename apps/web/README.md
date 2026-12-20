@@ -83,6 +83,6 @@ Use logical utilities (`ms-*`, `pe-*`, `start-*`, `text-start`…). ESLint rejec
 ## Analytics and error reports
 
 - `lib/analytics.ts`: Google Analytics 4 when `NEXT_PUBLIC_GA_ID` is set. `gtag.js` is loaded only after the visitor accepts in `components/ConsentBanner.tsx` (answer in `localStorage`, `lib/consent.ts`, asked again after six months or from "Cookie settings" in the footer); refusing removes the `_ga` cookies. Google signals and ad personalization are off; page addresses lose their fragment and keep only `utm_*` parameters. Cloudflare Web Analytics (cookieless) runs when `NEXT_PUBLIC_CF_ANALYTICS_TOKEN` is set. Their origins are added to the CSP only when configured.
-- Events (`AnalyticsEvent` in `lib/analytics.ts`: `qr_type_selected`, `qr_downloaded`, `scan_check_failed`, `language_changed`, `cloud_job`) are sent where they happen. Properties are names, counts and codes, never user content.
+- Events (`AnalyticsEvent` in `lib/analytics.ts`, listed in `docs/deploy.md`) are sent where they happen. Properties are names, counts and codes, never user content.
 - `lib/monitoring.ts`: Sentry for browser errors when `NEXT_PUBLIC_SENTRY_DSN` is set. Only a small listener ships with the page; `@sentry/browser` is imported on the first error. No breadcrumbs, no PII, e-mail addresses scrubbed.
 - `components/Telemetry.tsx` wires both in the layout.

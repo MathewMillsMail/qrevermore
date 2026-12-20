@@ -253,6 +253,7 @@ export function Generator({ initialType = 'url' }: { initialType?: QrContentType
         if (template) {
           const cta = t(`generator.customize.frame.cta.${template.cta}`);
           dispatch({ kind: 'design', patch: templatePatch(template, cta) });
+          track({ name: 'template_used', props: { template: template.id, place: 'gallery' } });
           sectionRef.current?.focus({ preventScroll: true });
           sectionRef.current?.scrollIntoView();
         }

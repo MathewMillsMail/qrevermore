@@ -1,4 +1,8 @@
 import type { QrFileFormat } from '@qrevermore/qr';
+import type { Durability, Safety } from '@qrevermore/qr/reader';
+
+/** What the reader found, without the content. */
+type ReadOutcome = Durability['status'] | 'not_found';
 
 /**
  * Audience measurement with Google Analytics 4, configured by NEXT_PUBLIC_GA_ID and off when it is
@@ -24,6 +28,16 @@ export type AnalyticsEvent =
   | { name: 'scan_check_failed'; props: { reason: string; fixable: boolean } }
   | { name: 'kit_downloaded'; props: { kit: string; type: string } }
   | { name: 'batch_downloaded'; props: { count: number; format: Exclude<QrFileFormat, 'eps'> } }
+  | { name: 'qr_shared'; props: { type: string; method: 'copy' | 'share' | 'link' } }
+  | { name: 'nfc_written'; props: { type: string } }
+  | { name: 'template_used'; props: { template: string; place: 'gallery' | 'options' } }
+  | { name: 'robustness_tested'; props: { score: number } }
+  | { name: 'art_picture_added'; props: { type: string } }
+  | {
+      name: 'qr_read';
+      props: { input: 'image' | 'camera'; result: ReadOutcome; risk: Safety['level'] | 'none' };
+    }
+  | { name: 'app_installed'; props: Record<string, never> }
   | { name: 'cloud_job'; props: { task: string; status: 'done' | 'error'; ms: number } };
 
 /** Google's script host: its origin also goes into the CSP (lib/security.ts). */
