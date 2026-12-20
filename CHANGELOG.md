@@ -6,6 +6,17 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Browser extension: reads every QR code visible on the page, from the popup, the right-click menu or
+  Alt+Shift+R, and a pasted screenshot. Each code shows what it holds, phishing signs and whether it
+  depends on a service that can expire. No new permission, and the picture never leaves the device.
+- Browser extension: removes trackers from a link in one click, and opens with Alt+Shift+Q.
+
+### Changed
+
+- Privacy policy: the picture the extension takes of a page when asked to read its codes.
+
 ## [1.5.1] - 2026-12-20
 
 ### Changed
