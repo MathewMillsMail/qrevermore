@@ -1,6 +1,6 @@
 {
   "name": "@qrevermore/qr",
-  "version": "1.5.1",
+  "version": "1.6.0",
   "private": true,
   "description": "QR code engine: payload builders, matrix encoding, SVG rendering, PNG, PDF and EPS export.",
   "type": "module",
@@ -11,7 +11,8 @@
     "./art": "./src/art.ts",
     "./kits": "./src/kits.ts",
     "./reader": "./src/reader/index.ts",
-    "./swiss": "./src/swissPart.ts"
+    "./swiss": "./src/swissPart.ts",
+    "./tracking": "./src/tracking.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"

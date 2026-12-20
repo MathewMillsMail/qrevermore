@@ -1,8 +1,23 @@
 import { readFile } from 'node:fs/promises';
 
 import { AxeBuilder } from '@axe-core/playwright';
+import type { BrowserContext, Page, Worker } from '@playwright/test';
+import { createQrSvg } from '@qrevermore/qr';
 
 import { expect, scan, test } from './fixtures.ts';
+
+/** A real click: it gives the `activeTab` permission, which `chrome.action.openPopup()` doesn't. */
+async function clickToolbar(context: BrowserContext, worker: Worker, site: string) {
+  const browser = await context.browser()?.newBrowserCDPSession();
+  if (!browser) throw new Error('No browser session.');
+  const { targetInfos } = await browser.send('Target.getTargets', { filter: [{ type: 'tab' }] });
+  const tab = targetInfos.find((target) => target.url.startsWith(site));
+  // The command is missing from Playwright's types.
+  await (browser.send as (method: string, params: object) => Promise<unknown>)(
+    'Extensions.triggerAction',
+    { id: new URL(worker.url()).host, targetId: tab?.targetId },
+  );
+}
 
 test('a click on the toolbar button makes the code of the open tab', async ({
   context,
@@ -17,16 +32,7 @@ test('a click on the toolbar button makes the code of the open tab', async ({
   await page.goto(`${site}menu?table=4`);
   await page.bringToFront();
 
-  const browser = await context.browser()?.newBrowserCDPSession();
-  if (!browser) throw new Error('No browser session.');
-  const { targetInfos } = await browser.send('Target.getTargets', { filter: [{ type: 'tab' }] });
-  const tab = targetInfos.find((target) => target.url.startsWith(site));
-  // A real click: it gives the `activeTab` permission, which `chrome.action.openPopup()` doesn't.
-  // The command is missing from Playwright's types.
-  await (browser.send as (method: string, params: object) => Promise<unknown>)(
-    'Extensions.triggerAction',
-    { id: new URL(worker.url()).host, targetId: tab?.targetId },
-  );
+  await clickToolbar(context, worker, site);
 
   await expect
     .poll(() =>
@@ -135,6 +141,118 @@ test('styles, downloads, copy and the link to the site', async ({ context, exten
   expect(requests.filter((url) => !/^(chrome-extension|blob):/.test(url))).toEqual([]);
 });
 
+/** A picture of a page with these codes, as a `data:` address. */
+async function picture(page: Page, texts: string[]) {
+  const images = texts.map(
+    (text) =>
+      `<img width="220" src="data:image/svg+xml,${encodeURIComponent(createQrSvg({ type: 'text', text }).svg)}">`,
+  );
+  await page.setContent(`<body style="display:flex;gap:80px;padding:60px">${images.join('')}`);
+  return `data:image/png;base64,${(await page.screenshot()).toString('base64')}`;
+}
+
+const SCAM = 'https://paypal.secure-login.top/verify';
+
+test('reads every code of the page from the right-click menu', async ({ context, worker }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  const image = await picture(await context.newPage(), [
+    'https://example.com/menu',
+    SCAM,
+    'https://qrco.de/abc',
+  ]);
+  const opened = context.waitForEvent('page');
+  await worker.evaluate((data) => {
+    // A click sent by a test gives no `activeTab` permission: the picture is given instead.
+    chrome.tabs.captureVisibleTab = () => Promise.resolve(data);
+    const clicked = chrome.contextMenus.onClicked as unknown as {
+      dispatch: (info: object, tab: object) => void;
+    };
+    clicked.dispatch({ menuItemId: 'read' }, { windowId: 1 });
+  }, image);
+  const page = await opened;
+  await expect(page.getByText('QR codes found: 3')).toBeVisible();
+
+  const card = (text: string) => page.getByRole('listitem').filter({ hasText: text });
+  await expect(card('example.com/menu').getByText('This code won’t expire')).toBeVisible();
+  await expect(card(SCAM).getByText('this link looks like phishing')).toBeVisible();
+  await expect(card('qrco.de/abc').getByText('This code may stop working')).toBeVisible();
+  // A copy of a code that can expire would expire with it.
+  await expect(card('qrco.de/abc').getByRole('button', { name: 'Make a static code' })).toHaveCount(
+    0,
+  );
+  await expect(
+    card('example.com/menu').getByRole('link', { name: 'Open the link' }),
+  ).toHaveAttribute('href', 'https://example.com/menu');
+
+  await card('example.com/menu').getByRole('button', { name: 'Copy the content' }).click();
+  await expect(card('example.com/menu').getByRole('button', { name: 'Copied' })).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+    'https://example.com/menu',
+  );
+
+  // Kept for a reload, without the picture.
+  await page.reload();
+  await expect(page.getByText('QR codes found: 3')).toBeVisible();
+
+  await card('example.com/menu').getByRole('button', { name: 'Make a static code' }).click();
+  expect(await scan(page)).toBe('https://example.com/menu');
+});
+
+test('says so when the browser hides the page', async ({ context, worker }) => {
+  const opened = context.waitForEvent('page');
+  await worker.evaluate(() => {
+    const clicked = chrome.contextMenus.onClicked as unknown as {
+      dispatch: (info: object, tab: object) => void;
+    };
+    // No permission here: the real answer of the browser is a refusal.
+    clicked.dispatch({ menuItemId: 'read' }, {});
+  });
+  await expect((await opened).getByText('The browser doesn’t let extensions see')).toBeVisible();
+});
+
+test('reads a pasted screenshot, and removes trackers', async ({ context, extension }) => {
+  const image = await picture(await context.newPage(), ['https://example.com/?id=4&utm_source=x']);
+  const page = await context.newPage();
+  await page.goto(extension('popup.html'));
+  await page.evaluate((data) => {
+    const bytes = Uint8Array.from(atob(data.split(',')[1] ?? ''), (c) => c.charCodeAt(0));
+    const clipboardData = new DataTransfer();
+    clipboardData.items.add(new File([bytes], 'shot.png', { type: 'image/png' }));
+    document.dispatchEvent(new ClipboardEvent('paste', { clipboardData, bubbles: true }));
+  }, image);
+  await expect(page.getByText('QR codes found: 1')).toBeVisible();
+  await page.getByRole('button', { name: 'Make a static code' }).click();
+
+  await page.getByRole('button', { name: 'Remove trackers' }).click();
+  await expect(page.getByLabel('Link or text')).toHaveValue('https://example.com/?id=4');
+  expect(await scan(page)).toBe('https://example.com/?id=4');
+  await expect(page.getByRole('button', { name: 'Remove trackers' })).toBeHidden();
+});
+
+test('a click, then "Read", reads the open tab with no other permission', async ({
+  context,
+  worker,
+  extension,
+  site,
+}) => {
+  const helper = await context.newPage();
+  await helper.goto(extension('popup.html'));
+  const page = await context.newPage();
+  await page.goto(site);
+  await picture(page, ['https://example.com/on-the-page']);
+  await page.bringToFront();
+  await clickToolbar(context, worker, site);
+
+  const popup = () =>
+    helper.evaluate(() => {
+      const [view] = chrome.extension.getViews({ type: 'popup' });
+      const read = view?.document.getElementById('show-read');
+      if (read?.getAttribute('aria-pressed') === 'false') read.click();
+      return view?.document.querySelector('#codes .content')?.textContent ?? '';
+    });
+  await expect.poll(popup).toBe('https://example.com/on-the-page');
+});
+
 for (const colorScheme of ['light', 'dark'] as const) {
   test(`is accessible (${colorScheme})`, async ({ context, extension }) => {
     const page = await context.newPage();
@@ -142,6 +260,16 @@ for (const colorScheme of ['light', 'dark'] as const) {
     await page.goto(extension('popup.html'));
     await page.getByLabel('Link or text').fill('https://example.com');
     await page.locator('#code').waitFor();
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+
+    await page.evaluate(
+      (texts) => {
+        sessionStorage.setItem('kept', JSON.stringify(texts));
+      },
+      ['https://example.com', SCAM, 'https://bit.ly/abc', 'x '.repeat(800)],
+    );
+    await page.goto(extension('popup.html?read=kept'));
+    await page.getByText('QR codes found: 4').waitFor();
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   });
 }
