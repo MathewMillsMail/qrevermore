@@ -48,7 +48,7 @@ body {
 main {
   width: 360px;
   margin-inline: auto;
-  padding: 14px 16px;
+  padding: 10px 16px;
 }
 
 header,
@@ -59,7 +59,7 @@ header,
 }
 
 header {
-  margin-block-end: 10px;
+  margin-block-end: 8px;
 }
 
 header button,
@@ -252,6 +252,10 @@ fieldset {
   margin: 0 0 10px;
 }
 
+#read .note {
+  margin-block-start: 8px;
+}
+
 #codes {
   display: grid;
   gap: 10px;
@@ -313,14 +317,14 @@ h2 {
 }
 
 #status {
-  min-height: 20px;
-  margin: 6px 0 0;
+  min-height: 18px;
+  margin: 2px 0 0;
   font-size: 13px;
   text-align: center;
 }
 
 .note {
-  margin: 6px 0 0;
+  margin: 0;
   color: var(--muted);
   font-size: 12px;
   text-align: center;

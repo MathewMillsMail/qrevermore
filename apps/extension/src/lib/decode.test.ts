@@ -46,6 +46,16 @@ describe('decodeAll', () => {
       'https://example.com/c',
     ]);
   });
+
+  it('reads codes side by side, close together', () => {
+    const texts = Array.from({ length: 8 }, (_, i) => `https://example.com/code-${i}`);
+    const place = (text: string, i: number): [string, number, number] => [
+      text,
+      40 + (i % 4) * 170,
+      40 + Math.floor(i / 4) * 170,
+    ];
+    expect(decodeAll(page(760, 420, texts.map(place))).sort()).toEqual(texts);
+  });
 });
 
 it('turns a data address into its bytes', async () => {

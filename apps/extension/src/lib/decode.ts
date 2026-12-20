@@ -31,14 +31,87 @@ function erase(pixels: Pixels, corners: { x: number; y: number }[], left: number
   }
 }
 
+interface Box {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+}
+
+/** Gap between the darkest and the lightest pixel that makes a cell part of a drawing. */
+const CONTRAST = 60;
+
 /**
- * Every QR code in a picture, without duplicates. jsQR only gives one code and several confuse it,
- * so this looks at the whole picture, then at nine overlapping quarters, and paints over each code
- * found. The pixels are changed.
+ * The square-looking drawings of a picture: groups of touching cells that hold contrast. The quiet
+ * zone around a code keeps it apart from its neighbors.
+ */
+function squares({ data, width, height }: Pixels, cell: number): Box[] {
+  const columns = Math.floor(width / cell);
+  const rows = Math.floor(height / cell);
+  const busy = new Uint8Array(columns * rows);
+  for (let row = 0; row < rows; row++) {
+    for (let column = 0; column < columns; column++) {
+      let low = 255;
+      let high = 0;
+      for (let y = row * cell; y < (row + 1) * cell; y += 2) {
+        for (let x = column * cell; x < (column + 1) * cell; x += 2) {
+          const at = (y * width + x) * 4;
+          const light = ((data[at] ?? 0) * 3 + (data[at + 1] ?? 0) * 6 + (data[at + 2] ?? 0)) / 10;
+          if (light < low) low = light;
+          if (light > high) high = light;
+        }
+      }
+      if (high - low > CONTRAST) busy[row * columns + column] = 1;
+    }
+  }
+
+  const boxes: Box[] = [];
+  for (let start = 0; start < busy.length; start++) {
+    if (!busy[start]) continue;
+    busy[start] = 0;
+    const stack = [start];
+    let [left, right, top, bottom] = [columns, 0, rows, 0];
+    for (let at = stack.pop(); at !== undefined; at = stack.pop()) {
+      const x = at % columns;
+      const y = Math.floor(at / columns);
+      left = Math.min(left, x);
+      right = Math.max(right, x);
+      top = Math.min(top, y);
+      bottom = Math.max(bottom, y);
+      for (let ny = Math.max(0, y - 1); ny <= Math.min(rows - 1, y + 1); ny++) {
+        for (let nx = Math.max(0, x - 1); nx <= Math.min(columns - 1, x + 1); nx++) {
+          const next = ny * columns + nx;
+          if (!busy[next]) continue;
+          busy[next] = 0;
+          stack.push(next);
+        }
+      }
+    }
+    const w = right - left + 1;
+    const h = bottom - top + 1;
+    // A code is square, and more than a few cells wide.
+    if (Math.min(w, h) * cell < 40 || Math.max(w, h) > Math.min(w, h) * 1.35) continue;
+    // One more cell around: the quiet zone.
+    const x = Math.max(0, (left - 1) * cell);
+    const y = Math.max(0, (top - 1) * cell);
+    boxes.push({
+      left: x,
+      top: y,
+      width: Math.min(width - x, (w + 2) * cell),
+      height: Math.min(height - y, (h + 2) * cell),
+    });
+  }
+  return boxes;
+}
+
+/**
+ * Every QR code in a picture, without duplicates. jsQR gives one code at most, and several confuse
+ * it: this reads each square drawing alone, then the whole picture and nine overlapping quarters for
+ * the codes that touch something else. Each code found is painted over. The pixels are changed.
  */
 export function decodeAll(pixels: Pixels): string[] {
   const found = new Set<string>();
-  const look = (left: number, top: number, width: number, height: number) => {
+  const look = ({ left, top, width, height }: Box) => {
     for (let i = 0; i < MAX_CODES; i++) {
       const part = crop(pixels, left, top, width, height);
       const code = jsQR(part.data, width, height, { inversionAttempts: 'attemptBoth' });
@@ -54,13 +127,19 @@ export function decodeAll(pixels: Pixels): string[] {
     }
   };
 
-  look(0, 0, pixels.width, pixels.height);
+  const side = Math.max(pixels.width, pixels.height);
+  for (const parts of [200, 100]) {
+    for (const box of squares(pixels, Math.max(4, Math.round(side / parts)))) look(box);
+  }
+  look({ left: 0, top: 0, width: pixels.width, height: pixels.height });
   const width = Math.floor(pixels.width / 2);
   const height = Math.floor(pixels.height / 2);
   // Too small to hold several codes.
   if (Math.min(width, height) < 100) return [...found];
   for (const y of [0, 0.5, 1]) {
-    for (const x of [0, 0.5, 1]) look(Math.floor(width * x), Math.floor(height * y), width, height);
+    for (const x of [0, 0.5, 1]) {
+      look({ left: Math.floor(width * x), top: Math.floor(height * y), width, height });
+    }
   }
   return [...found];
 }
