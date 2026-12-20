@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="color-scheme" content="light dark" />
+    <title>QRevermore</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main>
+      <h1><img src="icons/48.png" alt="" width="24" height="24" />QRevermore</h1>
+
+      <div class="preview">
+        <img id="code" alt="" width="200" height="200" hidden />
+        <p id="message" role="status"></p>
+      </div>
+
+      <label for="content" data-i18n="content"></label>
+      <textarea id="content" rows="2" dir="auto" spellcheck="false"></textarea>
+
+      <fieldset>
+        <legend data-i18n="style"></legend>
+        <div id="presets"></div>
+      </fieldset>
+
+      <div class="actions">
+        <button type="button" id="png" class="primary" data-i18n="png"></button>
+        <button type="button" id="svg" data-i18n="svg"></button>
+        <button type="button" id="copy" data-i18n="copy"></button>
+        <a id="open" target="_blank" rel="noopener noreferrer" data-i18n="open"></a>
+      </div>
+      <p id="status" role="status"></p>
+      <p class="note" data-i18n="local"></p>
+    </main>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

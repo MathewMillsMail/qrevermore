@@ -1,0 +1,15 @@
+Machen Sie aus der geöffneten Seite mit einem Klick einen QR-Code. Zeigen Sie ihn jemandem, holen Sie die Seite auf Ihr Handy oder setzen Sie ihn auf ein Plakat.
+
+• Der offene Tab: Klick auf die Schaltfläche, und der Code ist fertig.
+• Ein Link oder markierter Text: per Rechtsklick.
+• Sechs gut scannbare Stile, von klassischem Schwarz bis Smaragd und Abendrot.
+• Download als PNG (1024 px) und SVG, oder das Bild kopieren.
+• „In QRevermore öffnen“ führt zur kostenlosen Website: eigenes Logo, Farben, Rahmen, PDF und EPS für den Druck.
+
+PRIVAT
+Der Code entsteht auf Ihrem Gerät. Die Erweiterung hat kein Konto, keine Analyse und keinen Server. Sie kann Ihre Seiten nicht lesen: Sie erhält die Adresse eines Tabs, einen Link oder einen Text nur, wenn Sie klicken.
+
+FÜR IMMER
+Die Codes sind statisch: Die Adresse steckt im Code selbst, ohne Weiterleitung. Sie laufen nicht ab, und später fallen keine Kosten an.
+
+Kostenlos und Open Source: https://github.com/ibrahim-ih/qrevermore

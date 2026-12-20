@@ -8,6 +8,7 @@ export default {
       'always',
       [
         'web',
+        'extension',
         'api',
         'types',
         'qr',

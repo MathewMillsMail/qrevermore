@@ -21,6 +21,7 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "pnpm --filter @qrevermore/web test:e2e",
+    "test:e2e:extension": "pnpm --filter @qrevermore/extension test:e2e",
     "i18n:check": "pnpm --filter @qrevermore/web i18n:check",
     "js-budget": "pnpm --filter @qrevermore/web js-budget",
     "prepare": "husky"
