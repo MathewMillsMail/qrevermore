@@ -206,13 +206,13 @@ static codes that never expire.
 - Stricter content security policy (no WebAssembly, workers or media) and a documented review
   (`docs/security.md`).
 
-[Unreleased]: https://github.com/ibrahim-ih/qrevermore/compare/v1.6.0...develop
-[1.6.0]: https://github.com/ibrahim-ih/qrevermore/compare/v1.5.1...v1.6.0
-[1.5.1]: https://github.com/ibrahim-ih/qrevermore/compare/v1.5.0...v1.5.1
-[1.5.0]: https://github.com/ibrahim-ih/qrevermore/compare/v1.4.0...v1.5.0
-[1.4.0]: https://github.com/ibrahim-ih/qrevermore/compare/v1.3.1...v1.4.0
-[1.3.1]: https://github.com/ibrahim-ih/qrevermore/compare/v1.3.0...v1.3.1
-[1.3.0]: https://github.com/ibrahim-ih/qrevermore/compare/v1.2.0...v1.3.0
-[1.2.0]: https://github.com/ibrahim-ih/qrevermore/compare/v1.1.0...v1.2.0
-[1.1.0]: https://github.com/ibrahim-ih/qrevermore/compare/v1.0.0...v1.1.0
-[1.0.0]: https://github.com/ibrahim-ih/qrevermore/releases/tag/v1.0.0
+[Unreleased]: https://github.com/QRevermore/qrevermore/compare/v1.6.0...develop
+[1.6.0]: https://github.com/QRevermore/qrevermore/compare/v1.5.1...v1.6.0
+[1.5.1]: https://github.com/QRevermore/qrevermore/compare/v1.5.0...v1.5.1
+[1.5.0]: https://github.com/QRevermore/qrevermore/compare/v1.4.0...v1.5.0
+[1.4.0]: https://github.com/QRevermore/qrevermore/compare/v1.3.1...v1.4.0
+[1.3.1]: https://github.com/QRevermore/qrevermore/compare/v1.3.0...v1.3.1
+[1.3.0]: https://github.com/QRevermore/qrevermore/compare/v1.2.0...v1.3.0
+[1.2.0]: https://github.com/QRevermore/qrevermore/compare/v1.1.0...v1.2.0
+[1.1.0]: https://github.com/QRevermore/qrevermore/compare/v1.0.0...v1.1.0
+[1.0.0]: https://github.com/QRevermore/qrevermore/releases/tag/v1.0.0

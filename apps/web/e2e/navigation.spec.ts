@@ -116,5 +116,5 @@ test('the home page compares a static code with a trial code', async ({ page }) 
   await expect(table.getByRole('row', { name: /Does it expire\?/ })).toContainText('Never');
   await expect(
     page.getByRole('main').getByRole('link', { name: 'Open source', exact: true }),
-  ).toHaveAttribute('href', 'https://github.com/ibrahim-ih/qrevermore');
+  ).toHaveAttribute('href', 'https://github.com/QRevermore/qrevermore');
 });

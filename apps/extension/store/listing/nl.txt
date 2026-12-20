@@ -16,4 +16,4 @@ Codes worden op je apparaat gemaakt en gelezen. De extensie heeft geen account, 
 WERKT VOOR ALTIJD
 De codes zijn statisch: het adres staat in de code zelf, zonder doorverwijzing. Ze verlopen niet en je hoeft later niets te betalen.
 
-Gratis en open source: https://github.com/ibrahim-ih/qrevermore
+Gratis en open source: https://github.com/QRevermore/qrevermore
