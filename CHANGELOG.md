@@ -12,6 +12,9 @@ All notable changes to this project are documented here. The format follows
   the open tab in one click, or for a link or a selected text from the right-click menu, with six
   styles, PNG and SVG downloads, copy, and a link to continue in the generator. Made on the device,
   with the `activeTab` and `contextMenus` permissions only. Not in the stores yet.
+- MCP server (`packages/mcp`, `@qrevermore/mcp` on npm): AI assistants can make static codes of every
+  type, in the 8 styles, and read a code from an image with the phishing and expiry checks. It runs
+  on the person's computer, with no account and no network request.
 
 ### Changed
 
