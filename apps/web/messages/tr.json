@@ -1,0 +1,893 @@
+{
+  "metadata": {
+    "title": "Ücretsiz QR kod oluşturucu, süresi dolmaz",
+    "description": "Bağlantı, Wi-Fi, kişi ve metin için ücretsiz QR kod oluşturun. Süresi dolmayan statik kodlar: üyelik ve filigran yok, cihazınızda oluşturulur."
+  },
+  "a11y": {
+    "skipToContent": "İçeriğe geç"
+  },
+  "header": {
+    "home": "{name} ana sayfası",
+    "nav": "Ana gezinme",
+    "links": {
+      "generator": "Oluşturucu",
+      "batch": "Toplu",
+      "reader": "Okuyucu",
+      "guides": "Rehberler",
+      "faq": "SSS"
+    },
+    "menu": "Menü",
+    "closeMenu": "Menüyü kapat"
+  },
+  "install": {
+    "button": "Uygulamayı yükle",
+    "short": "Yükle",
+    "ios": "iPhone veya iPad’de: Paylaş’a, ardından “Ana Ekrana Ekle”ye dokunun.",
+    "shortcuts": {
+      "wifi": "Wi-Fi kodu",
+      "link": "Bağlantı kodu",
+      "reader": "QR kod oku",
+      "batch": "Toplu kodlar"
+    },
+    "screenshots": {
+      "phone": "Telefonda oluşturucu",
+      "desktop": "Bilgisayarda oluşturucu"
+    }
+  },
+  "language": {
+    "label": "Dil: {language}. Dili değiştir",
+    "suggestion": {
+      "showing": "Gösterilen dil: {language}",
+      "switchBack": "{language} diline dön",
+      "dismiss": "Kapat"
+    }
+  },
+  "theme": {
+    "toDark": "Koyu temaya geç",
+    "toLight": "Açık temaya geç"
+  },
+  "footer": {
+    "privacy": "Gizlilik",
+    "terms": "Koşullar",
+    "legal": "Yasal bildirim",
+    "legalNav": "Yasal",
+    "tagline": "{name} · Sonsuza kadar çalışan ücretsiz QR kodlar, tarayıcınızda oluşturulur.",
+    "github": "Kaynak kodu",
+    "contact": "İletişim",
+    "guides": "Rehberler",
+    "cookies": "Çerez ayarları",
+    "reader": "QR kod okuyucu",
+    "batch": "Toplu oluşturucu",
+    "toolsTitle": "Araçlar",
+    "typesTitle": "QR kod türleri",
+    "generator": "QR kod oluşturucu"
+  },
+  "home": {
+    "hero": {
+      "title": "Ücretsiz QR kod oluşturucu: sonsuza kadar çalışan kodlar",
+      "subtitle": "Bir bağlantı, Wi-Fi ağı, kişi veya metin için QR kod oluşturun. Siz yazarken hazır olur.",
+      "free": "Ücretsiz · Üyelik yok · Filigran yok · Verileriniz cihazınızda kalır"
+    },
+    "trust": {
+      "label": "Neden güvenebilirsiniz",
+      "free": "Ücretsiz ve sınırsız",
+      "account": "Hesap gerekmez",
+      "offline": "Çevrimdışı çalışır",
+      "source": "Açık kaynak"
+    },
+    "gallery": {
+      "title": "Bir tasarımla başlayın",
+      "intro": "Birini seçin: renkleri, şekilleri ve çağrı metniyle oluşturucuda açılır. Ardından kendi içeriğinizi ekleyin.",
+      "use": "“{name}” tasarımını kullan"
+    },
+    "how": {
+      "title": "Nasıl çalışır?",
+      "step1": "Kodun ne açacağını seçin: bağlantı, Wi-Fi ağı, kişi kartı veya metin.",
+      "step2": "Formu doldurun: önizleme siz yazdıkça güncellenir.",
+      "step3": "PNG, JPEG, SVG, PDF veya EPS olarak indirin, ardından yazdırın ya da istediğiniz yerde paylaşın."
+    },
+    "faq": {
+      "title": "Sık sorulan sorular",
+      "q1": "Bu QR kodların süresi dolar mı?",
+      "a1": "Hayır. Kodlar statiktir: yazdığınız içerik bir yönlendirmenin arkasında değil, kodun içinde saklanır. Bu site kapansa bile sonsuza kadar çalışırlar.",
+      "q2": "Verilerim bir yere gönderiliyor mu?",
+      "a2": "Hayır. Kod tarayıcınızda oluşturulur. Bağlantılarınız, Wi-Fi şifreniz ve iletişim bilgileriniz cihazınızdan asla çıkmaz.",
+      "q3": "Gerçekten ücretsiz mi?",
+      "a3": "Evet: üyelik, filigran, reklam ve sınır olmadan ücretsizdir; ticari kullanım da dahildir.",
+      "q4": "Hangi biçim: PNG, SVG, PDF mi, EPS mi?",
+      "a4": "PNG her yerde, ekranlarda ve çoğu baskıda işe yarar. SVG, PDF ve EPS her boyutta net kalan vektör dosyalarıdır; renkleriniz, renk geçişiniz, logonuz ve çerçeveniz korunur: matbaalar ve büyük boyutlar için en iyisidir. JPEG ve WebP, bunları isteyen site ve uygulamalar içindir."
+    },
+    "compare": {
+      "title": "Statik kod mu, deneme kodu mu?",
+      "intro": "Birçok “ücretsiz” oluşturucu, kendi sunucularından geçen ve deneme süresi bitince durabilen bir kod verir. Fark şöyle:",
+      "criterion": "Karşılaştırma ölçütü",
+      "ours": "Burada oluşturulan statik kod",
+      "trial": "Tipik deneme kodu",
+      "expiresLabel": "Süresi dolar mı?",
+      "expiresOurs": "Asla: içerik kodun kendisindedir",
+      "expiresTrial": "Çoğunlukla, deneme bitince",
+      "accountLabel": "Hesap gerekir mi?",
+      "accountOurs": "Hayır",
+      "accountTrial": "Genellikle",
+      "watermarkLabel": "Filigran var mı?",
+      "watermarkOurs": "Yok",
+      "watermarkTrial": "Bazen, ödeme yapana kadar",
+      "dataLabel": "Verileriniz nereye gider?",
+      "dataOurs": "Hiçbir yere: cihazınızda kalır",
+      "dataTrial": "Hizmetin sunucularına"
+    },
+    "tools": {
+      "title": "Diğer ücretsiz araçlar",
+      "batch": "Aynı anda çok sayıda kod mu gerekiyor? <link>Toplu QR kod oluşturucu</link>, bir CSV dosyasını veya listeyi en fazla 500 kodluk bir ZIP dosyasına dönüştürür.",
+      "reader": "Bulduğunuz bir koddan emin değil misiniz? <link>QR kod okuyucu</link> içinde ne olduğunu ve süresinin dolup dolmayacağını gösterir, kimlik avı bağlantılarına karşı uyarır.",
+      "print": "Baskı setleri, kodunuzu doğru baskı boyutuyla bir Wi-Fi kartına, masa kartına, kartvizite veya A4 sayfaya yerleştirir.",
+      "offline": "Bir kez ziyaret ettikten sonra oluşturucu, okuyucu ve toplu araç çevrimdışı çalışır."
+    }
+  },
+  "generator": {
+    "label": "QR kod oluşturucu",
+    "typesLabel": "Kod ne açsın?",
+    "moreTypes": "Diğer türler",
+    "typeGroups": {
+      "basics": "Temel",
+      "messages": "Mesajlar",
+      "places": "Yerler ve etkinlikler",
+      "social": "Sosyal",
+      "payments": "Ödemeler",
+      "products": "Ürünler"
+    },
+    "types": {
+      "url": "Bağlantı",
+      "text": "Metin",
+      "wifi": "Wi-Fi",
+      "vcard": "Kişi",
+      "email": "E-posta",
+      "sms": "SMS",
+      "phone": "Telefon",
+      "whatsapp": "WhatsApp",
+      "location": "Konum",
+      "event": "Etkinlik",
+      "social": "Sosyal medya",
+      "review": "Google yorumu",
+      "sepa": "SEPA ödemesi",
+      "swiss-qr-bill": "İsviçre QR faturası",
+      "pix": "Pix (Brezilya)",
+      "upi": "UPI (Hindistan)",
+      "gs1-digital-link": "Ürün (GS1)"
+    },
+    "url": {
+      "label": "Web sitesi veya bağlantı",
+      "placeholder": "example.com/menu",
+      "hint": "Yazmazsanız https:// eklenir."
+    },
+    "utm": {
+      "title": "Taramaları kendi analizlerinizde izleyin",
+      "help": "Bağlantıya etiketler eklenir; böylece her tarama kendi analizlerinizde (Google Analytics, Matomo, Plausible…) bir ziyaret olarak görünür. Kod statik kalır ve hiçbir şey QRevermore üzerinden geçmez.",
+      "presetsLabel": "Kod nerede olacak?",
+      "presets": {
+        "poster": "Afiş",
+        "flyer": "El ilanı",
+        "businessCard": "Kartvizit",
+        "packaging": "Ambalaj",
+        "tableTent": "Masa kartı",
+        "event": "Etkinlik"
+      },
+      "source": "Kaynak (utm_source)",
+      "sourceHint": "İnsanların kodu taradığı yer.",
+      "medium": "Araç (utm_medium)",
+      "mediumHint": "Boş bırakırsanız “qr”.",
+      "campaign": "Kampanya (utm_campaign)",
+      "campaignHint": "Raporlarınızda tanıyacağınız bir ad. Her yerde aynı şekilde yazın.",
+      "term": "Terim (utm_term), isteğe bağlı",
+      "content": "İçerik (utm_content), isteğe bağlı",
+      "result": "Koddaki bağlantı",
+      "copy": "Bağlantıyı kopyala",
+      "copied": "Bağlantı kopyalandı"
+    },
+    "text": {
+      "label": "Metniniz",
+      "placeholder": "Koda eklenecek metni yazın…"
+    },
+    "wifi": {
+      "ssid": "Ağ adı",
+      "password": "Şifre",
+      "security": "Güvenlik",
+      "securityWpa": "WPA, WPA2 veya WPA3 (çoğu ağ)",
+      "securityWep": "WEP (eski ağlar)",
+      "securityNone": "Yok (açık ağ)",
+      "hidden": "Gizli ağ",
+      "showPassword": "Şifreyi göster",
+      "hidePassword": "Şifreyi gizle",
+      "privacy": "Wi-Fi şifreniz cihazınızdan asla çıkmaz."
+    },
+    "vcard": {
+      "firstName": "Ad",
+      "lastName": "Soyad",
+      "organization": "Şirket",
+      "title": "Unvan",
+      "mobile": "Cep telefonu",
+      "workPhone": "İş telefonu",
+      "email": "E-posta",
+      "website": "Web sitesi",
+      "address": "Adres",
+      "street": "Sokak",
+      "postalCode": "Posta kodu",
+      "city": "Şehir",
+      "country": "Ülke",
+      "note": "Not"
+    },
+    "errors": {
+      "EMPTY_CONTENT": "Kodunuzu oluşturmak için formu doldurun.",
+      "INVALID_URL": "Geçerli bir bağlantı girin, örneğin example.com.",
+      "MISSING_SSID": "Ağ adını girin.",
+      "MISSING_PASSWORD": "Şifreyi girin veya açık ağ seçin.",
+      "MISSING_NAME": "Bir ad veya şirket girin.",
+      "CONTENT_TOO_LONG": "Tek bir QR kod için içerik çok uzun. Kısaltın veya bir sayfaya bağlantı verin.",
+      "INVALID_COLOR": "Bu renk geçerli değil.",
+      "INVALID_LOGO": "Bu logo kullanılamıyor. Başka bir görsel deneyin.",
+      "INVALID_EMAIL": "Geçerli bir e-posta adresi girin, örneğin merhaba@example.com.",
+      "INVALID_PHONE": "Geçerli bir telefon numarası girin (WhatsApp için +90 gibi ülke kodu gerekir).",
+      "INVALID_COORDINATES": "Enlem -90 ile 90, boylam -180 ile 180 arasındadır.",
+      "MISSING_TITLE": "Etkinliğe bir ad verin.",
+      "INVALID_DATE": "Tarihleri kontrol edin: etkinlik başladıktan sonra bitmelidir.",
+      "MISSING_PAYEE": "Alıcının adını girin.",
+      "INVALID_IBAN": "Bu IBAN geçerli değil. Banka bilgilerinizle karşılaştırın.",
+      "INVALID_BIC": "BIC, 8 veya 11 harf ve rakamdan oluşur, örneğin BNPAFRPP.",
+      "INVALID_AMOUNT": "Bir tutar girin, örneğin 25.00.",
+      "INVALID_PLACE_ID": "Bir Place ID (ChIJ… ile başlar) veya Google İşletme Profilinizdeki yorum bağlantısını yapıştırın.",
+      "INVALID_HANDLE": "Boşluksuz bir kullanıcı adı veya bu ağdaki profilin bağlantısını girin.",
+      "NOT_SWISS_IBAN": "QR faturada yalnızca İsviçre (CH) ve Lihtenştayn (LI) IBAN’ları geçerlidir.",
+      "QR_IBAN_CHF_ONLY": "QR-IBAN yalnızca İsviçre frangı kabul eder. CHF seçin veya normal IBAN’ınızı kullanın.",
+      "INVALID_QR_REFERENCE": "QR-IBAN ile, bankanızdan veya fatura yazılımınızdan aldığınız 27 haneli QR referansını girin. Son hanesi kontrol edilir.",
+      "INVALID_RF_REFERENCE": "RF ile başlayan bir alacaklı referansı girin veya boş bırakın. QR referansları yalnızca QR-IBAN ile çalışır.",
+      "INCOMPLETE_ADDRESS": "Ad, posta kodu ve şehir zorunludur.",
+      "INVALID_COUNTRY": "Ülkeyi iki harfle girin, örneğin CH, LI veya TR.",
+      "LATIN_ONLY": "Burada yalnızca Latin harfleri geçerlidir, emoji kullanılamaz.",
+      "INVALID_PIX_KEY": "Bu Pix anahtarı geçerli değil. Her karakteri kontrol edin veya başka bir anahtar türü seçin.",
+      "MISSING_CITY": "Alıcının şehrini girin.",
+      "INVALID_TXID": "Boşluk ve aksan kullanmadan en fazla 25 harf ve rakam girin.",
+      "INVALID_UPI_ID": "Bir UPI kimliği girin, örneğin ad@banka.",
+      "INVALID_GTIN": "Bu GTIN geçerli değil. 8, 12, 13 veya 14 hanelidir ve son hanesi kontrol hanesidir.",
+      "INVALID_GS1_VALUE": "Boşluk ve aksan kullanmadan en fazla 20 harf, rakam veya basit işaret girin.",
+      "INVALID_EXPIRY": "Gerçek bir tarih girin, örneğin 2027-03-31."
+    },
+    "preview": {
+      "blank": "Bu bir örnektir. Kendi kodunuzu oluşturmak için formu doldurun.",
+      "static": "Statik kod: çevrimdışıyken bile sonsuza kadar çalışır.",
+      "size": "{size} × {size} modül",
+      "label": {
+        "url": "{value} için QR kod",
+        "text": "Metin içeren QR kod: {value}",
+        "wifi": "{value} Wi-Fi ağı için QR kod",
+        "vcard": "{value} kişi kartı için QR kod",
+        "email": "{value} adresine yazmak için QR kod",
+        "sms": "{value} numarasına SMS göndermek için QR kod",
+        "phone": "{value} numarasını aramak için QR kod",
+        "whatsapp": "WhatsApp’ta {value} ile yazışmak için QR kod",
+        "location": "{value} konumu için QR kod",
+        "event": "{value} etkinliği için QR kod",
+        "social": "{value} profili için QR kod",
+        "review": "İşletmenizi {value} üzerinde değerlendirmek için QR kod",
+        "sepa": "{value} alıcısına SEPA havalesi için QR kod",
+        "swiss-qr-bill": "{value} alıcısına ödeme için İsviçre QR faturası",
+        "pix": "{value} alıcısına Pix ile ödeme için QR kod",
+        "upi": "{value} alıcısına UPI ile ödeme için QR kod",
+        "gs1-digital-link": "{value} ürünü için QR kod"
+      },
+      "example": "Örnek",
+      "exampleAlt": "Örnek QR kod"
+    },
+    "download": {
+      "png": "PNG indir",
+      "svg": "SVG indir",
+      "pdf": "PDF indir (vektör, baskı için)",
+      "eps": "EPS indir (vektör, baskı için)",
+      "more": "Diğer biçimler",
+      "done": "İndirildi",
+      "error": "İndirme başarısız oldu. Lütfen tekrar deneyin.",
+      "local": "Cihazınızda oluşturulur: hiçbir şey yüklenmez.",
+      "jpeg": "JPEG indir",
+      "webp": "WebP indir",
+      "unsupported": "Bu tarayıcı WebP dosyası oluşturamıyor. PNG veya JPEG seçin.",
+      "unread": "Kaydedildi, ancak görseldeki kod geri okunamadı. Daha büyük bir boyut seçin.",
+      "jpegWhite": "JPEG saydamlığı desteklemez: arka plan beyaz olur."
+    },
+    "imageSize": {
+      "label": "Görsel boyutu (PNG, JPEG, WebP)",
+      "value": "{size} px",
+      "custom": "Özel…",
+      "width": "Piksel olarak genişlik",
+      "range": "{min} ile {max} px arası."
+    },
+    "customize": {
+      "title": "Özelleştir",
+      "presets": {
+        "title": "Stil",
+        "custom": "Özel",
+        "soft": "Yumuşak",
+        "classic": "Klasik",
+        "emerald": "Zümrüt",
+        "ocean": "Okyanus",
+        "plum": "Mürdüm",
+        "sunset": "Gün batımı",
+        "ink": "Mürekkep",
+        "dots": "Noktalar"
+      },
+      "colors": {
+        "title": "Renkler",
+        "foreground": "Noktalar",
+        "background": "Arka plan",
+        "eyes": "Köşe çerçeveleri",
+        "hex": "{name} için hex kodu",
+        "transparent": "Saydam arka plan",
+        "eyeCenters": "Köşe merkezleri",
+        "gradient": "Noktalarda renk geçişi",
+        "gradientEnd": "Geçişin bitişi",
+        "gradientType": "Geçiş türü",
+        "gradientTypes": {
+          "linear": "Doğrusal",
+          "radial": "Dairesel"
+        },
+        "gradientAngle": "Yön",
+        "gradientAngles": {
+          "a0": "Yatay",
+          "a45": "Çapraz",
+          "a90": "Dikey",
+          "a135": "Ters çapraz"
+        }
+      },
+      "contrast": {
+        "good": "Kontrast {ratio}:1, iyi taranır.",
+        "fair": "Kontrast {ratio}:1, taranması zor olabilir.",
+        "poor": "Kontrast {ratio}:1, çok düşük: taranmayabilir.",
+        "inverted": "Koyu arka planda açık noktalar: bazı eski okuyucular bunu tarayamaz."
+      },
+      "logo": {
+        "title": "Logo",
+        "add": "Logonuzu ekleyin",
+        "drop": "veya buraya bir görsel bırakın",
+        "formats": "PNG, JPEG, WebP, GIF veya SVG. Cihazınızda kalır.",
+        "icons": "Ya da bir simge seçin",
+        "size": "Logo boyutu",
+        "plate": "Logonun arkasında beyaz zemin",
+        "remove": "Logoyu kaldır",
+        "current": "Logo: {name}",
+        "errors": {
+          "type": "Bu dosya kullanılabilir bir görsel değil. PNG, JPEG, WebP, GIF veya SVG deneyin.",
+          "tooBig": "Bu görsel çok büyük (en fazla 20 MB).",
+          "unreadable": "Bu görsel okunamadı."
+        },
+        "icon": {
+          "wifi": "Wi-Fi",
+          "menu": "Menü",
+          "phone": "Telefon",
+          "mail": "E-posta",
+          "location": "Konum",
+          "camera": "Fotoğraf",
+          "shop": "Mağaza",
+          "heart": "Kalp"
+        }
+      },
+      "shape": {
+        "title": "Şekil",
+        "dots": "Noktalar",
+        "eyes": "Köşe çerçeveleri",
+        "eyeCenters": "Köşe merkezleri",
+        "dotStyle": {
+          "square": "Kare",
+          "rounded": "Yuvarlatılmış",
+          "dots": "Noktalar",
+          "classy": "Şık",
+          "diamond": "Baklava",
+          "vertical": "Dikey çubuklar",
+          "horizontal": "Yatay çubuklar"
+        },
+        "eyeStyle": {
+          "square": "Kare",
+          "rounded": "Yuvarlatılmış",
+          "circle": "Daire",
+          "leaf": "Yaprak"
+        }
+      },
+      "advanced": {
+        "title": "Gelişmiş",
+        "errorCorrection": "Hata düzeltme",
+        "ecAuto": "Otomatik ({level})",
+        "ecL": "L · %7 (en küçük kod)",
+        "ecM": "M · %15",
+        "ecQ": "Q · %25",
+        "ecH": "H · %30 (logoyla en iyisi)",
+        "ecHint": "Daha fazla düzeltme, kodun hasara veya logoya dayanmasını sağlar ama nokta sayısını artırır.",
+        "quietZone": "Kenar boşluğu",
+        "quietZoneValue": "{count} modül"
+      },
+      "frame": {
+        "title": "Çerçeve",
+        "enable": "Çağrı metinli bir çerçeve ekle",
+        "shape": "Şekil",
+        "card": "Dikdörtgen",
+        "round": "Yuvarlak",
+        "suggestions": "Çağrı metni",
+        "custom": "Kendi metniniz",
+        "text": "Çerçeve metni",
+        "color": "Çerçeve rengi",
+        "cta": {
+          "scanMe": "Beni tara",
+          "menu": "Menü için tarayın",
+          "wifi": "Wi-Fi için tarayın",
+          "contact": "Kişiyi kaydetmek için tarayın",
+          "event": "Etkinlik için tarayın",
+          "call": "Bizi aramak için tarayın",
+          "follow": "Takip etmek için tarayın",
+          "review": "Yorum yapmak için tarayın",
+          "pay": "Ödemek için tarayın",
+          "shop": "Alışveriş için tarayın",
+          "listing": "İlan için tarayın",
+          "book": "Randevu için tarayın"
+        }
+      },
+      "templates": {
+        "title": "Şablonlar",
+        "hint": "Tek tıkla işinize uygun bir görünüm ve çağrı metni.",
+        "restaurant": "Restoran",
+        "cafe": "Kafe",
+        "hotel": "Otel",
+        "shop": "Mağaza",
+        "event": "Etkinlik",
+        "realEstate": "Emlak",
+        "salon": "Kuaför",
+        "reviews": "Yorumlar"
+      },
+      "saved": {
+        "title": "Stillerim",
+        "name": "Stil {number}",
+        "remove": "{name} stilini kaldır",
+        "save": "Bu stili kaydet",
+        "failed": "Tarayıcınız stili kaydetmeye izin vermedi (gizli mod veya dolu depolama).",
+        "hint": "Yalnızca bu cihazda saklanır, en fazla {max} stil."
+      },
+      "caption": {
+        "title": "Kodun altındaki metin",
+        "enable": "Kodun altında bir satır metin göster",
+        "text": "Metin",
+        "hint": "Boş bırakılırsa, kodu tarayamayanlar için kodun ne açtığını gösterir."
+      },
+      "fixed": "Bu kodun görünümünü standart belirler: beyaz üzerine siyah, 46 mm genişlik, ortada İsviçre haçı. Bankalar kabul etmediği için logo, renk ve çerçeve kapalıdır."
+    },
+    "scan": {
+      "ok": "Kontrol edildi: taranıyor.",
+      "issue": {
+        "unreadable": "Telefonlar bu tasarımı okuyamayabilir.",
+        "lowContrast": "Düşük kontrast: bazı telefonlar okumakta zorlanabilir.",
+        "inverted": "Koyu arka planda açık noktalar: bazı eski okuyucular bunu tarayamaz."
+      },
+      "fix": {
+        "swapColors": "Renkleri değiş tokuş et",
+        "darkerDots": "Daha koyu renkler kullan",
+        "logoPlate": "Logonun arkasına zemin ekle",
+        "smallerLogo": "Logoyu küçült",
+        "widerMargin": "Daha geniş kenar boşluğu kullan",
+        "roundedDots": "Yuvarlatılmış noktalar kullan",
+        "all": "Tek tıkla düzelt"
+      },
+      "noFix": "Daha koyu noktalar, daha açık bir arka plan veya daha küçük bir logo deneyin."
+    },
+    "email": {
+      "to": "E-posta adresi",
+      "subject": "Konu",
+      "body": "Mesaj"
+    },
+    "phone": {
+      "number": "Telefon numarası"
+    },
+    "sms": {
+      "message": "Mesaj"
+    },
+    "whatsapp": {
+      "hint": "Ülke koduyla birlikte, örneğin +90 532 123 45 67."
+    },
+    "location": {
+      "query": "Adres, yer veya koordinatlar",
+      "hint": "“Enlem, boylam” biçiminde koordinatlar veya bir harita uygulamasının anladığı herhangi bir adres.",
+      "format": "Açılacağı yer",
+      "formatMaps": "Harita uygulaması (iPhone ve Android)",
+      "formatGeo": "geo: bağlantısı (Android)"
+    },
+    "event": {
+      "title": "Etkinlik adı",
+      "allDay": "Tüm gün",
+      "start": "Başlangıç",
+      "end": "Bitiş",
+      "endHint": "Bir saat (veya bir gün) için boş bırakın.",
+      "location": "Yer",
+      "description": "Ayrıntılar"
+    },
+    "social": {
+      "network": "Ağ",
+      "networks": {
+        "instagram": "Instagram",
+        "facebook": "Facebook",
+        "tiktok": "TikTok",
+        "youtube": "YouTube",
+        "linkedin": "LinkedIn",
+        "x": "X (Twitter)",
+        "telegram": "Telegram"
+      },
+      "handle": "Kullanıcı adı veya profil bağlantısı",
+      "hint": "@ ile veya @ olmadan. Sayfa, kanal veya grup bağlantısı da olur."
+    },
+    "review": {
+      "placeId": "Place ID veya yorum bağlantısı",
+      "hint": "İşletmenizin Place ID’si veya Google İşletme Profilinizdeki “Yorum iste” bağlantısı.",
+      "finder": "Place ID’nizi Google’da bulun"
+    },
+    "sepa": {
+      "name": "Alıcı",
+      "iban": "IBAN",
+      "bic": "BIC (isteğe bağlı)",
+      "bicHint": "Yalnızca AEA dışındaki bazı bankalar için gerekir.",
+      "amount": "Euro cinsinden tutar (isteğe bağlı)",
+      "amountHint": "Tutarı ödeyenin yazması için boş bırakın.",
+      "reference": "Referans veya açıklama (isteğe bağlı)",
+      "referenceHint": "RF alacaklı referansı veya ödeyenin ekstresi için en fazla 140 karakter."
+    },
+    "swissBill": {
+      "iban": "IBAN veya QR-IBAN",
+      "ibanHint": "Parayı alan hesap: CH veya LI.",
+      "creditor": "Ödeme kime yapılacak",
+      "name": "Ad veya şirket",
+      "building": "Numara",
+      "countryHint": "İki harf: CH, LI, TR…",
+      "currency": "Para birimi",
+      "amount": "Tutar (isteğe bağlı)",
+      "amountHint": "Tutarı ödeyenin yazması için boş bırakın.",
+      "qrRef": "QR referansı",
+      "qrRefHint": "27 hane, QR-IBAN ile zorunludur.",
+      "rfRef": "Alacaklı referansı (isteğe bağlı)",
+      "rfRefHint": "RF ile başlar. Kullanmıyorsanız boş bırakın.",
+      "message": "Ek bilgi (isteğe bağlı)",
+      "messageHint": "Ödeyen için en fazla 140 karakter, örneğin fatura numarası.",
+      "debtor": "Kim ödüyor (isteğe bağlı)",
+      "debtorHint": "Boş bırakırsanız faturada elle doldurulacak bir kutu olur.",
+      "part": {
+        "open": "Makbuzlu ödeme bölümü (PDF)",
+        "title": "Makbuzlu ödeme bölümü",
+        "about": "İsviçre faturasının alt kısmı, 210 × 105 mm: solda makbuz, sağda 46 mm’lik kodla ödeme bölümü.",
+        "lang": "Faturanın dili",
+        "page": "Sayfa",
+        "a4": "A4 sayfa, ödeme bölümü altta",
+        "part": "Yalnızca ödeme bölümü, faturaya eklemek için",
+        "tip": "Beyaz kâğıda %100 ölçekte yazdırın; postane gişesinde ödenecekse kâğıt perforeli olmalıdır.",
+        "prev": "Ödeme bölümünün önizlemesi"
+      }
+    },
+    "pix": {
+      "keyType": "Pix anahtarı türü",
+      "keyTypes": {
+        "phone": "Cep telefonu",
+        "email": "E-posta",
+        "document": "CPF veya CNPJ",
+        "random": "Rastgele anahtar"
+      },
+      "key": "Pix anahtarı",
+      "keyHint": "Kodu tarayan herkes bu anahtarı okuyabilir.",
+      "name": "Alıcının adı",
+      "nameHint": "En fazla 25 karakter. Ödeyenin bankası, anahtara kayıtlı adı gösterir.",
+      "city": "Şehir",
+      "amount": "Real cinsinden tutar (isteğe bağlı)",
+      "amountHint": "Tutarı ödeyenin yazması için boş bırakın.",
+      "description": "Açıklama (isteğe bağlı)",
+      "descriptionHint": "Bu anahtarla en fazla {count} karakter. Aksanlar kaldırılır.",
+      "txid": "İşlem kimliği (isteğe bağlı)",
+      "txidHint": "Ödemeyi ekstrenizde bulmak için harf ve rakamlar."
+    },
+    "upi": {
+      "id": "UPI kimliği",
+      "idHint": "ad@banka biçimindedir. UPI uygulamanızın profilinde bulabilirsiniz.",
+      "name": "Alıcının adı",
+      "amount": "Rupi cinsinden tutar (isteğe bağlı)",
+      "amountHint": "Tutarı ödeyenin yazması için boş bırakın.",
+      "note": "Not (isteğe bağlı)"
+    },
+    "gs1": {
+      "gtin": "GTIN (barkodun altındaki numara)",
+      "gtinHint": "8, 12, 13 veya 14 hane. GS1 üyeliğiyle verilir: sizin için bir numara uyduramayız.",
+      "getGtin": "GS1’den GTIN alın",
+      "lot": "Parti veya lot (isteğe bağlı)",
+      "serial": "Seri numarası (isteğe bağlı)",
+      "expiry": "Son kullanma tarihi (isteğe bağlı)",
+      "domain": "Alan adınız (isteğe bağlı)",
+      "domainHint": "GS1’in kendi adresi olan id.gs1.org’u kullanmak için boş bırakın."
+    },
+    "share": {
+      "share": "Paylaş",
+      "shared": "Paylaşıldı",
+      "copy": "Görseli kopyala",
+      "copied": "Görsel kopyalandı",
+      "link": "Bu tasarımın bağlantısını kopyala",
+      "linkCopied": "Bağlantı kopyalandı",
+      "linkNote": "Bağlantı içeriği ve stili korur; logoyu ve Wi-Fi şifresini içermez.",
+      "error": "Bu burada çalışmadı. Bunun yerine görseli indirin."
+    },
+    "nfc": {
+      "write": "NFC etiketine yaz",
+      "again": "Başka bir etikete yaz",
+      "replace": "Etiketin içeriğini değiştir",
+      "cancel": "İptal",
+      "waiting": "Etiketi telefonunuzun arkasına tutun ve kıpırdatmayın.",
+      "written": "Yazıldı. Bu etiketi hâlâ herkes değiştirebilir: kilitlemek için bir NFC uygulaması kullanın.",
+      "errors": {
+        "taken": "Bu etikette zaten içerik var, bu yüzden hiçbir şey değiştirilmedi.",
+        "denied": "NFC erişimi reddedildi. Tarayıcınızda bu site için izin verin ve tekrar deneyin.",
+        "off": "NFC kapalı veya kullanılamıyor. Telefonunuzun ayarlarından açın.",
+        "lost": "Etikete yazılamadı. Kıpırdatmadan tutun veya daha fazla belleği olan bir etiket deneyin.",
+        "failed": "Etikete yazılamadı. Tekrar deneyin veya başka bir etiket kullanın."
+      }
+    },
+    "history": {
+      "title": "Son kodlarınız",
+      "hint": "Son 10 indirmeniz, yalnızca bu cihazda saklanır.",
+      "restore": "Yeniden aç: {label}",
+      "clear": "Geçmişi temizle"
+    },
+    "print": {
+      "open": "Baskı seti",
+      "title": "Baskı seti",
+      "close": "Kapat",
+      "kit": "Düzen",
+      "headline": "Büyük metin",
+      "subline": "Küçük metin (isteğe bağlı)",
+      "defaultHeadline": "Beni tara",
+      "showPassword": "Şifreyi yazdır",
+      "sheetSize": "Her kodun boyutu",
+      "sheetSizeValue": "{cm, number} cm genişlik",
+      "guideTitle": "Baskı boyutu",
+      "guide": "Kod {cm, number} cm genişliğinde basılır: yaklaşık {meters, number} m uzaktan taranır. Bu boyutta bir PNG, 300 DPI’da {pixels, number} px gerektirir.",
+      "tooSmall": "Her nokta yalnızca {mm, number} mm: baskıda bulanık çıkabilir. Daha büyük bir boyut veya daha az içerik seçin.",
+      "download": "PDF indir",
+      "error": "PDF oluşturulamadı. Lütfen tekrar deneyin.",
+      "local": "Cihazınızda oluşturulan vektör PDF: %100 ölçekte (gerçek boyut) yazdırın.",
+      "preview": "Önizleme: {kit}",
+      "wifiTitle": "Wi-Fi",
+      "wifiSubtitle": "Bağlanmak için tarayın",
+      "network": "Ağ",
+      "password": "Şifre",
+      "kits": {
+        "wifi-card": "Wi-Fi kartı",
+        "table-tent": "Masa kartı",
+        "business-card": "Kartvizit",
+        "sheet": "A4 sayfa",
+        "stickers": "Çıkartma sayfası"
+      },
+      "about": {
+        "wifi-card": "Buzdolabı veya resepsiyon için A6 kart; kodun altında ağ adı ve şifre yer alır.",
+        "table-tent": "Yatay bir A4 sayfa: ortadan katlayın, masada durur ve iki taraftan da okunur.",
+        "business-card": "Kodun yanında adınız ve bilgilerinizle 85 × 55 mm’lik, matbaaya hazır bir kart.",
+        "sheet": "Aynı kodla dolu bir A4 sayfa; kesmek için kesik çizgiler içerir.",
+        "stickers": "Aynı çıkartma bir sayfada tekrarlanır, her birinin kesim çizgisi vardır. Yuvarlak olanda kod bir daire içindedir, çağrı metniniz halkada yer alır."
+      },
+      "stickers": {
+        "shape": "Çıkartma şekli",
+        "round": "Yuvarlak",
+        "square": "Kare",
+        "size": "Çıkartma boyutu",
+        "paper": "Kâğıt",
+        "papers": {
+          "a4": "A4",
+          "letter": "US Letter"
+        },
+        "bleed": "Taşma payı: renk kesim çizgisini 2 mm aşar"
+      }
+    },
+    "health": {
+      "run": "Dayanıklılığı test et",
+      "tracking": "Bağlantınızda izleme parametreleri var: onlar olmadan {count, plural, one {# karakter} other {# karakter}} daha kısa olur; kod sadeleşir ve daha kolay taranır.",
+      "removeTracking": "İzleme parametrelerini kaldır",
+      "verdict": {
+        "strong": "Dayanıklı: her denemede geri okundu.",
+        "good": "İyi: 4 denemenin 3’ünde geri okundu.",
+        "fragile": "Hassas: birkaç denemede başarısız oldu."
+      },
+      "trials": {
+        "small": "Uzaktan",
+        "blur": "Bulanık",
+        "dim": "Loş ışık",
+        "damage": "Hasarlı"
+      },
+      "passed": "başarılı",
+      "failed": "başarısız",
+      "advice": "Daha dayanıklı olması için: hata düzeltmeyi artırın, daha koyu noktalar, daha küçük bir logo, daha geniş bir kenar boşluğu veya daha kısa bir bağlantı kullanın."
+    },
+    "art": {
+      "open": "Sanat modu",
+      "intro": "Görseliniz kodun içinden görünür. Ortasında net bir konu olan bir görsel seçin.",
+      "add": "Görsel seç",
+      "change": "Görseli değiştir",
+      "drop": "veya buraya bırakın",
+      "formats": "PNG, JPEG, WebP, GIF veya SVG. Cihazınızda kalır.",
+      "strength": "Kontrast gücü",
+      "picture": "Önce görsel",
+      "code": "Önce kod",
+      "checking": "Taranıp taranmadığı kontrol ediliyor…",
+      "ok": "Kontrol edildi: uzaktan, bulanık, loş ışıkta veya hasarlıyken bile taranıyor.",
+      "blocked": "Bu görsel kodun okunmasını zorlaştırıyor, bu yüzden indirme kapalı. Başarısız denemeler: {trials}.",
+      "normal": "normal okuma",
+      "fix": "Daha fazla kontrast",
+      "noFix": "Bu görselle hiçbir kontrast ayarı kodu güvenilir yapmıyor. Başka bir görsel veya daha kısa bir bağlantı deneyin.",
+      "preview": "Kodun görselinizle önizlemesi",
+      "empty": "Kodunuz burada görünecek."
+    }
+  },
+  "cloud": {
+    "soon": "Dinamik kodlar (baskıdan sonra bağlantıyı değiştirme) ve tarama istatistikleri yakında geliyor. Burada oluşturulan kodlar statiktir ve sonsuza kadar çalışır."
+  },
+  "notFound": {
+    "title": "Sayfa bulunamadı",
+    "text": "Bu sayfa yok veya taşınmış.",
+    "back": "Ana sayfaya dön"
+  },
+  "legal": {
+    "pending": "tamamlanacak",
+    "processor": "Sağlayıcı",
+    "role": "Görev",
+    "country": "Ülke",
+    "roles": {
+      "webHost": "Web sitesi barındırma",
+      "apiHost": "Uygulama sunucusu barındırma",
+      "cdn": "Ağ, güvenlik ve dağıtım (CDN)",
+      "analytics": "Ziyaretçi ölçümü (çerezler, onayınızla)",
+      "errors": "Hata raporları",
+      "visits": "Çerezsiz ziyaret sayımı"
+    },
+    "notice": {
+      "title": "Yasal bildirim",
+      "description": "Fransız yasalarının gerektirdiği şekilde {name} yayıncısı, barındırıcısı ve iletişim bilgileri.",
+      "intro": "Bu bildirimi Fransız yasaları zorunlu kılar. Uyduğu yasanın dili olan Fransızca yazılmıştır."
+    }
+  },
+  "contact": {
+    "title": "Bize ulaşın",
+    "description": "Sorular, fikirler veya taranmayan bir QR kod mu var? Bize e-postayla veya GitHub’dan yazın: her mesajı okuyoruz.",
+    "h1": "Bize ulaşın",
+    "intro": "Bir soru, bir fikir veya taranmayan bir QR kod mu var? Burada form yok: size uygun olanı seçip e-postayla veya GitHub’dan yazın. Her mesajı okuyoruz.",
+    "topicsTitle": "Nasıl yardımcı olabiliriz?",
+    "topics": {
+      "scan": {
+        "title": "Taranmayan bir kod",
+        "text": "Hangi telefonu ve uygulamayı kullandığınızı, baskı boyutunu yazın ve mümkünse kodun bir fotoğrafını ekleyin.",
+        "button": "Tarama sorunu için e-posta yaz",
+        "subject": "Taranmayan bir QR kod"
+      },
+      "bug": {
+        "title": "Sitede bir hata",
+        "text": "Bozuk veya yanlış bir şey mi var? GitHub’da herkese açık olarak bildirin; düzeltmeyi oradan takip edebilirsiniz.",
+        "button": "Hata bildir"
+      },
+      "idea": {
+        "title": "Bir fikir veya özellik",
+        "text": "Eksik bulduğunuz bir içerik türü, şablon veya biçim mi var? GitHub’da önerin: başkaları oy verebilir.",
+        "button": "Özellik öner"
+      },
+      "security": {
+        "title": "Bir güvenlik sorunu",
+        "text": "Bir güvenlik açığı mı buldunuz? Herkese açık bir kayıt yerine GitHub güvenlik bildirimleriyle özel olarak iletin.",
+        "button": "Özel olarak bildir"
+      },
+      "other": {
+        "title": "Başka bir konu",
+        "text": "Basın, iş birliği, düzeltilecek bir çeviri veya sadece bir teşekkür: {email} adresine yazın.",
+        "button": "E-posta yaz"
+      }
+    },
+    "beforeTitle": "Yazmadan önce",
+    "before": {
+      "reader": "Bir kodun ne içerdiğini veya çalışmayı durdurup durdurmayacağını görmek için onu <link>QR kod okuyucuda</link> açın.",
+      "print": "Uzaktan taranamayacak kadar küçük mü? <link>QR kodun hangi boyutta basılacağına</link> bakın.",
+      "expire": "Kodlarımızın süresi asla dolmaz: <link>statik kodların neden çalışmaya devam ettiğini</link> okuyun."
+    },
+    "privacy": "E-postanız yalnızca size yanıt vermek için kullanılır ve asla paylaşılmaz. Özelse QR kodlarınızın içeriğini göndermeyin: Wi-Fi şifrenize asla ihtiyacımız olmaz."
+  },
+  "consent": {
+    "message": "{name}, hangi sayfa ve özelliklerin işe yaradığını görmek için yalnızca kabul ederseniz Google Analytics çerezlerini kullanır. QR kodlarınız, bağlantılarınız ve Wi-Fi şifreleriniz asla gönderilmez.",
+    "accept": "Kabul et",
+    "refuse": "Reddet",
+    "more": "Gizlilik politikası",
+    "label": "Çerez onayı"
+  },
+  "reader": {
+    "tool": {
+      "drop": "QR kodun fotoğrafını veya ekran görüntüsünü buraya bırakın",
+      "choose": "Görsel seç",
+      "camera": "Kamerayı kullan",
+      "stopCamera": "Kamerayı durdur",
+      "cameraHint": "Kamerayı QR koda doğrultun.",
+      "cameraError": "Kamera kullanılamıyor. Tarayıcınızın ayarlarından izin verin veya bir fotoğraf seçin.",
+      "paste": "Ekran görüntüsü de yapıştırabilirsiniz (Ctrl+V veya ⌘V).",
+      "reading": "Kod okunuyor…",
+      "notFound": "Bu görselde QR kod bulunamadı. Koda daha yakın, daha net bir fotoğraf deneyin.",
+      "resultTitle": "Bu kodun içeriği: {kind}",
+      "copy": "İçeriği kopyala",
+      "copied": "Kopyalandı",
+      "open": "Bağlantıyı aç",
+      "finalUrl": "Son adres",
+      "finalUrlHint": "Nereye gittiğini görmek için bağlantıyı bir kez açın, ardından o adresi buraya yapıştırın.",
+      "makeStatic": "Statik kod oluştur",
+      "makeCopy": "Bu kodun statik kopyasını oluştur",
+      "privacy": "Görsel cihazınızda okunur: hiçbir şey yüklenmez.",
+      "kinds": {
+        "url": "bağlantı",
+        "wifi": "Wi-Fi ağı",
+        "contact": "kişi kartı",
+        "event": "etkinlik",
+        "email": "e-posta",
+        "phone": "telefon numarası",
+        "sms": "SMS",
+        "geo": "konum",
+        "payment": "SEPA ödemesi",
+        "text": "metin",
+        "swissBill": "İsviçre QR faturası",
+        "pix": "Pix ödemesi",
+        "upi": "UPI ödemesi"
+      },
+      "durability": {
+        "dynamic": {
+          "title": "Bu kod çalışmayı durdurabilir",
+          "text": "Dinamik QR kod hizmeti {service} ({host}) üzerinden geçiyor. Yalnızca sahibinin hesabı etkinken çalışır: deneme veya abonelik bitince ziyaretçiler hizmetin sayfasını görür."
+        },
+        "shortener": {
+          "title": "Bu kod bir bağlantı kısaltıcıya bağlı",
+          "text": "{service} ({host}) üzerinden geçiyor. Kısa bağlantının sahibi hedefi değiştirebilir ve bağlantı silinirse kod çalışmaz."
+        },
+        "link": {
+          "title": "Bu kodun süresi dolmaz",
+          "text": "Arada QR hizmeti olmadan doğrudan {host} adresine gider. O web sitesi var olduğu sürece çalışır."
+        },
+        "self-contained": {
+          "title": "Bu kod sonsuza kadar çalışır",
+          "text": "Her şey kodun içinde saklanır: bağlantı yok, hizmet yok, süresi dolabilecek hiçbir şey yok."
+        }
+      },
+      "safety": {
+        "danger": "Dikkat: bu bağlantı kimlik avına benziyor",
+        "caution": "Açmadan önce bu bağlantıyı kontrol edin",
+        "note": "Cihazınızda basit kurallarla kontrol edildi: hiçbir kontrol bir bağlantının güvenli olduğunu garanti edemez. Beklemediğiniz bir QR koddan açılan sayfaya asla şifre yazmayın.",
+        "signs": {
+          "scheme": "Web sayfası yerine bir komut dosyası çalıştırıyor veya dosya açıyor.",
+          "userinfo": "Adres, gerçek hedefini “@” işaretinden sonra gizliyor.",
+          "ip": "Site adı yerine sayısal bir adrese (IP) gidiyor.",
+          "punycode": "Adında başka alfabelerden harfler var; bunlar bilinen bir siteyi taklit edebilir.",
+          "brand": "{brand} adını geçiriyor ama {brand} şirketinin kendi sitesinde değil.",
+          "lookalike": "Adı {brand} ile yalnızca bir harf farklı: klasik bir taklit.",
+          "insecure": "Bağlantı şifreli değil (http).",
+          "tld": "Alan adı uzantısı sıklıkla geçici siteler için kullanılıyor.",
+          "subdomains": "İç içe çok sayıda alt alan adı var; bunlar gerçek siteyi gizleyebilir."
+        }
+      }
+    }
+  },
+  "batch": {
+    "tool": {
+      "label": "Toplu QR kod oluşturucu",
+      "list": "Bağlantılar veya CSV, her satıra bir kod",
+      "hint": "Her satıra bir tane olacak şekilde bağlantı veya metin ya da url, name ve caption sütunlu bir CSV yapıştırın. En fazla {max} satır. utm_source, utm_medium ve utm_campaign sütunları her bağlantıyı etiketler. gtin sütunu (lot, serial ve expiry ile) GS1 ürün kodları oluşturur.",
+      "file": "CSV dosyası aç",
+      "example": "Örnek yükle",
+      "fileTooBig": "Bu dosya çok büyük: bir bağlantı listesi 2 MB’tan çok daha küçüktür.",
+      "style": "Stil",
+      "presets": "Stillerimiz",
+      "format": "Biçim",
+      "caption": "Her kodun altındaki metin (caption sütunu veya bağlantı)",
+      "summary": "{count, plural, =0 {Henüz hazır kod yok.} one {# kod hazır.} other {# kod hazır.}}",
+      "skipped": "{count, plural, one {# satır dışarıda bırakıldı} other {# satır dışarıda bırakıldı}}: en fazla {max}.",
+      "rowError": "Satır {line}: {reason}",
+      "moreErrors": "…ve {count} tane daha.",
+      "previews": "İlk kodlar",
+      "download": "{count, plural, =0 {ZIP indir} one {ZIP indir (# kod)} other {ZIP indir (# kod)}}",
+      "progress": "Kodlar oluşturuluyor: {done} / {total}",
+      "local": "Cihazınızda oluşturulur: hiçbir şey yüklenmez."
+    }
+  },
+  "offline": {
+    "banner": "Çevrimdışısınız. Oluşturucu, okuyucu ve toplu araç bu cihazda çalışmaya devam eder."
+  }
+}

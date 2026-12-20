@@ -21,6 +21,9 @@ describe('alternatesFor', () => {
       es: '/es/formats',
       de: '/de/formats',
       pt: '/pt/formats',
+      it: '/it/formats',
+      nl: '/nl/formats',
+      tr: '/tr/formats',
       ar: '/ar/formats',
       'x-default': '/formats',
     });

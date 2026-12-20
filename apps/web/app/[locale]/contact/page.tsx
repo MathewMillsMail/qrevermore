@@ -6,7 +6,7 @@ import type { ComponentType } from 'react';
 import { JsonLd } from '@/components/JsonLd.tsx';
 import { Section } from '@/components/seo/Prose.tsx';
 import { READER_PATH } from '@/content/reader/index.ts';
-import type { Locale } from '@/i18n/config.ts';
+import { LOCALE_CODES, type Locale } from '@/i18n/config.ts';
 import { Link } from '@/i18n/navigation.ts';
 import { alternatesFor } from '@/lib/alternates.ts';
 import { BRAND } from '@/lib/brand.ts';
@@ -72,7 +72,7 @@ export default async function ContactPage({ params }: PageProps<'/[locale]/conta
               '@type': 'ContactPoint',
               contactType: 'customer support',
               email: BRAND.email,
-              availableLanguage: ['en', 'fr', 'es', 'de', 'pt', 'ar'],
+              availableLanguage: LOCALE_CODES,
             },
           },
         }}

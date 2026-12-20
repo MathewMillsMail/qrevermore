@@ -7,11 +7,14 @@ import de from './de.ts';
 import en from './en.ts';
 import es from './es.ts';
 import fr from './fr.ts';
+import it from './it.ts';
+import nl from './nl.ts';
 import pt from './pt.ts';
+import tr from './tr.ts';
 import type { Block, LegalContent, LegalDoc } from './types.ts';
 
 /** Legal pages per language. Server components only: none of it ships as JavaScript. */
-const CONTENT: Record<Locale, LegalContent> = { en, fr, es, de, pt, ar };
+const CONTENT: Record<Locale, LegalContent> = { en, fr, es, de, pt, it, nl, tr, ar };
 
 /** The legal texts as published: with server features off, the device-only versions. */
 export function legalContent(

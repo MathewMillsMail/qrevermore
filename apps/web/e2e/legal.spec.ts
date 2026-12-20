@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 import { CLOUD } from './flags.ts';
 
-const LOCALES = ['', '/fr', '/es', '/de', '/pt', '/ar'];
+const LOCALES = ['', '/fr', '/es', '/de', '/pt', '/it', '/nl', '/tr', '/ar'];
 
 test('the legal pages exist in every language', async ({ request }) => {
   for (const prefix of LOCALES) {

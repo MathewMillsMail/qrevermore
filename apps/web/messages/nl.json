@@ -1,0 +1,893 @@
+{
+  "metadata": {
+    "title": "Gratis QR-codegenerator, codes verlopen nooit",
+    "description": "Maak gratis QR-codes voor links, wifi, contacten en tekst. Statische codes die nooit verlopen: zonder account of watermerk, gemaakt op je apparaat."
+  },
+  "a11y": {
+    "skipToContent": "Naar de inhoud"
+  },
+  "header": {
+    "home": "Startpagina van {name}",
+    "nav": "Hoofdnavigatie",
+    "links": {
+      "generator": "Generator",
+      "batch": "Bulk",
+      "reader": "Lezer",
+      "guides": "Gidsen",
+      "faq": "FAQ"
+    },
+    "menu": "Menu",
+    "closeMenu": "Menu sluiten"
+  },
+  "install": {
+    "button": "App installeren",
+    "short": "Installeren",
+    "ios": "Op een iPhone of iPad: tik op Deel en daarna op ‘Zet op beginscherm’.",
+    "shortcuts": {
+      "wifi": "Wifi-code",
+      "link": "Linkcode",
+      "reader": "QR-code lezen",
+      "batch": "Codes in bulk"
+    },
+    "screenshots": {
+      "phone": "De generator op een telefoon",
+      "desktop": "De generator op een computer"
+    }
+  },
+  "language": {
+    "label": "Taal: {language}. Taal wijzigen",
+    "suggestion": {
+      "showing": "Weergegeven in het {language}",
+      "switchBack": "Terug naar {language}",
+      "dismiss": "Sluiten"
+    }
+  },
+  "theme": {
+    "toDark": "Overschakelen naar donker thema",
+    "toLight": "Overschakelen naar licht thema"
+  },
+  "footer": {
+    "privacy": "Privacy",
+    "terms": "Voorwaarden",
+    "legal": "Juridische kennisgeving",
+    "legalNav": "Juridisch",
+    "tagline": "{name} · Gratis QR-codes die voor altijd werken, gemaakt in je browser.",
+    "github": "Broncode",
+    "contact": "Contact",
+    "guides": "Gidsen",
+    "cookies": "Cookie-instellingen",
+    "reader": "QR-codelezer",
+    "batch": "Bulkgenerator",
+    "toolsTitle": "Hulpmiddelen",
+    "typesTitle": "Soorten QR-codes",
+    "generator": "QR-codegenerator"
+  },
+  "home": {
+    "hero": {
+      "title": "Gratis QR-codegenerator: codes die voor altijd werken",
+      "subtitle": "Maak een QR-code voor een link, een wifinetwerk, een contact of een tekst. Hij is klaar terwijl je typt.",
+      "free": "Gratis · Geen account · Geen watermerk · Je gegevens blijven op je apparaat"
+    },
+    "trust": {
+      "label": "Waarom je het kunt vertrouwen",
+      "free": "Gratis, zonder limiet",
+      "account": "Geen account",
+      "offline": "Werkt offline",
+      "source": "Open source"
+    },
+    "gallery": {
+      "title": "Begin met een ontwerp",
+      "intro": "Kies er een: het wordt in de generator geladen met de kleuren, vormen en oproep tot actie. Voeg daarna je eigen inhoud toe.",
+      "use": "Gebruik het ontwerp ‘{name}’"
+    },
+    "how": {
+      "title": "Hoe werkt het?",
+      "step1": "Kies wat de code opent: een link, een wifinetwerk, een contactkaart of tekst.",
+      "step2": "Vul het formulier in: het voorbeeld verandert mee terwijl je typt.",
+      "step3": "Download de code als PNG, JPEG, SVG, PDF of EPS en print of deel hem waar je wilt."
+    },
+    "faq": {
+      "title": "Veelgestelde vragen",
+      "q1": "Verlopen deze QR-codes?",
+      "a1": "Nee. Ze zijn statisch: wat je typt, staat in de code zelf en niet achter een doorverwijzing. Ze blijven altijd werken, ook als deze site verdwijnt.",
+      "q2": "Worden mijn gegevens ergens naartoe gestuurd?",
+      "a2": "Nee. De code wordt in je browser gemaakt. Je links, wifiwachtwoord en contactgegevens verlaten je apparaat nooit.",
+      "q3": "Is het echt gratis?",
+      "a3": "Ja: gratis, zonder account, watermerk, reclame of limiet, ook voor zakelijk gebruik.",
+      "q4": "Welk formaat: PNG, SVG, PDF of EPS?",
+      "a4": "PNG werkt overal, op schermen en voor het meeste drukwerk. SVG, PDF en EPS zijn vectorbestanden die op elk formaat scherp blijven, met je kleuren, verloop, logo en kader: ideaal voor drukkerijen en grote formaten. JPEG en WebP zijn er voor sites en apps die erom vragen."
+    },
+    "compare": {
+      "title": "Statische code of proefcode?",
+      "intro": "Veel ‘gratis’ generatoren geven je een code die via hun servers loopt en na een proefperiode kan stoppen. Dit is het verschil.",
+      "criterion": "Wat je vergelijkt",
+      "ours": "Statische code, hier gemaakt",
+      "trial": "Gebruikelijke proefcode",
+      "expiresLabel": "Verloopt de code?",
+      "expiresOurs": "Nooit: de inhoud staat in de code zelf",
+      "expiresTrial": "Vaak, als de proefperiode eindigt",
+      "accountLabel": "Is een account nodig?",
+      "accountOurs": "Nee",
+      "accountTrial": "Meestal",
+      "watermarkLabel": "Een watermerk?",
+      "watermarkOurs": "Geen",
+      "watermarkTrial": "Soms, tot je betaalt",
+      "dataLabel": "Waar gaan je gegevens heen?",
+      "dataOurs": "Nergens heen: ze blijven op je apparaat",
+      "dataTrial": "Naar de servers van de dienst"
+    },
+    "tools": {
+      "title": "Meer gratis hulpmiddelen",
+      "batch": "Veel codes tegelijk? De <link>bulkgenerator voor QR-codes</link> maakt van een CSV-bestand of een lijst een ZIP met maximaal 500 codes.",
+      "reader": "Twijfel je over een code die je vond? De <link>QR-codelezer</link> laat zien wat erin staat en of hij kan verlopen, en waarschuwt voor phishinglinks.",
+      "print": "Printkits zetten je code op een wifikaart, een tafelkaart, een visitekaartje of een A4-vel, op het juiste formaat.",
+      "offline": "Na een eerste bezoek werken de generator, de lezer en de bulkgenerator offline."
+    }
+  },
+  "generator": {
+    "label": "QR-codegenerator",
+    "typesLabel": "Wat moet de code openen?",
+    "moreTypes": "Meer soorten",
+    "typeGroups": {
+      "basics": "Basis",
+      "messages": "Berichten",
+      "places": "Plaatsen en evenementen",
+      "social": "Sociaal",
+      "payments": "Betalingen",
+      "products": "Producten"
+    },
+    "types": {
+      "url": "Link",
+      "text": "Tekst",
+      "wifi": "Wifi",
+      "vcard": "Contact",
+      "email": "E-mail",
+      "sms": "Sms",
+      "phone": "Telefoon",
+      "whatsapp": "WhatsApp",
+      "location": "Locatie",
+      "event": "Evenement",
+      "social": "Sociale media",
+      "review": "Google-review",
+      "sepa": "SEPA-betaling",
+      "swiss-qr-bill": "Zwitserse QR-factuur",
+      "pix": "Pix (Brazilië)",
+      "upi": "UPI (India)",
+      "gs1-digital-link": "Product (GS1)"
+    },
+    "url": {
+      "label": "Website of link",
+      "placeholder": "example.com/menu",
+      "hint": "https:// wordt toegevoegd als je het weglaat."
+    },
+    "utm": {
+      "title": "Volg scans in je eigen statistieken",
+      "help": "Er worden tags aan de link toegevoegd, zodat elke scan als bezoek verschijnt in je eigen statistieken (Google Analytics, Matomo, Plausible…). De code blijft statisch en er gaat niets via QRevermore.",
+      "presetsLabel": "Waar komt de code te staan?",
+      "presets": {
+        "poster": "Poster",
+        "flyer": "Flyer",
+        "businessCard": "Visitekaartje",
+        "packaging": "Verpakking",
+        "tableTent": "Tafelkaart",
+        "event": "Evenement"
+      },
+      "source": "Bron (utm_source)",
+      "sourceHint": "Waar mensen de code scannen.",
+      "medium": "Medium (utm_medium)",
+      "mediumHint": "‘qr’ als je het leeg laat.",
+      "campaign": "Campagne (utm_campaign)",
+      "campaignHint": "Een naam die je in je rapporten herkent. Schrijf hem overal hetzelfde.",
+      "term": "Term (utm_term), optioneel",
+      "content": "Inhoud (utm_content), optioneel",
+      "result": "Link in de code",
+      "copy": "Link kopiëren",
+      "copied": "Link gekopieerd"
+    },
+    "text": {
+      "label": "Je tekst",
+      "placeholder": "Typ de tekst voor in de code…"
+    },
+    "wifi": {
+      "ssid": "Netwerknaam",
+      "password": "Wachtwoord",
+      "security": "Beveiliging",
+      "securityWpa": "WPA, WPA2 of WPA3 (de meeste netwerken)",
+      "securityWep": "WEP (oudere netwerken)",
+      "securityNone": "Geen (open netwerk)",
+      "hidden": "Verborgen netwerk",
+      "showPassword": "Wachtwoord tonen",
+      "hidePassword": "Wachtwoord verbergen",
+      "privacy": "Je wifiwachtwoord verlaat je apparaat nooit."
+    },
+    "vcard": {
+      "firstName": "Voornaam",
+      "lastName": "Achternaam",
+      "organization": "Bedrijf",
+      "title": "Functie",
+      "mobile": "Mobiele telefoon",
+      "workPhone": "Telefoon werk",
+      "email": "E-mail",
+      "website": "Website",
+      "address": "Adres",
+      "street": "Straat en huisnummer",
+      "postalCode": "Postcode",
+      "city": "Plaats",
+      "country": "Land",
+      "note": "Notitie"
+    },
+    "errors": {
+      "EMPTY_CONTENT": "Vul het formulier in om je code te maken.",
+      "INVALID_URL": "Vul een geldige link in, zoals example.com.",
+      "MISSING_SSID": "Vul de netwerknaam in.",
+      "MISSING_PASSWORD": "Vul het wachtwoord in of kies een open netwerk.",
+      "MISSING_NAME": "Vul een naam of een bedrijf in.",
+      "CONTENT_TOO_LONG": "Te veel inhoud voor één QR-code. Maak het korter of link naar een pagina.",
+      "INVALID_COLOR": "Deze kleur is niet geldig.",
+      "INVALID_LOGO": "Dit logo kan niet worden gebruikt. Probeer een andere afbeelding.",
+      "INVALID_EMAIL": "Vul een geldig e-mailadres in, zoals hallo@example.com.",
+      "INVALID_PHONE": "Vul een geldig telefoonnummer in (WhatsApp heeft de landcode nodig, zoals +31).",
+      "INVALID_COORDINATES": "De breedtegraad loopt van -90 tot 90 en de lengtegraad van -180 tot 180.",
+      "MISSING_TITLE": "Geef het evenement een naam.",
+      "INVALID_DATE": "Controleer de datums: het evenement moet na het begin eindigen.",
+      "MISSING_PAYEE": "Vul de naam van de begunstigde in.",
+      "INVALID_IBAN": "Deze IBAN is niet geldig. Vergelijk hem met je bankgegevens.",
+      "INVALID_BIC": "Een BIC heeft 8 of 11 letters en cijfers, zoals BNPAFRPP.",
+      "INVALID_AMOUNT": "Vul een bedrag in, zoals 25.00.",
+      "INVALID_PLACE_ID": "Plak een Place ID (begint met ChIJ…) of de reviewlink van je Google-bedrijfsprofiel.",
+      "INVALID_HANDLE": "Vul een gebruikersnaam zonder spaties in, of een link naar het profiel op dit netwerk.",
+      "NOT_SWISS_IBAN": "Alleen IBAN’s uit Zwitserland (CH) en Liechtenstein (LI) werken op een QR-factuur.",
+      "QR_IBAN_CHF_ONLY": "Een QR-IBAN accepteert alleen Zwitserse franken. Kies CHF of gebruik je gewone IBAN.",
+      "INVALID_QR_REFERENCE": "Vul bij een QR-IBAN de QR-referentie van 27 cijfers in die je van je bank of facturatiesoftware krijgt. Het laatste cijfer wordt gecontroleerd.",
+      "INVALID_RF_REFERENCE": "Vul een crediteurreferentie in die met RF begint, of laat het veld leeg. QR-referenties werken alleen met een QR-IBAN.",
+      "INCOMPLETE_ADDRESS": "Naam, postcode en plaats zijn allemaal verplicht.",
+      "INVALID_COUNTRY": "Vul het land in met twee letters, zoals CH, LI of NL.",
+      "LATIN_ONLY": "Hier werken alleen Latijnse letters, zonder emoji.",
+      "INVALID_PIX_KEY": "Deze Pix-sleutel is niet geldig. Controleer elk teken of kies een ander soort sleutel.",
+      "MISSING_CITY": "Vul de plaats van de ontvanger in.",
+      "INVALID_TXID": "Gebruik maximaal 25 letters en cijfers, zonder spaties of accenten.",
+      "INVALID_UPI_ID": "Vul een UPI-ID in, zoals naam@bank.",
+      "INVALID_GTIN": "Deze GTIN is niet geldig. Hij heeft 8, 12, 13 of 14 cijfers en het laatste is een controlecijfer.",
+      "INVALID_GS1_VALUE": "Gebruik maximaal 20 letters, cijfers of eenvoudige tekens, zonder spaties of accenten.",
+      "INVALID_EXPIRY": "Vul een bestaande datum in, zoals 2027-03-31."
+    },
+    "preview": {
+      "blank": "Dit is een voorbeeld. Vul het formulier in om je eigen code te maken.",
+      "static": "Statische code: werkt voor altijd, ook offline.",
+      "size": "{size} × {size} modules",
+      "label": {
+        "url": "QR-code voor {value}",
+        "text": "QR-code met tekst: {value}",
+        "wifi": "QR-code voor het wifinetwerk {value}",
+        "vcard": "QR-code voor de contactkaart van {value}",
+        "email": "QR-code om {value} te mailen",
+        "sms": "QR-code om een sms te sturen naar {value}",
+        "phone": "QR-code om {value} te bellen",
+        "whatsapp": "QR-code om {value} te schrijven via WhatsApp",
+        "location": "QR-code voor de plek {value}",
+        "event": "QR-code voor het evenement {value}",
+        "social": "QR-code voor het profiel {value}",
+        "review": "QR-code om je zaak te beoordelen op {value}",
+        "sepa": "QR-code om {value} te betalen met een SEPA-overschrijving",
+        "swiss-qr-bill": "Zwitserse QR-factuur om {value} te betalen",
+        "pix": "QR-code om {value} te betalen met Pix",
+        "upi": "QR-code om {value} te betalen met UPI",
+        "gs1-digital-link": "QR-code voor product {value}"
+      },
+      "example": "Voorbeeld",
+      "exampleAlt": "Voorbeeld van een QR-code"
+    },
+    "download": {
+      "png": "PNG downloaden",
+      "svg": "SVG downloaden",
+      "pdf": "PDF downloaden (vector, voor drukwerk)",
+      "eps": "EPS downloaden (vector, voor drukwerk)",
+      "more": "Andere formaten",
+      "done": "Gedownload",
+      "error": "Het downloaden is mislukt. Probeer het opnieuw.",
+      "local": "Gemaakt op je apparaat: er wordt niets geüpload.",
+      "jpeg": "JPEG downloaden",
+      "webp": "WebP downloaden",
+      "unsupported": "Deze browser kan geen WebP-bestanden maken. Kies PNG of JPEG.",
+      "unread": "Opgeslagen, maar de code in de afbeelding kon niet worden teruggelezen. Kies een groter formaat.",
+      "jpegWhite": "JPEG kent geen transparantie: de achtergrond wordt wit."
+    },
+    "imageSize": {
+      "label": "Afmeting van de afbeelding (PNG, JPEG, WebP)",
+      "value": "{size} px",
+      "custom": "Aangepast…",
+      "width": "Breedte in pixels",
+      "range": "Van {min} tot {max} px."
+    },
+    "customize": {
+      "title": "Aanpassen",
+      "presets": {
+        "title": "Stijl",
+        "custom": "Aangepast",
+        "soft": "Zacht",
+        "classic": "Klassiek",
+        "emerald": "Smaragd",
+        "ocean": "Oceaan",
+        "plum": "Pruim",
+        "sunset": "Zonsondergang",
+        "ink": "Inkt",
+        "dots": "Stippen"
+      },
+      "colors": {
+        "title": "Kleuren",
+        "foreground": "Stippen",
+        "background": "Achtergrond",
+        "eyes": "Hoekkaders",
+        "hex": "Hexcode voor {name}",
+        "transparent": "Transparante achtergrond",
+        "eyeCenters": "Hoekmiddens",
+        "gradient": "Verloop op de stippen",
+        "gradientEnd": "Einde van het verloop",
+        "gradientType": "Soort verloop",
+        "gradientTypes": {
+          "linear": "Lineair",
+          "radial": "Radiaal"
+        },
+        "gradientAngle": "Richting",
+        "gradientAngles": {
+          "a0": "Horizontaal",
+          "a45": "Diagonaal",
+          "a90": "Verticaal",
+          "a135": "Omgekeerd diagonaal"
+        }
+      },
+      "contrast": {
+        "good": "Contrast {ratio}:1, scant goed.",
+        "fair": "Contrast {ratio}:1, kan lastig te scannen zijn.",
+        "poor": "Contrast {ratio}:1, te laag: de code scant misschien niet.",
+        "inverted": "Lichte stippen op een donkere achtergrond: sommige oudere lezers kunnen dit niet scannen."
+      },
+      "logo": {
+        "title": "Logo",
+        "add": "Je logo toevoegen",
+        "drop": "of sleep hier een afbeelding naartoe",
+        "formats": "PNG, JPEG, WebP, GIF of SVG. Het blijft op je apparaat.",
+        "icons": "Of kies een pictogram",
+        "size": "Grootte van het logo",
+        "plate": "Wit vlak achter het logo",
+        "remove": "Logo verwijderen",
+        "current": "Logo: {name}",
+        "errors": {
+          "type": "Dit bestand is geen bruikbare afbeelding. Probeer PNG, JPEG, WebP, GIF of SVG.",
+          "tooBig": "Deze afbeelding is te groot (maximaal 20 MB).",
+          "unreadable": "Deze afbeelding kon niet worden gelezen."
+        },
+        "icon": {
+          "wifi": "Wifi",
+          "menu": "Menu",
+          "phone": "Telefoon",
+          "mail": "E-mail",
+          "location": "Locatie",
+          "camera": "Foto",
+          "shop": "Winkel",
+          "heart": "Hart"
+        }
+      },
+      "shape": {
+        "title": "Vorm",
+        "dots": "Stippen",
+        "eyes": "Hoekkaders",
+        "eyeCenters": "Hoekmiddens",
+        "dotStyle": {
+          "square": "Vierkant",
+          "rounded": "Afgerond",
+          "dots": "Stippen",
+          "classy": "Sierlijk",
+          "diamond": "Ruiten",
+          "vertical": "Verticale balken",
+          "horizontal": "Horizontale balken"
+        },
+        "eyeStyle": {
+          "square": "Vierkant",
+          "rounded": "Afgerond",
+          "circle": "Cirkel",
+          "leaf": "Blad"
+        }
+      },
+      "advanced": {
+        "title": "Geavanceerd",
+        "errorCorrection": "Foutcorrectie",
+        "ecAuto": "Automatisch ({level})",
+        "ecL": "L · 7 % (kleinste code)",
+        "ecM": "M · 15 %",
+        "ecQ": "Q · 25 %",
+        "ecH": "H · 30 % (het best met een logo)",
+        "ecHint": "Met meer correctie overleeft de code schade of een logo, maar er komen stippen bij.",
+        "quietZone": "Marge",
+        "quietZoneValue": "{count} modules"
+      },
+      "frame": {
+        "title": "Kader",
+        "enable": "Een kader met een oproep tot actie toevoegen",
+        "shape": "Vorm",
+        "card": "Rechthoek",
+        "round": "Rond",
+        "suggestions": "Oproep tot actie",
+        "custom": "Je eigen tekst",
+        "text": "Tekst van het kader",
+        "color": "Kleur van het kader",
+        "cta": {
+          "scanMe": "Scan mij",
+          "menu": "Scan voor het menu",
+          "wifi": "Scan voor wifi",
+          "contact": "Scan en bewaar mijn contact",
+          "event": "Scan voor het evenement",
+          "call": "Scan om ons te bellen",
+          "follow": "Scan om ons te volgen",
+          "review": "Scan en schrijf een review",
+          "pay": "Scan om te betalen",
+          "shop": "Scan om te shoppen",
+          "listing": "Scan voor de woning",
+          "book": "Scan om te reserveren"
+        }
+      },
+      "templates": {
+        "title": "Sjablonen",
+        "hint": "Een stijl en een oproep tot actie voor je branche, met één klik.",
+        "restaurant": "Restaurant",
+        "cafe": "Café",
+        "hotel": "Hotel",
+        "shop": "Winkel",
+        "event": "Evenement",
+        "realEstate": "Vastgoed",
+        "salon": "Kapsalon",
+        "reviews": "Reviews"
+      },
+      "saved": {
+        "title": "Mijn stijlen",
+        "name": "Stijl {number}",
+        "remove": "{name} verwijderen",
+        "save": "Deze stijl opslaan",
+        "failed": "Je browser kon de stijl niet opslaan (privémodus of opslag vol).",
+        "hint": "Alleen op dit apparaat bewaard, maximaal {max} stijlen."
+      },
+      "caption": {
+        "title": "Tekst onder de code",
+        "enable": "Een regel tekst onder de code tonen",
+        "text": "Tekst",
+        "hint": "Laat je het leeg, dan staat er wat de code opent, voor wie hem niet kan scannen."
+      },
+      "fixed": "De norm bepaalt hoe deze code eruitziet: zwart op wit, 46 mm breed, met het Zwitserse kruis in het midden. Logo, kleuren en kaders staan uit omdat banken ze weigeren."
+    },
+    "scan": {
+      "ok": "Gecontroleerd: de code scant.",
+      "issue": {
+        "unreadable": "Telefoons kunnen dit ontwerp misschien niet lezen.",
+        "lowContrast": "Laag contrast: sommige telefoons kunnen er moeite mee hebben.",
+        "inverted": "Lichte stippen op een donkere achtergrond: sommige oudere lezers kunnen dit niet scannen."
+      },
+      "fix": {
+        "swapColors": "Kleuren omwisselen",
+        "darkerDots": "Donkerdere kleuren gebruiken",
+        "logoPlate": "Een vlak achter het logo zetten",
+        "smallerLogo": "Het logo kleiner maken",
+        "widerMargin": "Een bredere marge gebruiken",
+        "roundedDots": "Afgeronde stippen gebruiken",
+        "all": "Met één klik oplossen"
+      },
+      "noFix": "Probeer donkerdere stippen, een lichtere achtergrond of een kleiner logo."
+    },
+    "email": {
+      "to": "E-mailadres",
+      "subject": "Onderwerp",
+      "body": "Bericht"
+    },
+    "phone": {
+      "number": "Telefoonnummer"
+    },
+    "sms": {
+      "message": "Bericht"
+    },
+    "whatsapp": {
+      "hint": "Met de landcode, zoals +31 6 12 34 56 78."
+    },
+    "location": {
+      "query": "Adres, plaats of coördinaten",
+      "hint": "Coördinaten als ‘breedtegraad, lengtegraad’, of elk adres dat een kaartapp begrijpt.",
+      "format": "Opent in",
+      "formatMaps": "De kaartapp (iPhone en Android)",
+      "formatGeo": "geo:-link (Android)"
+    },
+    "event": {
+      "title": "Naam van het evenement",
+      "allDay": "Hele dag",
+      "start": "Begint",
+      "end": "Eindigt",
+      "endHint": "Laat leeg voor één uur (of één dag).",
+      "location": "Plaats",
+      "description": "Details"
+    },
+    "social": {
+      "network": "Netwerk",
+      "networks": {
+        "instagram": "Instagram",
+        "facebook": "Facebook",
+        "tiktok": "TikTok",
+        "youtube": "YouTube",
+        "linkedin": "LinkedIn",
+        "x": "X (Twitter)",
+        "telegram": "Telegram"
+      },
+      "handle": "Gebruikersnaam of profiellink",
+      "hint": "Met of zonder @. Een link naar een pagina, kanaal of groep werkt ook."
+    },
+    "review": {
+      "placeId": "Place ID of reviewlink",
+      "hint": "De Place ID van je bedrijf, of de link ‘Vragen om reviews’ van je Google-bedrijfsprofiel.",
+      "finder": "Zoek je Place ID bij Google"
+    },
+    "sepa": {
+      "name": "Begunstigde",
+      "iban": "IBAN",
+      "bic": "BIC (optioneel)",
+      "bicHint": "Alleen nodig voor sommige banken buiten de EER.",
+      "amount": "Bedrag in euro (optioneel)",
+      "amountHint": "Laat leeg om de betaler het bedrag te laten invullen.",
+      "reference": "Kenmerk of omschrijving (optioneel)",
+      "referenceHint": "Een RF-crediteurreferentie, of maximaal 140 tekens voor het afschrift van de betaler."
+    },
+    "swissBill": {
+      "iban": "IBAN of QR-IBAN",
+      "ibanHint": "De rekening die het geld ontvangt: CH of LI.",
+      "creditor": "Wie wordt betaald",
+      "name": "Naam of bedrijf",
+      "building": "Huisnummer",
+      "countryHint": "Twee letters: CH, LI, NL…",
+      "currency": "Valuta",
+      "amount": "Bedrag (optioneel)",
+      "amountHint": "Laat leeg om de betaler het bedrag te laten schrijven.",
+      "qrRef": "QR-referentie",
+      "qrRefHint": "27 cijfers, verplicht bij een QR-IBAN.",
+      "rfRef": "Crediteurreferentie (optioneel)",
+      "rfRefHint": "Begint met RF. Laat leeg als je er geen gebruikt.",
+      "message": "Aanvullende informatie (optioneel)",
+      "messageHint": "Maximaal 140 tekens voor de betaler, zoals een factuurnummer.",
+      "debtor": "Wie betaalt (optioneel)",
+      "debtorHint": "Laat je dit leeg, dan krijgt de factuur een vak om met de hand in te vullen.",
+      "part": {
+        "open": "Betaalgedeelte met ontvangstbewijs (PDF)",
+        "title": "Betaalgedeelte met ontvangstbewijs",
+        "about": "De onderkant van een Zwitserse factuur, 210 × 105 mm: links het ontvangstbewijs, rechts het betaalgedeelte met de code van 46 mm.",
+        "lang": "Taal van de factuur",
+        "page": "Pagina",
+        "a4": "A4-vel, betaalgedeelte onderaan",
+        "part": "Alleen het betaalgedeelte, om aan een factuur toe te voegen",
+        "tip": "Print op 100 % op wit papier, geperforeerd als er aan een postloket wordt betaald.",
+        "prev": "Voorbeeld van het betaalgedeelte"
+      }
+    },
+    "pix": {
+      "keyType": "Soort Pix-sleutel",
+      "keyTypes": {
+        "phone": "Mobiele telefoon",
+        "email": "E-mail",
+        "document": "CPF of CNPJ",
+        "random": "Willekeurige sleutel"
+      },
+      "key": "Pix-sleutel",
+      "keyHint": "Iedereen die de code scant, kan deze sleutel lezen.",
+      "name": "Naam van de ontvanger",
+      "nameHint": "Maximaal 25 tekens. De bank van de betaler toont de naam die bij de sleutel hoort.",
+      "city": "Plaats",
+      "amount": "Bedrag in real (optioneel)",
+      "amountHint": "Laat leeg om de betaler het bedrag te laten invullen.",
+      "description": "Omschrijving (optioneel)",
+      "descriptionHint": "Maximaal {count} tekens met deze sleutel. Accenten worden verwijderd.",
+      "txid": "Transactie-ID (optioneel)",
+      "txidHint": "Letters en cijfers, om de betaling op je afschrift terug te vinden."
+    },
+    "upi": {
+      "id": "UPI-ID",
+      "idHint": "Ziet eruit als naam@bank. Je vindt hem in het profiel van je UPI-app.",
+      "name": "Naam van de ontvanger",
+      "amount": "Bedrag in roepie (optioneel)",
+      "amountHint": "Laat leeg om de betaler het bedrag te laten invullen.",
+      "note": "Notitie (optioneel)"
+    },
+    "gs1": {
+      "gtin": "GTIN (het nummer onder de streepjescode)",
+      "gtinHint": "8, 12, 13 of 14 cijfers. Je krijgt hem via een GS1-lidmaatschap: wij kunnen er geen voor je verzinnen.",
+      "getGtin": "Een GTIN aanvragen bij GS1",
+      "lot": "Batch of lot (optioneel)",
+      "serial": "Serienummer (optioneel)",
+      "expiry": "Houdbaarheidsdatum (optioneel)",
+      "domain": "Je domein (optioneel)",
+      "domainHint": "Laat leeg om id.gs1.org te gebruiken, het adres van GS1 zelf."
+    },
+    "share": {
+      "share": "Delen",
+      "shared": "Gedeeld",
+      "copy": "Afbeelding kopiëren",
+      "copied": "Afbeelding gekopieerd",
+      "link": "Link naar dit ontwerp kopiëren",
+      "linkCopied": "Link gekopieerd",
+      "linkNote": "De link bewaart de inhoud en de stijl, zonder het logo of een wifiwachtwoord.",
+      "error": "Dat werkte hier niet. Download de afbeelding."
+    },
+    "nfc": {
+      "write": "Naar een NFC-tag schrijven",
+      "again": "Nog een tag schrijven",
+      "replace": "Inhoud van de tag vervangen",
+      "cancel": "Annuleren",
+      "waiting": "Houd de tag stil tegen de achterkant van je telefoon.",
+      "written": "Geschreven. Iedereen kan deze tag nog wijzigen: gebruik een NFC-app om hem te vergrendelen.",
+      "errors": {
+        "taken": "Op deze tag staat al iets, dus er is niets gewijzigd.",
+        "denied": "Toegang tot NFC is geweigerd. Sta het in je browser toe voor deze site en probeer het opnieuw.",
+        "off": "NFC staat uit of is niet beschikbaar. Zet het aan in de instellingen van je telefoon.",
+        "lost": "De tag is niet geschreven. Houd hem stil of probeer een tag met meer geheugen.",
+        "failed": "De tag is niet geschreven. Probeer het opnieuw of gebruik een andere tag."
+      }
+    },
+    "history": {
+      "title": "Je recente codes",
+      "hint": "Je laatste 10 downloads, alleen op dit apparaat bewaard.",
+      "restore": "Opnieuw openen: {label}",
+      "clear": "Geschiedenis wissen"
+    },
+    "print": {
+      "open": "Printkit",
+      "title": "Printkit",
+      "close": "Sluiten",
+      "kit": "Indeling",
+      "headline": "Grote tekst",
+      "subline": "Kleine tekst (optioneel)",
+      "defaultHeadline": "Scan mij",
+      "showPassword": "Wachtwoord afdrukken",
+      "sheetSize": "Grootte van elke code",
+      "sheetSizeValue": "{cm, number} cm breed",
+      "guideTitle": "Afdrukformaat",
+      "guide": "De code wordt {cm, number} cm breed geprint en is scanbaar vanaf ongeveer {meters, number} m. Een PNG van dit formaat heeft {pixels, number} px nodig bij 300 DPI.",
+      "tooSmall": "Elke stip is maar {mm, number} mm: geprint kan hij onscherp worden. Kies een groter formaat of minder inhoud.",
+      "download": "PDF downloaden",
+      "error": "De pdf kon niet worden gemaakt. Probeer het opnieuw.",
+      "local": "Vector-pdf, gemaakt op je apparaat: print op 100 % (ware grootte).",
+      "preview": "Voorbeeld: {kit}",
+      "wifiTitle": "Wifi",
+      "wifiSubtitle": "Scan om te verbinden",
+      "network": "Netwerk",
+      "password": "Wachtwoord",
+      "kits": {
+        "wifi-card": "Wifikaart",
+        "table-tent": "Tafelkaart",
+        "business-card": "Visitekaartje",
+        "sheet": "A4-vel",
+        "stickers": "Stickervel"
+      },
+      "about": {
+        "wifi-card": "Een A6-kaart voor de koelkast of de receptie, met de netwerknaam en het wachtwoord onder de code.",
+        "table-tent": "Een liggend A4-vel: vouw het dubbel en het staat op tafel, leesbaar van beide kanten.",
+        "business-card": "Een kaartje van 85 × 55 mm met je naam en gegevens naast de code, klaar voor de drukker.",
+        "sheet": "Een A4-pagina vol met dezelfde code, met stippellijnen om langs te knippen.",
+        "stickers": "Dezelfde sticker herhaald op een pagina, elk met een snijlijn. Een ronde sticker zet de code in een schijf, met je oproep tot actie op de ring."
+      },
+      "stickers": {
+        "shape": "Vorm van de sticker",
+        "round": "Rond",
+        "square": "Vierkant",
+        "size": "Grootte van de sticker",
+        "paper": "Papier",
+        "papers": {
+          "a4": "A4",
+          "letter": "US Letter"
+        },
+        "bleed": "Afloop: de kleur loopt 2 mm over de snijlijn"
+      }
+    },
+    "health": {
+      "run": "Stevigheid testen",
+      "tracking": "Je link bevat trackingparameters: zonder is hij {count, plural, one {# teken} other {# tekens}} korter, dus de code is eenvoudiger en scant makkelijker.",
+      "removeTracking": "Trackingparameters verwijderen",
+      "verdict": {
+        "strong": "Stevig: in elke test teruggelezen.",
+        "good": "Goed: in 3 van de 4 tests teruggelezen.",
+        "fragile": "Kwetsbaar: meerdere tests mislukt."
+      },
+      "trials": {
+        "small": "Van ver",
+        "blur": "Onscherp",
+        "dim": "Weinig licht",
+        "damage": "Beschadigd"
+      },
+      "passed": "geslaagd",
+      "failed": "mislukt",
+      "advice": "Zo wordt de code steviger: verhoog de foutcorrectie, gebruik donkerdere stippen, een kleiner logo, een bredere marge of een kortere link."
+    },
+    "art": {
+      "open": "Kunstmodus",
+      "intro": "Je afbeelding schijnt door de code heen. Kies er een met een duidelijk onderwerp in het midden.",
+      "add": "Afbeelding kiezen",
+      "change": "Andere afbeelding",
+      "drop": "of sleep hem hierheen",
+      "formats": "PNG, JPEG, WebP, GIF of SVG. Hij blijft op je apparaat.",
+      "strength": "Contraststerkte",
+      "picture": "Beeld eerst",
+      "code": "Code eerst",
+      "checking": "Controleren of de code scant…",
+      "ok": "Gecontroleerd: de code scant, ook van ver, onscherp, bij weinig licht of beschadigd.",
+      "blocked": "Met deze afbeelding is de code lastig te lezen, dus downloaden staat uit. Mislukt: {trials}.",
+      "normal": "normaal lezen",
+      "fix": "Meer contrast",
+      "noFix": "Met deze afbeelding wordt de code bij geen enkel contrast betrouwbaar. Probeer een andere afbeelding of een kortere link.",
+      "preview": "Voorbeeld van de code met je afbeelding",
+      "empty": "Je code verschijnt hier."
+    }
+  },
+  "cloud": {
+    "soon": "Dynamische codes (de link wijzigen na het printen) en scanstatistieken komen binnenkort. De codes die je hier maakt, zijn statisch en werken voor altijd."
+  },
+  "notFound": {
+    "title": "Pagina niet gevonden",
+    "text": "Deze pagina bestaat niet of is verplaatst.",
+    "back": "Terug naar de startpagina"
+  },
+  "legal": {
+    "pending": "nog aan te vullen",
+    "processor": "Aanbieder",
+    "role": "Rol",
+    "country": "Land",
+    "roles": {
+      "webHost": "Hosting van de website",
+      "apiHost": "Hosting van de applicatieserver",
+      "cdn": "Netwerk, beveiliging en levering (CDN)",
+      "analytics": "Bezoekersmeting (cookies, met je toestemming)",
+      "errors": "Foutmeldingen",
+      "visits": "Bezoeken tellen, zonder cookies"
+    },
+    "notice": {
+      "title": "Juridische kennisgeving",
+      "description": "Uitgever, host en contactgegevens van {name}, zoals de Franse wet voorschrijft.",
+      "intro": "De Franse wet verplicht deze kennisgeving. Ze is in het Frans geschreven, de taal van de wet waaraan ze voldoet."
+    }
+  },
+  "contact": {
+    "title": "Neem contact op",
+    "description": "Vragen, ideeën of een QR-code die niet scant? Schrijf ons per e-mail of op GitHub: we lezen elk bericht.",
+    "h1": "Neem contact op",
+    "intro": "Een vraag, een idee of een QR-code die niet scant? Er is hier geen formulier: schrijf ons per e-mail of op GitHub, wat je het prettigst vindt. We lezen elk bericht.",
+    "topicsTitle": "Hoe kunnen we helpen?",
+    "topics": {
+      "scan": {
+        "title": "Een code die niet scant",
+        "text": "Vertel ons welke telefoon en app je gebruikte, hoe groot de code is geprint, en stuur als het kan een foto mee.",
+        "button": "Mail over een scanprobleem",
+        "subject": "Een QR-code die niet scant"
+      },
+      "bug": {
+        "title": "Een fout op de site",
+        "text": "Werkt er iets niet of klopt er iets niet? Meld het openbaar op GitHub, waar je de oplossing kunt volgen.",
+        "button": "Een fout melden"
+      },
+      "idea": {
+        "title": "Een idee of een functie",
+        "text": "Mis je een inhoudstype, een sjabloon of een formaat? Stel het voor op GitHub: anderen kunnen erop stemmen.",
+        "button": "Een functie voorstellen"
+      },
+      "security": {
+        "title": "Een beveiligingsprobleem",
+        "text": "Een kwetsbaarheid gevonden? Meld het privé via de beveiligingsmeldingen van GitHub, niet in een openbaar issue.",
+        "button": "Privé melden"
+      },
+      "other": {
+        "title": "Iets anders",
+        "text": "Pers, samenwerking, een vertaling die beter kan of gewoon een bedankje: schrijf naar {email}.",
+        "button": "Een e-mail schrijven"
+      }
+    },
+    "beforeTitle": "Voordat je schrijft",
+    "before": {
+      "reader": "Wil je zien wat er in een code staat, of hij kan stoppen met werken? Open hem in de <link>QR-codelezer</link>.",
+      "print": "Te klein om van ver te scannen? Lees <link>op welk formaat je een QR-code print</link>.",
+      "expire": "Onze codes verlopen nooit: <link>daarom blijven statische codes werken</link>."
+    },
+    "privacy": "Je e-mailadres wordt alleen gebruikt om je te antwoorden en nooit gedeeld. Stuur de inhoud van je QR-codes niet mee als die privé is: we hebben je wifiwachtwoord nooit nodig."
+  },
+  "consent": {
+    "message": "{name} gebruikt cookies van Google Analytics, alleen als je dat accepteert, om te zien welke pagina’s en functies helpen. Je QR-codes, links en wifiwachtwoorden worden nooit verstuurd.",
+    "accept": "Accepteren",
+    "refuse": "Weigeren",
+    "more": "Privacybeleid",
+    "label": "Toestemming voor cookies"
+  },
+  "reader": {
+    "tool": {
+      "drop": "Sleep een foto of schermafbeelding van een QR-code hierheen",
+      "choose": "Afbeelding kiezen",
+      "camera": "Camera gebruiken",
+      "stopCamera": "Camera stoppen",
+      "cameraHint": "Richt de camera op de QR-code.",
+      "cameraError": "De camera is niet beschikbaar. Sta hem toe in de instellingen van je browser of kies een foto.",
+      "paste": "Je kunt ook een schermafbeelding plakken (Ctrl+V of ⌘V).",
+      "reading": "De code wordt gelezen…",
+      "notFound": "Geen QR-code gevonden in deze afbeelding. Probeer een scherpere foto, dichter bij de code.",
+      "resultTitle": "Deze code bevat {kind}",
+      "copy": "Inhoud kopiëren",
+      "copied": "Gekopieerd",
+      "open": "Link openen",
+      "finalUrl": "Uiteindelijk adres",
+      "finalUrlHint": "Open de link één keer om te zien waar hij naartoe leidt en plak dat adres hier.",
+      "makeStatic": "Een statische code maken",
+      "makeCopy": "Een statische kopie van deze code maken",
+      "privacy": "De afbeelding wordt op je apparaat gelezen: er wordt niets geüpload.",
+      "kinds": {
+        "url": "een link",
+        "wifi": "een wifinetwerk",
+        "contact": "een contactkaart",
+        "event": "een evenement",
+        "email": "een e-mail",
+        "phone": "een telefoonnummer",
+        "sms": "een sms",
+        "geo": "een locatie",
+        "payment": "een SEPA-betaling",
+        "text": "tekst",
+        "swissBill": "een Zwitserse QR-factuur",
+        "pix": "een Pix-betaling",
+        "upi": "een UPI-betaling"
+      },
+      "durability": {
+        "dynamic": {
+          "title": "Deze code kan stoppen met werken",
+          "text": "Hij loopt via {service} ({host}), een dienst voor dynamische QR-codes. Hij werkt alleen zolang het account van de eigenaar actief is: als de proefperiode of het abonnement eindigt, zien bezoekers de pagina van de dienst."
+        },
+        "shortener": {
+          "title": "Deze code hangt af van een linkverkorter",
+          "text": "Hij loopt via {service} ({host}). De eigenaar van de korte link kan wijzigen waar die naartoe leidt, en de code werkt niet meer als de link wordt verwijderd."
+        },
+        "link": {
+          "title": "Deze code verloopt niet",
+          "text": "Hij verwijst rechtstreeks naar {host}, zonder QR-dienst ertussen. Hij werkt zolang die website bestaat."
+        },
+        "self-contained": {
+          "title": "Deze code werkt voor altijd",
+          "text": "Alles staat in de code zelf: geen link, geen dienst, niets dat kan verlopen."
+        }
+      },
+      "safety": {
+        "danger": "Pas op: deze link lijkt op phishing",
+        "caution": "Controleer deze link voordat je hem opent",
+        "note": "Op je apparaat gecontroleerd met eenvoudige regels: geen enkele controle kan beloven dat een link veilig is. Typ nooit een wachtwoord op een pagina die je via een onverwachte QR-code hebt geopend.",
+        "signs": {
+          "scheme": "Hij voert een script uit of opent een bestand in plaats van een webpagina.",
+          "userinfo": "Het adres verbergt de echte bestemming na een ‘@’.",
+          "ip": "Hij verwijst naar een numeriek adres (IP) in plaats van een sitenaam.",
+          "punycode": "De naam gebruikt letters uit andere alfabetten, die een bekende site kunnen nabootsen.",
+          "brand": "Hij noemt {brand}, maar staat niet op de eigen website van {brand}.",
+          "lookalike": "De naam wijkt één letter af van {brand}: een klassieke imitatie.",
+          "insecure": "De verbinding is niet versleuteld (http).",
+          "tld": "De domeinextensie wordt vaak gebruikt voor wegwerpsites.",
+          "subdomains": "Hij heeft veel geneste subdomeinen, die de echte site kunnen verbergen."
+        }
+      }
+    }
+  },
+  "batch": {
+    "tool": {
+      "label": "Bulkgenerator voor QR-codes",
+      "list": "Links of CSV, één code per rij",
+      "hint": "Plak links of tekst, één per regel, of een CSV met de kolommen url, name en caption. Maximaal {max} rijen. De kolommen utm_source, utm_medium en utm_campaign voegen tags toe aan elke link. Een kolom gtin (met lot, serial en expiry) maakt GS1-productcodes.",
+      "file": "Een CSV-bestand openen",
+      "example": "Een voorbeeld laden",
+      "fileTooBig": "Dit bestand is te groot: een lijst met links is veel kleiner dan 2 MB.",
+      "style": "Stijl",
+      "presets": "Onze stijlen",
+      "format": "Formaat",
+      "caption": "Tekst onder elke code (de kolom caption, of de link)",
+      "summary": "{count, plural, =0 {Nog geen code klaar.} one {# code klaar.} other {# codes klaar.}}",
+      "skipped": "{count, plural, one {# rij is weggelaten} other {# rijen zijn weggelaten}}: maximaal {max}.",
+      "rowError": "Regel {line}: {reason}",
+      "moreErrors": "…en nog {count}.",
+      "previews": "Eerste codes",
+      "download": "{count, plural, =0 {ZIP downloaden} one {ZIP downloaden (# code)} other {ZIP downloaden (# codes)}}",
+      "progress": "Codes maken: {done} / {total}",
+      "local": "Gemaakt op je apparaat: er wordt niets geüpload."
+    }
+  },
+  "offline": {
+    "banner": "Je bent offline. De generator, de lezer en de bulkgenerator blijven op dit apparaat werken."
+  }
+}

@@ -8,6 +8,9 @@ export const LOCALES = [
   { code: 'es', nativeName: 'Español', englishName: 'Spanish', dir: 'ltr', intl: 'es-ES' },
   { code: 'de', nativeName: 'Deutsch', englishName: 'German', dir: 'ltr', intl: 'de-DE' },
   { code: 'pt', nativeName: 'Português', englishName: 'Portuguese', dir: 'ltr', intl: 'pt-BR' },
+  { code: 'it', nativeName: 'Italiano', englishName: 'Italian', dir: 'ltr', intl: 'it-IT' },
+  { code: 'nl', nativeName: 'Nederlands', englishName: 'Dutch', dir: 'ltr', intl: 'nl-NL' },
+  { code: 'tr', nativeName: 'Türkçe', englishName: 'Turkish', dir: 'ltr', intl: 'tr-TR' },
   { code: 'ar', nativeName: 'العربية', englishName: 'Arabic', dir: 'rtl', intl: 'ar' },
 ] as const;
 
