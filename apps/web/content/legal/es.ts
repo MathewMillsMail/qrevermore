@@ -20,6 +20,7 @@ const es: LegalContent = {
               'lo que introduces solo se usa para lo que pediste: ni análisis, ni entrenamiento, ni cesión.',
             ],
           },
+          'La extensión de navegador de {name} funciona igual. Cuando haces clic en su botón, o en su opción del menú del botón derecho, lee la dirección de la pestaña abierta, el enlace o el texto seleccionado para dibujar el código en tu dispositivo. Solo guarda el último estilo que elegiste, no mide nada y no envía nada. «Abrir en {name}» pone el contenido después del # de la dirección, una parte que los navegadores nunca envían.',
         ],
       },
       {
@@ -129,6 +130,7 @@ const es: LegalContent = {
         'Los códigos QR se crean por completo en tu navegador. Los enlaces, textos, contraseñas wifi, datos de contacto y logos que introduces se procesan en tu dispositivo y nunca nos llegan. Los logos también se convierten en imagen en tu dispositivo. No se sube nada, así que no tenemos nada que guardar, mirar ni borrar.',
         'Los códigos son estáticos: lo que introduces va dentro del propio código, sin redirección. Escanear tus códigos nunca pasa por nosotros y no vemos quién los escanea.',
         'Las funciones que necesitarían un servidor (códigos editables después de imprimir, estadísticas de escaneo) se anuncian como próximas, y mientras tanto no se envía nada a ningún sitio.',
+        'La extensión de navegador de {name} funciona igual. Cuando haces clic en su botón, o en su opción del menú del botón derecho, lee la dirección de la pestaña abierta, el enlace o el texto seleccionado para dibujar el código en tu dispositivo. Solo guarda el último estilo que elegiste, no mide nada y no envía nada. «Abrir en {name}» pone el contenido después del # de la dirección, una parte que los navegadores nunca envían.',
       ],
       '1': [
         '{name} no tiene ningún servidor que reciba lo que introduces. Como cualquier sitio web, las páginas las entrega nuestro proveedor de alojamiento y su red, que tratan datos técnicos como tu dirección IP solo para servir las páginas y protegerlas de ataques.',
