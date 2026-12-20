@@ -1,0 +1,15 @@
+Transformez la page ouverte en QR code d’un clic. Montrez-le à quelqu’un, envoyez la page sur votre téléphone ou mettez-le sur une affiche.
+
+• L’onglet ouvert : cliquez sur le bouton, le code est prêt.
+• Un lien ou un texte sélectionné : faites un clic droit.
+• Six styles faciles à scanner, du noir classique à l’émeraude et au couchant.
+• Téléchargement en PNG (1024 px) et en SVG, ou copie de l’image.
+• « Ouvrir dans QRevermore » continue sur le site gratuit : votre logo, vos couleurs, un cadre, PDF et EPS pour l’impression.
+
+PRIVÉ
+Le code est créé sur votre appareil. L’extension n’a ni compte, ni mesure d’audience, ni serveur. Elle ne peut pas lire vos pages : elle ne reçoit l’adresse d’un onglet, un lien ou un texte que lorsque vous cliquez.
+
+POUR TOUJOURS
+Les codes sont statiques : l’adresse est dans le code, sans redirection. Ils n’expirent pas et il n’y a rien à payer plus tard.
+
+Gratuit et open source : https://github.com/ibrahim-ih/qrevermore

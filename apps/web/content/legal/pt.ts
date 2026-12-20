@@ -20,6 +20,7 @@ const pt: LegalContent = {
               'o que você inseriu só é usado para o que você pediu: sem análise, sem treinamento, sem compartilhamento.',
             ],
           },
+          'A extensão de navegador do {name} funciona do mesmo jeito. Quando você clica no botão dela, ou na opção do menu do botão direito, ela lê o endereço da aba aberta, o link ou o texto selecionado para desenhar o código no seu aparelho. Ela guarda só o último estilo escolhido, não mede nada e não envia nada. “Abrir no {name}” coloca o conteúdo depois do # do endereço, uma parte que os navegadores nunca enviam.',
         ],
       },
       {
@@ -129,6 +130,7 @@ const pt: LegalContent = {
         'Os códigos QR são criados inteiramente no seu navegador. Os links, textos, senhas de Wi-Fi, contatos e logos que você informa são processados no seu aparelho e nunca são enviados para nós. Os logos também viram imagem no seu aparelho. Nada é enviado, então não temos nada para guardar, ver ou apagar.',
         'Os códigos são estáticos: o que você digita fica dentro do próprio código, sem redirecionamento. A leitura dos seus códigos nunca passa por nós, e não vemos quem os lê.',
         'Recursos que precisariam de um servidor (códigos editáveis depois de impressos, estatísticas de leitura) são anunciados como em breve, e nada é enviado para lugar nenhum enquanto isso.',
+        'A extensão de navegador do {name} funciona do mesmo jeito. Quando você clica no botão dela, ou na opção do menu do botão direito, ela lê o endereço da aba aberta, o link ou o texto selecionado para desenhar o código no seu aparelho. Ela guarda só o último estilo escolhido, não mede nada e não envia nada. “Abrir no {name}” coloca o conteúdo depois do # do endereço, uma parte que os navegadores nunca enviam.',
       ],
       '1': [
         'O {name} não tem nenhum servidor que receba o que você insere. Como em qualquer site, as páginas são entregues pela nossa hospedagem e pela rede dela, que tratam dados técnicos como seu endereço IP só para servir as páginas e protegê-las contra ataques.',
