@@ -11,8 +11,8 @@ content lives inside the code itself, so they keep working forever, with no redi
 and no account. Nothing you type or upload (links, Wi-Fi passwords, contact cards, logos) leaves
 your device.
 
-**[Open QRevermore →](https://qrevermore.com)** · English, French, Spanish, German, Portuguese
-and Arabic.
+**[Open QRevermore →](https://qrevermore.com)** · English, French, Spanish, German, Portuguese,
+Italian, Dutch, Turkish and Arabic.
 
 ![The generator: a link with the restaurant template and its frame, and the design tabs](docs/screenshots/generator.webp)
 
@@ -67,8 +67,8 @@ and Arabic.
 ## Stack
 
 - **Web** (`apps/web`): Next.js 16 static export, React 19, Tailwind CSS 4, light and dark theme.
-- **Languages**: English (default, no URL prefix), French, Spanish, German, Portuguese and Arabic
-  (right-to-left), with a language switcher, a Cloudflare Pages Function that redirects a first
+- **Languages**: English (default, no URL prefix), French, Spanish, German, Portuguese, Italian, Dutch,
+  Turkish and Arabic (right-to-left), with a language switcher, a Cloudflare Pages Function that redirects a first
   visit to the browser language (never crawlers), and `pnpm i18n:check` in CI.
 - **SEO**: sitemap with hreflang alternates, canonical URLs, `robots.txt`, JSON-LD, `llms.txt`,
   web app manifest, Open Graph image, noindex on staging and previews, Lighthouse in CI.

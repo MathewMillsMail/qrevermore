@@ -41,7 +41,7 @@ pnpm build && pnpm js-budget && pnpm test:e2e
 
 - **Privacy first**: what people type stays on their device. A change that sends content to a
   server needs an issue and a discussion first.
-- **Every language**: user-facing text goes in `apps/web/messages/*.json`, in all six languages
+- **Every language**: user-facing text goes in `apps/web/messages/*.json`, in all nine languages
   (`en.json` is the source). Check right-to-left layouts on `/ar`; use logical Tailwind
   utilities (`ms-*`, `pe-*`, `start-*`).
 - **Codes must scan**: a new shape, color or layout comes with a round-trip test that decodes the
