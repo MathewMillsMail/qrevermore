@@ -16,4 +16,4 @@
 إلى الأبد
 الرموز ثابتة: العنوان داخل الرمز نفسه دون إعادة توجيه. لا تنتهي صلاحيتها ولا شيء تدفعه لاحقًا.
 
-مجاني ومفتوح المصدر: https://github.com/ibrahim-ih/qrevermore
+مجاني ومفتوح المصدر: https://github.com/QRevermore/qrevermore
