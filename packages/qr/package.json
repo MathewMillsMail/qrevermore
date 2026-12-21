@@ -20,7 +20,7 @@
   "devDependencies": {
     "@qrevermore/config": "workspace:*",
     "@resvg/resvg-js": "^2.6.2",
-    "@types/node": "24.19.4",
+    "@types/node": "24.19.5",
     "jsqr": "1.4.0"
   },
   "dependencies": {
