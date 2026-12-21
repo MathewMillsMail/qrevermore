@@ -5,10 +5,10 @@ requests are the best way to get a change in.
 
 ## Before you start
 
-- **A bug**: open an issue with the [bug template](https://github.com/ibrahim-ih/qrevermore/issues/new?template=bug.yml):
+- **A bug**: open an issue with the [bug template](https://github.com/QRevermore/qrevermore/issues/new?template=bug.yml):
   what happened, the steps, your browser and device. For a code that won't scan, add the phone,
   the scanning app and the printed size.
-- **An idea**: open an issue with the [feature template](https://github.com/ibrahim-ih/qrevermore/issues/new?template=feature.yml)
+- **An idea**: open an issue with the [feature template](https://github.com/QRevermore/qrevermore/issues/new?template=feature.yml)
   before writing code, so we can agree on the approach.
 - **A security issue**: never in a public issue. See [SECURITY.md](SECURITY.md).
 

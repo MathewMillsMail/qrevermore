@@ -16,4 +16,4 @@ Os códigos são feitos e lidos no seu dispositivo. A extensão não tem conta, 
 PARA SEMPRE
 Os códigos são estáticos: o endereço fica dentro do próprio código, sem redirecionamento. Eles não expiram e não há nada para pagar depois.
 
-Grátis e de código aberto: https://github.com/ibrahim-ih/qrevermore
+Grátis e de código aberto: https://github.com/QRevermore/qrevermore

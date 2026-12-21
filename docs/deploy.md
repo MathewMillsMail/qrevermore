@@ -2,7 +2,7 @@
 
 The site is fully static: QR codes are made in the browser, and server features are off
 (`NEXT_PUBLIC_CLOUD_ENABLED=false`). It runs on the free plan of Cloudflare Pages; the only cost
-is the domain (`qrevermore.com`). Repository: `ibrahim-ih/qrevermore`.
+is the domain (`qrevermore.com`). Repository: `QRevermore/qrevermore`.
 
 ## Order of the steps
 
@@ -36,7 +36,7 @@ the same rules and runs the Function). The e2e tests and Lighthouse use the same
 ## 1. Connect the repository
 
 In the Cloudflare dashboard: **Workers & Pages → Create → Pages → Connect to Git**, choose
-`ibrahim-ih/qrevermore`.
+`QRevermore/qrevermore`.
 
 | Setting                | Value                                                                                                  |
 | ---------------------- | ------------------------------------------------------------------------------------------------------ |
@@ -206,5 +206,5 @@ a `v*` tag is pushed, without a token. The first version is published by hand:
    ```
 
 3. Just before the next release, on the package's settings page, add a trusted publisher: GitHub
-   Actions, `ibrahim-ih`, `qrevermore`, `publish-mcp.yml`, and allow direct `npm publish`. npm drops
+   Actions, `QRevermore`, `qrevermore`, `publish-mcp.yml`, and allow direct `npm publish`. npm drops
    this setting if nothing is published within two days. From then on, the tag is enough.

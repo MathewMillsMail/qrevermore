@@ -16,4 +16,4 @@ Codes are made and read on your device. The extension has no account, no analyti
 WORKS FOREVER
 The codes are static: the address is inside the code, with no redirect in between. They don't expire and there is nothing to pay later.
 
-Free and open source: https://github.com/ibrahim-ih/qrevermore
+Free and open source: https://github.com/QRevermore/qrevermore
