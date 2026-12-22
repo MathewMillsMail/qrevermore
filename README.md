@@ -1,6 +1,6 @@
 # QRevermore
 
-**Beautiful QR codes that work forever. Free, private, no sign-up. [NOTE. THIS IS AN FORK OF THIS REPOSITORY]**
+**Beautiful QR codes that work forever. Free, private, no sign-up.**
 
 [![CI](https://github.com/QRevermore/qrevermore/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/QRevermore/qrevermore/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
