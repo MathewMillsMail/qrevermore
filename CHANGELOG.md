@@ -6,6 +6,14 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.6.1] - 2026-12-22
+
+### Changed
+
+- The repository moved to the QRevermore organization on GitHub: every link points there.
+- Pages load about 4 KB less JavaScript: translations are compiled when the site is built.
+- Dependencies updated, among them Next.js 16.5, next-intl 4.17 and Playwright 1.66.
+
 ## [1.6.0] - 2026-12-20
 
 ### Added
@@ -206,7 +214,8 @@ static codes that never expire.
 - Stricter content security policy (no WebAssembly, workers or media) and a documented review
   (`docs/security.md`).
 
-[Unreleased]: https://github.com/QRevermore/qrevermore/compare/v1.6.0...develop
+[Unreleased]: https://github.com/QRevermore/qrevermore/compare/v1.6.1...develop
+[1.6.1]: https://github.com/QRevermore/qrevermore/compare/v1.6.0...v1.6.1
 [1.6.0]: https://github.com/QRevermore/qrevermore/compare/v1.5.1...v1.6.0
 [1.5.1]: https://github.com/QRevermore/qrevermore/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/QRevermore/qrevermore/compare/v1.4.0...v1.5.0
