@@ -4,7 +4,13 @@ import createNextIntlPlugin from 'next-intl/plugin';
 import { DEFAULT_LOCALE, LOCALE_CODES } from './i18n/config.ts';
 import { pageHeaders } from './lib/security.ts';
 
-const withNextIntl = createNextIntlPlugin('./i18n/request.ts');
+const withNextIntl = createNextIntlPlugin({
+  requestConfig: './i18n/request.ts',
+  // Messages are compiled at build time: the pages don't ship the ICU message parser.
+  experimental: {
+    messages: { path: './messages', format: 'json', locales: 'infer', precompile: true },
+  },
+});
 
 const dev = process.env.NODE_ENV === 'development';
 

@@ -1,16 +1,16 @@
 {
   "name": "@qrevermore/mcp",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "description": "MCP server that makes and reads QR codes on your computer: static codes, no account, no server.",
   "license": "MIT",
   "author": "Ibrahim Haouari",
   "homepage": "https://qrevermore.com",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ibrahim-ih/qrevermore.git",
+    "url": "git+https://github.com/QRevermore/qrevermore.git",
     "directory": "packages/mcp"
   },
-  "bugs": "https://github.com/ibrahim-ih/qrevermore/issues",
+  "bugs": "https://github.com/QRevermore/qrevermore/issues",
   "keywords": [
     "mcp",
     "mcp-server",
@@ -51,7 +51,7 @@
     "@modelcontextprotocol/client": "2.6.0",
     "@qrevermore/config": "workspace:*",
     "@qrevermore/qr": "workspace:*",
-    "@types/node": "24.19.4",
+    "@types/node": "24.19.5",
     "esbuild": "0.28.2"
   }
 }

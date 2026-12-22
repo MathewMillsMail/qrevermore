@@ -106,11 +106,11 @@ test('the contact page offers email and GitHub, in every language', async ({ pag
   );
   await expect(page.getByRole('link', { name: 'Report a bug' })).toHaveAttribute(
     'href',
-    'https://github.com/ibrahim-ih/qrevermore/issues/new?template=bug.yml',
+    'https://github.com/QRevermore/qrevermore/issues/new?template=bug.yml',
   );
   await expect(page.getByRole('link', { name: 'Report privately' })).toHaveAttribute(
     'href',
-    'https://github.com/ibrahim-ih/qrevermore/security/advisories/new',
+    'https://github.com/QRevermore/qrevermore/security/advisories/new',
   );
   await page.getByRole('link', { name: 'QR code reader' }).last().click();
   await expect(page).toHaveURL(/\/qr-code-reader$/);
