@@ -18,7 +18,7 @@ export const BRAND = {
   /** Public source code (footer, legal pages, structured data). */
   repository: env(
     process.env.NEXT_PUBLIC_REPOSITORY_URL,
-    'https://github.com/QRevermore/qrevermore',
+    'https://github.com/ibrahim-ih/qrevermore',
   ),
   /** Contact address for privacy requests, legal notices and security reports. */
   email: env(process.env.NEXT_PUBLIC_CONTACT_EMAIL, 'contact@qrevermore.com'),

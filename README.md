@@ -2,7 +2,7 @@
 
 **Beautiful QR codes that work forever. Free, private, no sign-up.**
 
-[![CI](https://github.com/QRevermore/qrevermore/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/QRevermore/qrevermore/actions/workflows/ci.yml)
+[![CI](https://github.com/ibrahim-ih/qrevermore/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/ibrahim-ih/qrevermore/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
 [![Site](https://img.shields.io/badge/site-qrevermore.com-047857.svg)](https://qrevermore.com)
 

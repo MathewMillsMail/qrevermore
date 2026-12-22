@@ -16,4 +16,4 @@ Codes werden auf Ihrem Gerät erstellt und gelesen. Die Erweiterung hat kein Kon
 FÜR IMMER
 Die Codes sind statisch: Die Adresse steckt im Code selbst, ohne Weiterleitung. Sie laufen nicht ab, und später fallen keine Kosten an.
 
-Kostenlos und Open Source: https://github.com/QRevermore/qrevermore
+Kostenlos und Open Source: https://github.com/ibrahim-ih/qrevermore

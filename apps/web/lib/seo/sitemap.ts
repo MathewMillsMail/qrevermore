@@ -19,7 +19,7 @@ export interface SitemapPage {
 }
 
 /** Last change to the home page content. Update it with the content. */
-export const SITE_UPDATED = '2026-12-22';
+export const SITE_UPDATED = '2026-12-20';
 
 /**
  * Every indexable page and the languages it exists in. Add your pages here; a page that exists

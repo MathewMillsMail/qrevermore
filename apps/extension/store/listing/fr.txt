@@ -16,4 +16,4 @@ Les codes sont créés et lus sur votre appareil. L’extension n’a ni compte,
 POUR TOUJOURS
 Les codes sont statiques : l’adresse est dans le code, sans redirection. Ils n’expirent pas et il n’y a rien à payer plus tard.
 
-Gratuit et open source : https://github.com/QRevermore/qrevermore
+Gratuit et open source : https://github.com/ibrahim-ih/qrevermore

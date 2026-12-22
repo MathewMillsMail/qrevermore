@@ -16,4 +16,4 @@ I codici vengono creati e letti sul tuo dispositivo. L’estensione non ha accou
 FUNZIONA PER SEMPRE
 I codici sono statici: l’indirizzo è dentro il codice, senza reindirizzamenti. Non scadono e non c’è nulla da pagare in seguito.
 
-Gratuita e open source: https://github.com/QRevermore/qrevermore
+Gratuita e open source: https://github.com/ibrahim-ih/qrevermore

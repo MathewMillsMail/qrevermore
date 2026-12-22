@@ -16,4 +16,4 @@ Kodlar cihazınızda oluşturulur ve okunur. Uzantının hesabı, analizi ve sun
 SÜREKLİ ÇALIŞIR
 Kodlar statiktir: adres, arada yönlendirme olmadan kodun içindedir. Süreleri dolmaz ve sonradan ödenecek bir şey yoktur.
 
-Ücretsiz ve açık kaynak: https://github.com/QRevermore/qrevermore
+Ücretsiz ve açık kaynak: https://github.com/ibrahim-ih/qrevermore
